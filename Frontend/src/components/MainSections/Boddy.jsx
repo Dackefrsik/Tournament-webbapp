@@ -2,12 +2,13 @@ import { useState } from 'react';
 import Navbar from './Navbar'
 import Main from './Main';
 
-
 function Boddy() {
 
   //#region useState
   //useState för att kunna hämta den skapade tävlingen 
   const [tournament, setTournament] = useState(null);
+
+  const [tournamentId, setTournamentId] = useState(null);
 
   //useState för spelare
   const [players, setPlayers] = useState([]);
@@ -40,9 +41,9 @@ function Boddy() {
   return (
     <>
         {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
-        <Navbar setTournament={getTournament} players={players} setPlayers={setPlayers} matches={matches} setMatches={setMatch} clear={clearTournament}  />
+        <Navbar setTournament={getTournament} players={players} setPlayers={setPlayers} clear={clearTournament} setTournamentId={setTournamentId} />
 
-        {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches}/>}
+        {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} tournamentId={tournamentId} setMatches={setMatch}/>}
     </>
   )
 }

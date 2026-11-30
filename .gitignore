@@ -1,0 +1,9 @@
+# Ignoting databese connection to hide credential 
+/Backend/databaseconnection.py
+
+# Python cache
+__pycache__/
+*.pyc
+
+# .env
+.env

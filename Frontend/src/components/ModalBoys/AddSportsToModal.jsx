@@ -12,7 +12,7 @@ function AddSportsToModal(){
 
     //Går igenom alla sporter och skapar ett option element
     sports.forEach(sport => {
-        elemnts.push(<option key={sports.indexOf(sport)} value={sport}> {sport} </option>);
+        elemnts.push(<option key={sports.indexOf(sport)} value={sports.indexOf(sport) + 1}> {sport} </option>);
     });
 
 

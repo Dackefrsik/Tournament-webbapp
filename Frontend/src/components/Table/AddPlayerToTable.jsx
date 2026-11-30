@@ -2,7 +2,7 @@ import PropTypes from "prop-types"
 import { useState } from "react";
 //Funktion som reurenerar rader för en spelare
 //Tar emot index och namn 
-function AddPlayerToTable({ i, player, tournament, matches }) {
+function AddPlayerToTable({ i, player }) {
 
     //#region useStates för matcher och toggle 
     const[playerMatches, setMatches] = useState([]);
@@ -11,7 +11,7 @@ function AddPlayerToTable({ i, player, tournament, matches }) {
     //#endregion
 
     //Färgen som används för att markera att spelaren på position 1 i tabellen har vunnit
-    let victoryColor = " #FFD700";
+    //let victoryColor = " #FFD700"; 
 
     //#region funktion för att visa alla spelade matcher
     function clickTable(){
@@ -69,11 +69,11 @@ function AddPlayerToTable({ i, player, tournament, matches }) {
     return (
         <>
             <tr key={i} className="" onClick={() => clickTable(i)}>
-                <td className="text-center " style={i + 1 == 1 && matches.length === tournament.antalMatcher ? {background : victoryColor} : {}}>{i + 1}</td>
-                <td className="text-center ">{player.getName()}</td>
-                <td className="text-center ">{player.getPoints()} pt</td>
-                <td className="text-center ">{player.getMatches().length}</td>
-                <td className="text-center ">{player.getGoalDif()}</td>    
+                <td className="text-center ">{i + 1} </td>
+                <td className="text-center ">{player.name}</td>
+                <td className="text-center ">{player.points} pt</td>
+                <td className="text-center ">{player.matches.length} st</td>
+                <td className="text-center ">{player.goalDif}</td>    
             </tr>
             {playerMatches}
         </>
@@ -85,8 +85,6 @@ function AddPlayerToTable({ i, player, tournament, matches }) {
 AddPlayerToTable.propTypes = {
     i : PropTypes.number.isRequired,
     player : PropTypes.object.isRequired,
-    tournament : PropTypes.object.isRequired,
-    matches : PropTypes.array.isRequired
 }
 
 export default AddPlayerToTable
