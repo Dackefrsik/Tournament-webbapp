@@ -1,9 +1,12 @@
 import PropTypes from "prop-types"
 import { useEffect, useRef, useState } from "react"
+import { useNavigate } from "react-router-dom";
 const API_URL = import.meta.env.VITE_API_URL;
 import axios from "axios";
 
-function LogginModal({setLoggedin}){
+function LogginModal({setLoggedin, title}){
+
+    const navigation = useNavigate();
 
     const modalRef = useRef(null)
     const usernameRef = useRef()
@@ -23,12 +26,25 @@ function LogginModal({setLoggedin}){
             if(passwordRef.current.value.trim() !== ""){
                 //Test
                 const response = await logginControl()
-                
-                console.log("data:", response.data)
 
-                setLoggedin(response.data.success)
+                console.log("Response: ", response)
+
+                if(response.data.success){
+                    setLoggedin(true)
+                    if(response.data.role === "admin"){
+                        navigation("/admin")
+                    }
+                    else if(response.data.role === "user"){
+                        navigation("/")
+                    }
+                }
+                else{
+                    setLoggedin(false)
+                }
+
+                console.log("data:", response.data)
             }
-            else{
+            else{    
                 setPasswordErrorText("Måste ange ett lösenord!")
             }
         }
@@ -59,7 +75,7 @@ function LogginModal({setLoggedin}){
         
         <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
         <div className="dialog-header bg-primary w-100 p-3">
-            <h1 className="dialog-title text-white" id="LogginDialogLabel">Loggin</h1>
+            <h1 className="dialog-title text-white" id="LogginDialogLabel">{title}</h1>
         </div>
         <div className="dialog-body ps-3 pe-3">
     
@@ -92,7 +108,8 @@ function LogginModal({setLoggedin}){
 }
 
 LogginModal.propTypes = {
-    setLoggedin : PropTypes.func.isRequired
+    setLoggedin : PropTypes.func.isRequired,
+    title : PropTypes.string.isRequired,
 }
 
 export default LogginModal

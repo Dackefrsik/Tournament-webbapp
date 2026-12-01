@@ -1,10 +1,12 @@
 import CreateTornamentModal from "../ModalBodys/CreateTornamenModal";
 import { useState } from "react";
 import PropTypes from "prop-types";
+import { useNavigate } from "react-router-dom";
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({ setTournament, clear, isLoggedin, setLoggedin}) {
+function Navbar({ setTournament, clear, role}) {
 
+    const navigation = useNavigate();
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
     //#endregion
@@ -21,6 +23,10 @@ function Navbar({ setTournament, clear, isLoggedin, setLoggedin}) {
     }
     //#endregion
 
+    function logout(){
+        navigation("/")
+    }
+
     return (
         <>
             <div className="sticky-top">
@@ -30,22 +36,26 @@ function Navbar({ setTournament, clear, isLoggedin, setLoggedin}) {
                     </button>
                     <div className="collapse navbar-collapse ms-3" id="navbarNav">
                         <ul className="navbar-nav">
-                            {/*Visar kanppen när det inte finns en skapad turnering*/
-                            (tournament == null) &&
-                            <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                <div id="createTournament" type="button" className="btn buttonColor" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
-                            </li>}
-                            {/*Visas först när alla spelare är angivna*/
-                            (tournament != null) &&
+                            {role == "user" && (
+                                <>
+                                    {/*Visar kanppen när det inte finns en skapad turnering*/
+                                    (tournament == null) &&
+                                    <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                        <div id="createTournament" type="button" className="btn buttonColor" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
+                                    </li>}
+                                    {/*Visas först när alla spelare är angivna*/
+                                    (tournament != null) &&
+                                    <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                        <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
+                                    </li>}
+                            
+                                </>
+                            )}
+                            
                             <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
-                            </li>}
-                            {
-                            (isLoggedin) &&
-                            <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                <div className="btn buttonColor" type="button" onClick={() => setLoggedin(!isLoggedin)}>Logg out</div>
+                                <div className="btn buttonColor" type="button" onClick={logout}>Logg out</div>
                             </li>
-                            }
+                            
                         </ul>
                     </div>
                 </nav>
@@ -59,10 +69,9 @@ function Navbar({ setTournament, clear, isLoggedin, setLoggedin}) {
 
 //Validerar mina props
 Navbar.propTypes = {
-    setTournament : PropTypes.func.isRequired,
-    clear : PropTypes.func.isRequired,
-    isLoggedin : PropTypes.bool.isRequired,
-    setLoggedin : PropTypes.func.isRequired
+    setTournament : PropTypes.func,
+    clear : PropTypes.func,
+    role : PropTypes.func.isRequired
 }
 
 export default Navbar;
