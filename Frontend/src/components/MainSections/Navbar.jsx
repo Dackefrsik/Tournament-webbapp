@@ -1,9 +1,9 @@
-import CreateTornamentModal from "../ModalBoys/CreateTornamenModal";
+import CreateTornamentModal from "../ModalBodys/CreateTornamenModal";
 import { useState } from "react";
 import PropTypes from "prop-types";
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({ setTournament, clear, setTournamentId}) {
+function Navbar({ setTournament, clear, setTournamentId, isLoggedin, setLoggedin}) {
 
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
@@ -40,6 +40,12 @@ function Navbar({ setTournament, clear, setTournamentId}) {
                             <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
                                 <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
                             </li>}
+                            {
+                            (isLoggedin) &&
+                            <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                <div className="btn buttonColor" type="button" onClick={() => setLoggedin(!isLoggedin)}>Logg out</div>
+                            </li>
+                            }
                         </ul>
                     </div>
                 </nav>
@@ -55,7 +61,9 @@ function Navbar({ setTournament, clear, setTournamentId}) {
 Navbar.propTypes = {
     setTournament : PropTypes.func.isRequired,
     clear : PropTypes.func.isRequired,
-    setTournamentId : PropTypes.func.isRequired
+    setTournamentId : PropTypes.func.isRequired,
+    isLoggedin : PropTypes.bool.isRequired,
+    setLoggedin : PropTypes.func.isRequired
 }
 
 export default Navbar;

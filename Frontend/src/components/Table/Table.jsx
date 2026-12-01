@@ -1,6 +1,6 @@
 import AddPlayerToTable from "./AddPlayerToTable"
 import PropTypes from "prop-types";
-import CreateAddResultModal from "../ModalBoys/CreatAddResultModal";
+import CreateAddResultModal from "../ModalBodys/CreatAddResultModal";
 //Funktion för komponent som tar emot alla spelare
 //och returnerar en tabell över turneringen
 function Table({ players, teamNames, matches, setMatches, tournamentid, setPlayers }) {

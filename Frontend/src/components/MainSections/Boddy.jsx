@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Navbar from './Navbar'
 import Main from './Main';
+import LogginModal from '../ModalBodys/LogginModal';
 
 function Boddy() {
 
@@ -15,6 +16,8 @@ function Boddy() {
 
   //useState för matcher
   const [matches, setMatch] = useState([]);
+
+  const [isLoggedin, setLoggedin] = useState(false);
   //#endregion
 
   //#region Funktion som hämntar den skapade turneringen 
@@ -40,10 +43,14 @@ function Boddy() {
   //Returnerar alla kmomponenter som ska ingå i vår DOM
   return (
     <>
-        {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
-        <Navbar setTournament={getTournament} players={players} setPlayers={setPlayers} clear={clearTournament} setTournamentId={setTournamentId} />
-
-        {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} tournamentId={tournamentId} setMatches={setMatch}/>}
+      
+      {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
+      <Navbar setTournament={getTournament} players={players} setPlayers={setPlayers} clear={clearTournament} setTournamentId={setTournamentId} isLoggedin={isLoggedin} setLoggedin={setLoggedin} />
+      {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} tournamentId={tournamentId} setMatches={setMatch}/>}
+      
+      { !isLoggedin && 
+          <LogginModal setLoggedin={setLoggedin}/>
+      }
     </>
   )
 }

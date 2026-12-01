@@ -1,7 +1,7 @@
 import mysql.connector
 from flask import Flask, jsonify, request
 from databaseconnection import databasse_connection
-
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask_cors import CORS
 
 app = Flask(__name__)
@@ -167,6 +167,7 @@ def create_table():
         mydb.close()
 # endregion
 
+# region Add result to databse
 @app.route("/api/addResult", methods=["POST"])
 def postResult():
 
@@ -212,7 +213,56 @@ def postResult():
 
     finally: 
         mydb.close()
+#endregion
 
+@app.route("/api/Loggin", methods=["POST"])
+def loggin():
+
+    data = request.get_json()
+    username = data.get("username")
+    password = data.get("password")
+
+    if not username or not password:
+        return jsonify({"error": "Användarnamn och lösenord krävs"}), 400
+    
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor(dictionary=True) as cursor:
+
+            sql = """
+                SELECT User_id, Username, Password_hash, Role, Is_active
+                FROM users
+                WHERE Username = %s
+            """
+
+            values = (
+                username,
+            )
+
+            cursor.execute(sql, values)
+
+            user = cursor.fetchone()
+
+            if user and check_password_hash(user["Password_hash"], password):
+                return jsonify({
+                    "success" : True,
+                    "username" : user["Username"],
+                    "role" : user["Role"]
+                }), 200
+
+            return jsonify({
+                "success" : False,
+                "error" : "Felaktigt användarnman eller lösenord"
+            }), 401
+
+    except mysql.connector.Error as err:
+        mydb.rollback()
+        return jsonify({"error": str(err)}), 500
+    finally:
+        mydb.close()
 
 if __name__ == "__main__":
     app.run(debug=True, port=8081)

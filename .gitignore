@@ -1,9 +1,13 @@
 # Ignoting databese connection to hide credential 
 /Backend/databaseconnection.py
 
+# Ignoring pasword hasher test file
+/Backend/hash_password.py
+
 # Python cache
 __pycache__/
 *.pyc
 
 # .env
 .env
+
