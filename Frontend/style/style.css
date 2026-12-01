@@ -113,3 +113,14 @@ nav{
 
 }
 /*#endregion*/
+
+
+.responsive-with-login{
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .responsive-with-login{
+        width: 50%;
+    }
+}

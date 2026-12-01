@@ -9,8 +9,6 @@ function Boddy() {
   //useState för att kunna hämta den skapade tävlingen 
   const [tournament, setTournament] = useState(null);
 
-  const [tournamentId, setTournamentId] = useState(null);
-
   //useState för spelare
   const [players, setPlayers] = useState([]);
 
@@ -18,15 +16,6 @@ function Boddy() {
   const [matches, setMatch] = useState([]);
 
   const [isLoggedin, setLoggedin] = useState(false);
-  //#endregion
-
-  //#region Funktion som hämntar den skapade turneringen 
-  function getTournament(currentTournament) {
-
-    //Sätter det inkommande värdet i Tornament i useState
-    setTournament(currentTournament);
-
-  }
   //#endregion
 
   //#region Funktion för att tömma nuvarande turnering och börja om
@@ -45,8 +34,8 @@ function Boddy() {
     <>
       
       {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
-      <Navbar setTournament={getTournament} players={players} setPlayers={setPlayers} clear={clearTournament} setTournamentId={setTournamentId} isLoggedin={isLoggedin} setLoggedin={setLoggedin} />
-      {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} tournamentId={tournamentId} setMatches={setMatch}/>}
+      <Navbar setTournament={setTournament} players={players} setPlayers={setPlayers} clear={clearTournament} isLoggedin={isLoggedin} setLoggedin={setLoggedin} />
+      {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} setMatches={setMatch}/>}
       
       { !isLoggedin && 
           <LogginModal setLoggedin={setLoggedin}/>

@@ -38,7 +38,9 @@ def create_tournament():
 
         return jsonify({
             "message": "Tournament created successfully!",
-            "tournament_id": cursor.lastrowid
+            "tournament_id": cursor.lastrowid,
+            "start_date": data["start_date"],
+            "end_date": data["end_date"] ,
         }), 201
 
     except mysql.connector.Error as err:
@@ -215,6 +217,7 @@ def postResult():
         mydb.close()
 #endregion
 
+# region Loggin
 @app.route("/api/Loggin", methods=["POST"])
 def loggin():
 
@@ -263,6 +266,7 @@ def loggin():
         return jsonify({"error": str(err)}), 500
     finally:
         mydb.close()
+# endregion 
 
 if __name__ == "__main__":
     app.run(debug=True, port=8081)

@@ -3,7 +3,7 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({ setTournament, clear, setTournamentId, isLoggedin, setLoggedin}) {
+function Navbar({ setTournament, clear, isLoggedin, setLoggedin}) {
 
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
@@ -52,7 +52,7 @@ function Navbar({ setTournament, clear, setTournamentId, isLoggedin, setLoggedin
             </div>
             {/*Kallar på CreateTornamentModalBody när användaren klickar på knappen Create tournament
             tar emot funktionen returnTornament för att kunna returnera resultatet från modalen */}
-            <CreateTornamentModal returnTournament={returnTournament} setTournamentId={setTournamentId} />
+            <CreateTornamentModal returnTournament={returnTournament}/>
         </>
     );
 }
@@ -61,7 +61,6 @@ function Navbar({ setTournament, clear, setTournamentId, isLoggedin, setLoggedin
 Navbar.propTypes = {
     setTournament : PropTypes.func.isRequired,
     clear : PropTypes.func.isRequired,
-    setTournamentId : PropTypes.func.isRequired,
     isLoggedin : PropTypes.bool.isRequired,
     setLoggedin : PropTypes.func.isRequired
 }

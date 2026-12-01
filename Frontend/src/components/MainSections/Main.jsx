@@ -218,7 +218,7 @@ class Player {
 //#endregion
 
 //Funktion som hanterar applikationens body tar emto den skapade truneringen
-function Main({ tournament, setPlayers, players, matches, tournamentId, setMatches}) {
+function Main({ tournament, setPlayers, players, matches, setMatches}) {
 
     const[teamNames, setTeamNames] = useState(null)
 
@@ -235,7 +235,7 @@ function Main({ tournament, setPlayers, players, matches, tournamentId, setMatch
         <>
             {/*Skriver ut komponenten för att ange deltager med namn
             En gång för varje spelare som angets när tävlingen satts upp*/ }
-            {tournament != null && <AddPlayer returnPlayer={returnPlayer} players={players} tournamentid={tournamentId} returnTeamNames={setTeamNames}/>}
+            {tournament != null && <AddPlayer returnPlayer={returnPlayer} players={players} tournamentid={tournament.tournament_id} returnTeamNames={setTeamNames}/>}
 
             {/*Kollar om alla spelare är inmatade och visar tabellen med spelare*/}
             {(teamNames != null && teamNames != null ) && <Table teamNames={teamNames} matches={matches} players={[...players].sort((a, b) => {
@@ -249,7 +249,7 @@ function Main({ tournament, setPlayers, players, matches, tournamentId, setMatch
                     return b.getPoints() - a.getPoints();
                 }
 
-            })} setMatches={setMatches} tournamentid={tournamentId} setPlayers={setPlayers}/>}
+            })} setMatches={setMatches} tournamentid={tournament.tournament_id} setPlayers={setPlayers} tournament={tournament}/>}
 
         </>
 
@@ -264,7 +264,6 @@ Main.propTypes ={
         PropTypes.object.isRequired
     ),
     matches : PropTypes.array.isRequired,
-    tournamentId : PropTypes.any.isRequired,
     setMatches : PropTypes.func.isRequired
 }
 

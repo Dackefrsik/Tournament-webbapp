@@ -57,7 +57,7 @@ function LogginModal({setLoggedin}){
 
     return(
         
-        <dialog className="dialog p-0 rounded-2 border-0 w-100" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
+        <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
         <div className="dialog-header bg-primary w-100 p-3">
             <h1 className="dialog-title text-white" id="LogginDialogLabel">Loggin</h1>
         </div>

@@ -96,11 +96,6 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
         let options = []
         options.push(<option value="" disabled selected>Välj ett lag</option>)
         players.map((player, i) => {
-
-            console.log("Player:", player);
-            console.log("Name:", player.name);
-            console.log("Type:", typeof player.name);
-
             options.push(
                 <option value={player.name} key={i} data-player_id={player.player_id}>{player.name}</option>
             )
@@ -129,134 +124,140 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                         if (awayGoalRef.current.value !== "" && Number.isInteger(awayGoal) && awayGoal >= 0) {
 
                             if(matchDateRef.current.value && matchDateRef.current.value != null){
-                                //Variabel för att kolla om vald match har spelats eller ej
-                                let matchCheck = true;
 
-                                //Testloop som loggar i consolen om matchen redan har spelats
-                                matches.forEach(singelMatch => {
-                                    if (singelMatch.getHome() == selectedHomeTeam && singelMatch.getAway() == selectedAwayTeam) {
-                                        clearError();
-                                        setErrorText("Matchen har redan spelats!");
-                                        matchCheck = false;
-                                    }
-                                })
+                                if (matchDateRef.current.value >= tournament.start_date && matchDateRef.current.value <= tournament.end_date){
+                                    //Variabel för att kolla om vald match har spelats eller ej
+                                    let matchCheck = true;
 
-                                //Variabel för ny match 
-                                let newMatch;
-
-                                // Kollar om matchen inte har spelats
-                                if (matchCheck) {
-
-                                    let home_id = null;
-                                    let away_id = null;
-
-                                    console.log("Playes:", players)
-
-                                    players.map((player) => {
-                                        if(player.name === selectedHomeTeam)  {
-                                            home_id = player.tournament_team_id;
-
-                                            console.log(home_id)
-                                        }
-                                        else if(player.name === selectedAwayTeam){
-                                            away_id = player.tournament_team_id;
-                                        
-                                            console.log(away_id)
+                                    //Testloop som loggar i consolen om matchen redan har spelats
+                                    matches.forEach(singelMatch => {
+                                        if (singelMatch.getHome() == selectedHomeTeam && singelMatch.getAway() == selectedAwayTeam) {
+                                            clearError();
+                                            setErrorText("Matchen har redan spelats!");
+                                            matchCheck = false;
                                         }
                                     })
 
-                                    console.log("Home ID:", home_id);
-                                    console.log("Away ID:", away_id);
+                                    //Variabel för ny match 
+                                    let newMatch;
 
-                                    //Skapar en ny match
-                                    newMatch = new match(
-                                        tournament,
-                                        home_id,
-                                        away_id,
-                                        selectedHomeTeam,
-                                        selectedAwayTeam,
-                                        homeGoal,
-                                        awayGoal,
-                                        matchDateRef.current.value
-                                    );
-                                    
-                                    await postMatch(newMatch)
+                                    // Kollar om matchen inte har spelats
+                                    if (matchCheck) {
 
-                                    //Kallar på funktion för att tömma formuläret
-                                    clearForm();
+                                        let home_id = null;
+                                        let away_id = null;
 
-                                    //Setter matchen genom att kopiera de tidigare och lägga till den nya
-                                    setMatches(prevMatches => [...prevMatches, newMatch]);
+                                        console.log("Playes:", players)
 
-                                    //Går igenom alla splare
-                                    setPlayers(players => players.map(player => {
+                                        players.map((player) => {
+                                            if(player.name === selectedHomeTeam)  {
+                                                home_id = player.tournament_team_id;
 
-                                        //Checkar om spelaren var hemma
-                                        if (player.name == newMatch.getHome()) {
+                                                console.log(home_id)
+                                            }
+                                            else if(player.name === selectedAwayTeam){
+                                                away_id = player.tournament_team_id;
+                                            
+                                                console.log(away_id)
+                                            }
+                                        })
 
-                                            //Kollar om det var seger
-                                            if (newMatch.homeGoal > newMatch.awayGoal) {
+                                        console.log("Home ID:", home_id);
+                                        console.log("Away ID:", away_id);
 
-                                                if(charedPoint.current?.checked){
-                                                    return player.incrementPointSuddenWin().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                        //Skapar en ny match
+                                        newMatch = new match(
+                                            tournament,
+                                            home_id,
+                                            away_id,
+                                            selectedHomeTeam,
+                                            selectedAwayTeam,
+                                            homeGoal,
+                                            awayGoal,
+                                            matchDateRef.current.value
+                                        );
+                                        
+                                        await postMatch(newMatch)
 
+                                        //Kallar på funktion för att tömma formuläret
+                                        clearForm();
+
+                                        //Setter matchen genom att kopiera de tidigare och lägga till den nya
+                                        setMatches(prevMatches => [...prevMatches, newMatch]);
+
+                                        //Går igenom alla splare
+                                        setPlayers(players => players.map(player => {
+
+                                            //Checkar om spelaren var hemma
+                                            if (player.name == newMatch.getHome()) {
+
+                                                //Kollar om det var seger
+                                                if (newMatch.homeGoal > newMatch.awayGoal) {
+
+                                                    if(charedPoint.current?.checked){
+                                                        return player.incrementPointSuddenWin().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+
+                                                    }
+                                                    else{
+                                                        return player.incrementPoint().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+
+                                                    }
                                                 }
-                                                else{
-                                                    return player.incrementPoint().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                //Kollar om det var oavgjort
+                                                else if (newMatch.homeGoal == newMatch.awayGoal) {
+                                                    return player.incrementPointDraw().addMatch(newMatch);
+                                                }
+                                                //Förlust
+                                                else {
+                                                    if(charedPoint.current?.checked){
+                                                        return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
 
+                                                    }
+                                                    else{
+                                                        return player.reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    }
                                                 }
                                             }
-                                            //Kollar om det var oavgjort
-                                            else if (newMatch.homeGoal == newMatch.awayGoal) {
-                                                return player.incrementPointDraw().addMatch(newMatch);
-                                            }
-                                            //Förlust
-                                            else {
-                                                if(charedPoint.current?.checked){
-                                                    return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                            //Kollar om spearen var borta
+                                            else if (player.name == newMatch.getAway()) {
+                                                //Kollar om det var förlust
+                                                if (newMatch.homeGoal > newMatch.awayGoal) {
+                                                    modal.hide();
 
+                                                    if(charedPoint.current?.checked){
+                                                        return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    }
+                                                    else{
+                                                        return player.reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    }
                                                 }
-                                                else{
-                                                    return player.reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                //Kollar om det var oavgjort
+                                                else if (newMatch.homeGoal == newMatch.awayGoal) {
+                                                    modal.hide();
+                                                    return player.incrementPointDraw().addMatch(newMatch);
+                                                }
+                                                //Seger
+                                                else {
+                                                    modal.hide();
+                                                    
+                                                    if(charedPoint.current?.checked){
+                                                        return player.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    }
+                                                    else{
+                                                        return player.incrementPoint().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    }
                                                 }
                                             }
+                                            modal.hide();
+                                            return player
                                         }
-                                        //Kollar om spearen var borta
-                                        else if (player.name == newMatch.getAway()) {
-                                            //Kollar om det var förlust
-                                            if (newMatch.homeGoal > newMatch.awayGoal) {
-                                                modal.hide();
-
-                                                if(charedPoint.current?.checked){
-                                                    return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
-                                                }
-                                                else{
-                                                    return player.reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
-                                                }
-                                            }
-                                            //Kollar om det var oavgjort
-                                            else if (newMatch.homeGoal == newMatch.awayGoal) {
-                                                modal.hide();
-                                                return player.incrementPointDraw().addMatch(newMatch);
-                                            }
-                                            //Seger
-                                            else {
-                                                modal.hide();
-                                                
-                                                if(charedPoint.current?.checked){
-                                                    return player.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
-                                                }
-                                                else{
-                                                    return player.incrementPoint().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
-                                                }
-                                            }
-                                        }
-                                        modal.hide();
-                                        return player
+                                        )
+                                        )
                                     }
-                                    )
-                                    )
                                 }
+                                clearError();
+                                setErrorTextMatchDate("Matchen måste spelas när turneringen pågår!")
+                                
                             }
                             else{
                                 clearError();

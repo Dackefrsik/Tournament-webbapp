@@ -8,10 +8,13 @@ const API_URL = import.meta.env.VITE_API_URL;
 class tournament {
 
     //Konstruktor för att skapa en turnering
-    constructor(sport, antalDeltagare, antalMatcher) {
+    constructor(tournament_id, sport, antalDeltagare, antalMatcher, start_date, end_date) {
+        this.tournament_id = tournament_id,
         this.sport = sport,
         this.antalDeltagare = antalDeltagare,
-        this.antalMatcher = antalMatcher
+        this.antalMatcher = antalMatcher,
+        this.start_date = start_date,
+        this.end_date = end_date
     }
 
 }
@@ -22,7 +25,7 @@ class tournament {
  * Den tar emot funktionen returnTournament för att kunna
  * returnera den nya funktionen
  */
-function CreateTornamentModalBody({ returnTournament, setTournamentId }) {
+function CreateTornamentModalBody({ returnTournament }) {
 
     //#region useRefs
     //useRef som tar emot värden för antalet spelare och matcher
@@ -57,7 +60,7 @@ function CreateTornamentModalBody({ returnTournament, setTournamentId }) {
     //#endregion
 
     //#region funktion som sparas i createTornamennt 
-    const createTornement = () => {
+    const createTornement = async () => {
 
         resetError();
         //Tar emot värden för spelare och matcher
@@ -74,8 +77,8 @@ function CreateTornamentModalBody({ returnTournament, setTournamentId }) {
                     //Kollar om det finns ett datum då turneringen ska avslutas
                     if(end_date.current.value){
                         //Skapar en ny funktion utifrån konstrunktorn i klassen tournament
-                        let newTournament = new tournament(sport, tournamentName, antalMatcher, start_date, end_date);
                         
+                        let newTournament = null;
                         const fetchAPI = async() => {
                             try {
                                 const response = await axios.post(`${API_URL}/api/create_tournament`,
@@ -87,13 +90,23 @@ function CreateTornamentModalBody({ returnTournament, setTournamentId }) {
                                         end_date: end_date.current.value
                                     }
                                 )
-                                setTournamentId(response.data.tournament_id)
+                                newTournament = new tournament(
+                                    response.data.tournament_id,
+                                    sport,
+                                    tournamentName,
+                                    antalMatcher,
+                                    response.data.start_date,
+                                    response.data.end_date
+                                );
                                 console.log("ID: ", response.data.tournament_id)
+                                if (newTournament === null) {
+                                    return;
+                                }
                             } catch (error){
                                 console.log("Error posting to tournaments:", error)
                             }
                             };
-                            fetchAPI()
+                            await fetchAPI()
 
                         //Tömmer input fälten i modalen 
                         tournamentNameRef.current.value = "";
@@ -220,7 +233,6 @@ function CreateTornamentModalBody({ returnTournament, setTournamentId }) {
 //Validerar mina props
 CreateTornamentModalBody.propTypes = {
     returnTournament : PropTypes.func.isRequired,
-    setTournamentId : PropTypes.func.isRequired
 }
 
 export default CreateTornamentModalBody;

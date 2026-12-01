@@ -32,8 +32,6 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
             if (inputNameRef.current.value.trim().length >= 3) {
                 //Kollar om spelaren redan är registrerad
                 if (!playerExist(inputNameRef.current.value.trim())) {
-                    
-                    console.log("Tournamentid: ", tournamentid)
 
                     const fetchAPI = async () => {
                         const response = await axios.post(

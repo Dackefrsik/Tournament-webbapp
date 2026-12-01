@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import CreateAddResultModal from "../ModalBodys/CreatAddResultModal";
 //Funktion för komponent som tar emot alla spelare
 //och returnerar en tabell över turneringen
-function Table({ players, teamNames, matches, setMatches, tournamentid, setPlayers }) {
+function Table({ players, teamNames, matches, setMatches, setPlayers, tournament }) {
 
     //Vektor som håller i alla raderna för
     //respektive spelare
@@ -55,8 +55,7 @@ function Table({ players, teamNames, matches, setMatches, tournamentid, setPlaye
                     players={players} 
                     matches={matches} 
                     setMatches={setMatches} 
-                    tournament={tournamentid}
-                    player={players}
+                    tournament={tournament}
                 />
             </>
     )
@@ -68,8 +67,8 @@ Table.propTypes = {
     teamNames : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
-    tournamentid : PropTypes.any.isRequired,
-    setPlayers : PropTypes.func.isRequired
+    setPlayers : PropTypes.func.isRequired,
+    tournament : PropTypes.object.isRequired
 };
 
 export default Table
