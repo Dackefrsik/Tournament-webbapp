@@ -29,34 +29,36 @@ function Navbar({ setTournament, clear, role}) {
 
     return (
         <>
-            <div className="sticky-top">
-                <nav className="navbar navbar-expand-lg">
-                    <button className="navbar-toggler ms-auto me-2 buttonColor" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-                    <div className="collapse navbar-collapse ms-3" id="navbarNav">
-                        <ul className="navbar-nav">
-                            {role == "user" && (
-                                <>
-                                    {/*Visar kanppen när det inte finns en skapad turnering*/
-                                    (tournament == null) &&
-                                    <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                        <div id="createTournament" type="button" className="btn buttonColor" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
-                                    </li>}
-                                    {/*Visas först när alla spelare är angivna*/
-                                    (tournament != null) &&
-                                    <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                        <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
-                                    </li>}
-                            
-                                </>
-                            )}
-                            
-                            <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                <div className="btn buttonColor" type="button" onClick={logout}>Logg out</div>
-                            </li>
-                            
-                        </ul>
+            <div className="sticky-top w-100">
+                <nav className="navbar navbar-expand-lg w-100">
+                    <div className="container-fluid">
+                        <button className="navbar-toggler ms-auto me-2 buttonColor" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span className="navbar-toggler-icon"></span>
+                        </button>
+                        <div className="collapse navbar-collapse ms-3" id="navbarNav">
+                            <ul className="navbar-nav w-100 d-flex justify-content-between">
+                                
+                                {role == "user" && (
+                                    <>
+                                        {/*Visar kanppen när det inte finns en skapad turnering*/
+                                        (tournament == null) &&
+                                        <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                            <div id="createTournament" type="button" className="btn buttonColor" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
+                                        </li>}
+                                        {/*Visas först när alla spelare är angivna*/
+                                        (tournament != null) &&
+                                        <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                            <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
+                                        </li>}
+                                
+                                    </>
+                                )}                            
+                                <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
+                                    <div className="btn buttonColor" type="button" onClick={logout}>Logg out</div>
+                                </li>
+                                
+                            </ul>
+                        </div>
                     </div>
                 </nav>
             </div>
@@ -71,7 +73,7 @@ function Navbar({ setTournament, clear, role}) {
 Navbar.propTypes = {
     setTournament : PropTypes.func,
     clear : PropTypes.func,
-    role : PropTypes.func.isRequired
+    role : PropTypes.string.isRequired
 }
 
 export default Navbar;

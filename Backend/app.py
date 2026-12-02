@@ -254,7 +254,7 @@ def loggin():
                     "success" : True,
                     "username" : user["Username"],
                     "role" : user["Role"]
-                }), 200
+                }), 201
 
             return jsonify({
                 "success" : False,
@@ -267,6 +267,66 @@ def loggin():
     finally:
         mydb.close()
 # endregion 
+
+@app.route("/api/users", methods=["GET"])
+def get_users():
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor(dictionary=True) as cursor:
+
+            sql = """
+                SELECT * FROM users
+            """
+
+            cursor.execute(sql)
+
+            result = cursor.fetchall()
+
+            return jsonify(result), 201
+
+    except mysql.connector.Error as err:
+        mydb.rollback()
+        return jsonify({"error". str(err)}), 500
+    finally:
+        mydb.close()
+
+@app.route("/api/data", methods=["GET"])
+def getData():
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor(dictionary=True) as cursor:
+
+            sql = """
+                , tournaments  
+                """
+
+            cursor.execute("SELECT * FROM matches")
+            matches = cursor.fetchall()
+
+            cursor.execute("SELECT * FROM tournaments")
+            tournaments = cursor.fetchall()
+
+            return jsonify({
+                "matches" : matches,
+                "tournaments" : tournaments
+            }), 200
+    except mysql.connector.Error as err:
+        mydb.rollback()
+        return jsonify({"error": str(err)}), 500
+    finally:
+        mydb.close()
+
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=8081)

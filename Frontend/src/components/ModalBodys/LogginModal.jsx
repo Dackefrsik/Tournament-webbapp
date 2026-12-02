@@ -74,35 +74,35 @@ function LogginModal({setLoggedin, title}){
     return(
         
         <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
-        <div className="dialog-header bg-primary w-100 p-3">
-            <h1 className="dialog-title text-white" id="LogginDialogLabel">{title}</h1>
-        </div>
-        <div className="dialog-body ps-3 pe-3">
-    
-            <form action="POST" className="form-group">
-                <p className="textError">{usernameErrorText}</p>
-                <div className="form-floating">
-                    <input type="text" id="username" name="username" className="mb-2 form-control" ref={usernameRef} />
-                    <label htmlFor="username">Användarnamn</label>
-                </div>
+            <div className="dialog-header bg-primary w-100 p-3">
+                <h1 className="dialog-title text-white" id="LogginDialogLabel">{title}</h1>
+            </div>
+            <div className="dialog-body ps-3 pe-3">
+        
+                <form action="POST" className="form-group">
+                    <p className="textError">{usernameErrorText}</p>
+                    <div className="form-floating">
+                        <input type="text" id="username" name="username" className="mb-2 form-control" ref={usernameRef} />
+                        <label htmlFor="username">Användarnamn</label>
+                    </div>
 
-                <p className="textError">{passwordErrorText}</p>
-                <div className="form-floating">
-                    <input type="password" name="password" id="password" className="mb-2 form-control" ref={passwordRef} />
-                    <label htmlFor="passwoed">Lösenord</label>
+                    <p className="textError">{passwordErrorText}</p>
+                    <div className="form-floating">
+                        <input type="password" name="password" id="password" className="mb-2 form-control" ref={passwordRef} />
+                        <label htmlFor="passwoed">Lösenord</label>
 
-                </div>
+                    </div>
 
-            </form>
-        </div>
-        <div className="dialog-footer d-flex justify-content-end pe-3 pb-2">
-            <button 
-                type="button" 
-                className="btn btn-success"
-                onClick={() => loggin()}>
-                    Loggin
-            </button>
-        </div>
+                </form>
+            </div>
+            <div className="dialog-footer d-flex justify-content-end pe-3 pb-2">
+                <button 
+                    type="button" 
+                    className="btn btn-success"
+                    onClick={() => loggin()}>
+                        Loggin
+                </button>
+            </div>
         </dialog>
     )
 }

@@ -124,3 +124,27 @@ nav{
         width: 50%;
     }
 }
+
+.user-action {
+    width: 1%;
+    white-space: nowrap;
+    visibility: visible;
+    cursor: pointer;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+@media (min-width: 768px) and (hover: hover) {
+    .user-action {
+        visibility: hidden;
+    }
+
+    tr:hover .user-action {
+        visibility: visible;
+    }
+}
+
+.stat-width{
+    width: 12rem;
+}
+
