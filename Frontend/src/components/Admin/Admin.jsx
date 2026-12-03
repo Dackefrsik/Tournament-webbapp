@@ -10,7 +10,7 @@ import Tournaments from "./Tournaments";
 
 function Admin(){
 
-    //const [isLoggedin, setLoggedin] = useState(true)
+    const [isLoggedin, setLoggedin] = useState(true)
 
     const[users, setUsers] = useState([])
     const[matches, setMatches] = useState([])
@@ -38,10 +38,10 @@ function Admin(){
 
     return(
         <>
-            <Navbar role={"admin"}/>
+            <Navbar role={"admin"} setLoggedIn={setLoggedin}/>
             <div className="container mt-5">
                 <Stats users={users} matches={matches} tournaments={tournaments}/>
-                <Users users={users}/>
+                <Users users={users} setUsers={setUsers}/>
                 <Tournaments tournaments={tournaments} /> 
                 
             </div>

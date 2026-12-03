@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({ setTournament, clear, role}) {
+function Navbar({ setTournament, clear, role, setLoggedIn}) {
 
     const navigation = useNavigate();
     //#region useStates
@@ -25,6 +25,7 @@ function Navbar({ setTournament, clear, role}) {
 
     function logout(){
         navigation("/")
+        setLoggedIn(false)
     }
 
     return (
@@ -73,7 +74,8 @@ function Navbar({ setTournament, clear, role}) {
 Navbar.propTypes = {
     setTournament : PropTypes.func,
     clear : PropTypes.func,
-    role : PropTypes.string.isRequired
+    role : PropTypes.string.isRequired,
+    setLoggedIn : PropTypes.string.isRequired
 }
 
 export default Navbar;

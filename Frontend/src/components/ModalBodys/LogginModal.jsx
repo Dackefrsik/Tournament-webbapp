@@ -24,25 +24,34 @@ function LogginModal({setLoggedin, title}){
 
         if(usernameRef.current.value.trim() !== ""){
             if(passwordRef.current.value.trim() !== ""){
-                //Test
-                const response = await logginControl()
+                
+                try{
+                    const response = await logginControl()
 
-                console.log("Response: ", response)
+                    console.log("Response: ", response)
 
-                if(response.data.success){
-                    setLoggedin(true)
-                    if(response.data.role === "admin"){
-                        navigation("/admin")
+                    if(response.data.success && response.data.Is_active === 1){
+                        setLoggedin(true)
+                        if(response.data.role === "admin"){
+                            navigation("/admin")
+                        }
+                        else if(response.data.role === "user"){
+                            navigation("/")
+                        }
                     }
-                    else if(response.data.role === "user"){
-                        navigation("/")
+                    else{
+                        setLoggedin(false)
                     }
-                }
-                else{
-                    setLoggedin(false)
-                }
+                }catch(error){
+                setLoggedin(false)
 
-                console.log("data:", response.data)
+                setPasswordErrorText(
+                    error.response?.data?.error ||
+                    "Inloggningen misslyckades, inaktiverad användare"
+                )
+            }
+
+                
             }
             else{    
                 setPasswordErrorText("Måste ange ett lösenord!")

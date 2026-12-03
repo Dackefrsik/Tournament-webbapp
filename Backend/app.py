@@ -253,8 +253,15 @@ def loggin():
                 return jsonify({
                     "success" : True,
                     "username" : user["Username"],
-                    "role" : user["Role"]
+                    "role" : user["Role"],
+                    "Is_active" : user["Is_active"]
                 }), 201
+
+            if user["Is_active"] == 0:
+                return jsonify({
+                    "success" : False,
+                    "error" : "Inaktiverad användare"
+                }), 403
 
             return jsonify({
                 "success" : False,
@@ -268,6 +275,7 @@ def loggin():
         mydb.close()
 # endregion 
 
+# region get users
 @app.route("/api/users", methods=["GET"])
 def get_users():
 
@@ -294,7 +302,9 @@ def get_users():
         return jsonify({"error". str(err)}), 500
     finally:
         mydb.close()
+# endregion
 
+# region get data
 @app.route("/api/data", methods=["GET"])
 def getData():
 
@@ -325,8 +335,119 @@ def getData():
         return jsonify({"error": str(err)}), 500
     finally:
         mydb.close()
+# endregion
+
+# region create user
+@app.route("/api/createUser", methods=["POST"])
+def createUser():
+
+    data = request.get_json()
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor() as cursor:
+            sql = """INSERT INTO users
+            (Username, Password_hash, Role, Is_active)
+            VALUES (%s, %s, %s,%s)
+            """
+
+            values = (
+                data["Username"],
+                generate_password_hash(data["Password"]),
+                data["Role"],
+                data["Is_active"]
+            )
+
+            cursor.execute(sql, values)
+            return jsonify({
+                "message": "User successfully added",
+                "user": {
+                    "User_id": cursor.lastrowid,
+                    "Username": data["Username"],
+                    "Role": data["Role"],
+                    "Is_active": data["Is_active"]
+                }
+            }), 201
+        
+        mydb.commit()
+
+        return jsonify({
+            "message" : "Match successfully added",
+        }), 201
+    except mysql.connector.Error as err:
+        if mydb is not None:
+            mydb.rollback()
+        
+        return jsonify({"error": str(err)}), 500
+
+    finally:
+        mydb.close()
+#endregion
+
+# region update user
+@app.route("/api/users/<int:user_id>", methods=["PATCH"])
+def updateUser(user_id):
+
+    data = request.get_json()
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor() as cursor:
+            sql = """ UPDATE users
+                SET Username = %s,
+                    Password_hash = %s,
+                    Role = %s,
+                    Is_active = %s
+                WHERE User_id = %s
+            """
+
+            password = data.get("Password")
+
+            password_hash = generate_password_hash(password) if password else None
+
+            values = (
+                data["Username"],
+                password_hash,
+                data["Role"],
+                data["Is_active"],
+                data["Id"],
+            )
+
+            cursor.execute(sql, values)
+            mydb.commit()
+            return jsonify({
+                "message": "User successfully added",
+                "user": {
+                    "User_id": data["Id"],
+                    "Username": data["Username"],
+                    "Role": data["Role"],
+                    "Is_active": data["Is_active"]
+                    }
+                }), 201
+        
 
 
+        return jsonify({
+            "message" : "User successfuly updated",
+        }), 201
+
+    except mysql.connector.Error as err:
+        if mydb is not None:
+            mydb.rollback()
+
+        return jsonify({"error" : str(err)}), 500
+
+    finally:
+        mydb.close()
+# endregion
 
 if __name__ == "__main__":
     app.run(debug=True, port=8081)
