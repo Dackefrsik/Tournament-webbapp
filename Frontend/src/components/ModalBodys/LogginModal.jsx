@@ -30,7 +30,7 @@ function LogginModal({setLoggedin, title}){
 
                     console.log("Response: ", response)
 
-                    if(response.data.success && response.data.Is_active === 1){
+                    if(response.data.success){
                         setLoggedin(true)
                         if(response.data.role === "admin"){
                             navigation("/admin")

@@ -34,7 +34,7 @@ function Boddy() {
     <>
       
       {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
-      <Navbar setTournament={setTournament} players={players} setPlayers={setPlayers} clear={clearTournament} role={"user"} setLoggedIn={setLoggedin}/>
+      <Navbar setTournament={setTournament} players={players} setPlayers={setPlayers} clear={clearTournament} role={"user"} setLoggedIn={setLoggedin} isLoggedIn={isLoggedin}/>
       {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} setMatches={setMatch}/>}
       
       { !isLoggedin && 

@@ -38,7 +38,7 @@ function Admin(){
 
     return(
         <>
-            <Navbar role={"admin"} setLoggedIn={setLoggedin}/>
+            <Navbar role={"admin"} setLoggedIn={setLoggedin} isLoggedIn={isLoggedin}/>
             <div className="container mt-5">
                 <Stats users={users} matches={matches} tournaments={tournaments}/>
                 <Users users={users} setUsers={setUsers}/>
