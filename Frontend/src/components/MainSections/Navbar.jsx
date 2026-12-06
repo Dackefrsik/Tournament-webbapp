@@ -14,7 +14,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
     const [existingTournaments, setExistingTournaments] = useState([])
-    const[torunamentOptions, setTournamentOptions] = useState([])
+    const [torunamentOptions, setTournamentOptions] = useState([])
 
     //#endregion
 
@@ -79,9 +79,9 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             tournament => tournament.Tournament_id === Number(tournamentId)
         )
 
-        if(!selectTournament) return;
+        if(!selectedTournament) return;
 
-        const tournament = {
+        const newTournament = {
             tournament_id: selectedTournament.Tournament_id,
             sport: selectedTournament.Sport_id,
             antalMatcher: selectedTournament.Matches_per_team,
@@ -89,14 +89,14 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             end_date: selectedTournament.End_date
         }
 
-        setTournament(tournament)
-        setCurrentTournament(tournament)
-        tournamentInformation(tournament.tournament_id)
+        setTournament(newTournament)
+        setCurrentTournament(newTournament)
+        tournamentInformation(newTournament)
     }
 
-    async function tournamentInformation(tournament_id) {
+    async function tournamentInformation(newTournament) {
 
-        const response = await axios.get(`${API_URL}/api/tournament_teams/${tournament_id}`)
+        const response = await axios.get(`${API_URL}/api/tournament_teams/${newTournament.tournament_id}`)
 
         console.log(response.data)
 
@@ -104,6 +104,8 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
 
         const teams = response.data.teams
         const matches = response.data.matches
+
+        console.log("Vald turnerign:", tournament)
 
         const existingPlayers = teams.map(team => 
             new Player(
@@ -114,14 +116,18 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                 0,
                 0,
                 [],
-                selectTournament.Sport_id
+                newTournament.sport
             )
         )
 
         setPlayers(existingPlayers)
-
         setMatches(matches)
         setTeams(teams)
+    }
+
+    function onClear(){
+        setTournamentOptions()
+        createTournamentOptions()
     }
 
     return (
@@ -145,7 +151,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                         {/*Visas först när alla spelare är angivna*/
                                         (tournament != null) &&
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div className="btn buttonColor navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
+                                            <div className="btn buttonColor navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null); onClear()}}>Clear tournament</div>
                                         </li>}
 
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
