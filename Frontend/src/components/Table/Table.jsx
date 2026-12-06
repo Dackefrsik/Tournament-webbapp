@@ -3,15 +3,15 @@ import PropTypes from "prop-types";
 import CreateAddResultModal from "../ModalBodys/CreatAddResultModal";
 //Funktion för komponent som tar emot alla spelare
 //och returnerar en tabell över turneringen
-function Table({ players, teamNames, matches, setMatches, setPlayers, tournament }) {
+function Table({ players, teams, matches, setMatches, setPlayers, tournament }) {
 
     //Vektor som håller i alla raderna för
     //respektive spelare
     let playerRows = [];
 
     //#region for-loop som går igenom alla spelare och skapar rader för dem
-    teamNames.forEach((name, i) => {
-            console.log("Name: ", name)
+    teams.forEach((team, i) => {
+            console.log("Name: ", team)
             //Skapar en ny rad utifrån komponenten AddPlayerTpTable
             let playerRow = <AddPlayerToTable i={i} player={players[i]} />
 
@@ -64,7 +64,7 @@ function Table({ players, teamNames, matches, setMatches, setPlayers, tournament
 //Validerar mina props
 Table.propTypes = {
     players : PropTypes.arrayOf(PropTypes.object).isRequired,
-    teamNames : PropTypes.array.isRequired,
+    teams : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
     setPlayers : PropTypes.func.isRequired,

@@ -4,10 +4,11 @@ import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
+import Player from '../../js/player'
 
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn}) {
+function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable, setPlayers}) {
 
     const navigation = useNavigate();
     //#region useStates
@@ -98,6 +99,29 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn}) {
         const response = await axios.get(`${API_URL}/api/tournament_teams/${tournament_id}`)
 
         console.log(response.data)
+
+        setShowTable(response.data.teams.length > 0)
+
+        const teams = response.data.teams
+        const matches = response.data.matches
+
+        const existingPlayers = teams.map(team => 
+            new Player(
+                team.Team_id,
+                team.Name,
+                team.Tournament_team_id,
+                0,
+                0,
+                0,
+                [],
+                selectTournament.Sport_id
+            )
+        )
+
+        setPlayers(existingPlayers)
+
+        setMatches(matches)
+        setTeams(teams)
     }
 
     return (
@@ -155,7 +179,11 @@ Navbar.propTypes = {
     clear : PropTypes.func,
     role : PropTypes.string.isRequired,
     setLoggedIn : PropTypes.string.isRequired,
-    isLoggedIn : PropTypes.bool.isRequired
+    isLoggedIn : PropTypes.bool.isRequired,
+    setMatches : PropTypes.func,
+    setTeams : PropTypes.func,
+    setShowTable : PropTypes.func,
+    setPlayers : PropTypes.func
 }
 
 export default Navbar;
