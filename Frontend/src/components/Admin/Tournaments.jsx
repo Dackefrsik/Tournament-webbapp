@@ -2,7 +2,7 @@ import PropTypes from "prop-types"
 import { useRef, useState } from "react"
 import EditTournament from "./EditTournament"
 
-function Tournaments({tournaments}){
+function Tournaments({tournaments, setTournament}){
 
     const dialogRef = useRef(null)
     const[selectedTournament, setSelectedTournament] = useState(null)
@@ -86,14 +86,15 @@ function Tournaments({tournaments}){
                     </tbody>
                 </table>
             </div>
-            <EditTournament selectedTournament={selectedTournament} dialogRef={dialogRef}/>
+            <EditTournament selectedTournament={selectedTournament} dialogRef={dialogRef} setTournament={setTournament}/>
         </>
     )
 
 }
 
 Tournaments.propTypes = {
-    tournaments : PropTypes.array.isRequired
+    tournaments : PropTypes.array.isRequired,
+    setTournament : PropTypes.any.isRequired
 }
 
 export default Tournaments

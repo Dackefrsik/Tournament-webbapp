@@ -42,7 +42,7 @@ function Admin(){
             <div className="container mt-5">
                 <Stats users={users} matches={matches} tournaments={tournaments}/>
                 <Users users={users} setUsers={setUsers}/>
-                <Tournaments tournaments={tournaments} /> 
+                <Tournaments tournaments={tournaments} setTournament={setTournaments}/> 
                 
             </div>
 

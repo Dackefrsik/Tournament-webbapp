@@ -189,7 +189,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                         </label>
                         <input type="password" name="pasword" id="password" placeholder="*****" className="form-control" ref={PasswordRef} onChange={() => passwordChange()} />
 
-                        <label htmlFor="role" className="ps-2 nt-2">
+                        <label htmlFor="role" className="ps-2 mt-2">
                             Role
                             <span className="text-danger">
                                 {roleAsterix}

@@ -424,7 +424,7 @@ def updateUser(user_id):
             cursor.execute(sql, values)
             mydb.commit()
             return jsonify({
-                "message": "User successfully added",
+                "message": "User successfully updated",
                 "user": {
                     "User_id": data["Id"],
                     "Username": data["Username"],
@@ -434,6 +434,63 @@ def updateUser(user_id):
                 }), 201
         
 
+
+        return jsonify({
+            "message" : "User successfuly updated",
+        }), 201
+
+    except mysql.connector.Error as err:
+        if mydb is not None:
+            mydb.rollback()
+
+        return jsonify({"error" : str(err)}), 500
+
+    finally:
+        mydb.close()
+# endregion
+
+# region update sprot
+@app.route("/api/tournament/<int:tournament_id>", methods=["PATCH"])
+def updateTournament(tournament_id):
+
+    data = request.get_json()
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor() as cursor:
+            sql = """ UPDATE tournaments
+                SET Name = %s,
+                    Matches_per_team = %s,
+                    Start_date = %s,
+                    End_date = %s
+                WHERE Tournament_id = %s
+                """
+
+            values = (
+                data["Name"],
+                data["Matches_per_team"],
+                data["Start_date"],
+                data["End_date"],
+                tournament_id
+            )
+
+            cursor.execute(sql, values)
+            mydb.commit()
+
+            return jsonify({
+                "message" : "Tournament successfully updated",
+                "tournament" : {
+                    "Tournament_id" : data["Tournament_id"],
+                    "Name" : data["Name"],
+                    "Matches_per_team" : data["Matches_per_team"],
+                    "Start_date" : data["Start_date"],
+                    "End_date" : data["End_date"]
+                }
+            }), 201
 
         return jsonify({
             "message" : "User successfuly updated",
