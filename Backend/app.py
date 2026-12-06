@@ -316,10 +316,6 @@ def getData():
 
         with mydb.cursor(dictionary=True) as cursor:
 
-            sql = """
-                , tournaments  
-                """
-
             cursor.execute("SELECT * FROM matches")
             matches = cursor.fetchall()
 
@@ -504,6 +500,61 @@ def updateTournament(tournament_id):
 
     finally:
         mydb.close()
+# endregion
+
+#  region tournament teams
+@app.route("/api/tournament_teams/<int:tournament_id>", methods=["GET"])
+def tournament_team(tournament_id):
+
+    cursor = None
+    mydb = None
+
+    try:
+        mydb = databasse_connection()
+
+        with mydb.cursor(dictionary=True) as cursor:
+
+            sql = """
+                SELECT tournament_teams.*, teams.*
+                FROM tournament_teams
+                INNER JOIN teams
+                    ON tournament_teams.Team_id = teams.Team_id
+                WHERE tournament_teams.Tournament_id = %s
+            """
+
+            values = (
+                tournament_id,
+            )
+
+            cursor.execute(sql, values)
+            teams = cursor.fetchall()
+
+            if teams:
+                sql = """
+                    SELECT * FROM matches
+                    WHERE Tournament_id = %s
+                """
+
+                cursor.execute(sql, (tournament_id,))
+                matches = cursor.fetchall()
+            else:
+                print("No teams")
+            mydb.commit()
+
+            return jsonify({
+                "teams" : teams,
+                "matches" : matches
+            }), 209
+    except mysql.connector.Error as err:
+        if mydb is not None:
+            mydb.rollback()
+
+        return jsonify({"error" : str(err)}), 500
+
+    finally:
+        mydb.close()
+
+
 # endregion
 
 if __name__ == "__main__":

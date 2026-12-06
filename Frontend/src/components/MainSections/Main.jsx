@@ -221,9 +221,9 @@ class Player {
 function Main({ tournament, setPlayers, players, matches, setMatches}) {
 
     const[teamNames, setTeamNames] = useState(null)
-
     //#region Funktion som tar emot alla inmatad spelares namn
     function returnPlayer(playerName, player_id, tournament_team_id) {
+
         let newPlayer = new Player(player_id, playerName, tournament_team_id, 0, 0, 0, [], tournament.sport);
 
         //Kopierar tidigare spelare och lägger till den nya

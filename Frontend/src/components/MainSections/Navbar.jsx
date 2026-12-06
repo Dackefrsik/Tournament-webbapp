@@ -1,15 +1,25 @@
 import CreateTornamentModal from "../ModalBodys/CreateTornamenModal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL;
+
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({ setTournament, clear, role, setLoggedIn, isLoggedIn}) {
+function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn}) {
 
     const navigation = useNavigate();
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
+    const [existingTournaments, setExistingTournaments] = useState([])
+    const[torunamentOptions, setTournamentOptions] = useState([])
+
     //#endregion
+
+    useEffect(() => {
+        createTournamentOptions()
+    },[])
 
     //#region Funktion för att kunna spara den skapade turneringen 
     function returnTournament(newTournament) {
@@ -28,6 +38,68 @@ function Navbar({ setTournament, clear, role, setLoggedIn, isLoggedIn}) {
         setLoggedIn(false)
     }
 
+    async function createTournamentOptions(){
+
+        const response = await axios.get(`${API_URL}/api/data`)
+        setExistingTournaments(response.data.tournaments)
+
+        const options = [<option value="" disabled selected key="default">Välj befintlig turnering</option>]
+
+        response.data.tournaments.map(tournament => {
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const startDate = new Date(tournament.Start_date);
+            startDate.setHours(0, 0, 0, 0);
+
+            const endDate = new Date(tournament.End_date);
+            endDate.setHours(0, 0, 0, 0);
+
+            if((startDate <= today && endDate >= today) || startDate >= today){
+                options.push(
+                <option 
+                    value={tournament.Tournament_id}
+                    key={tournament.Tournament_id}>
+                    {tournament.Name}
+                </option>
+                )
+
+                setTournamentOptions(options)
+
+
+            }
+        })
+    }
+
+    function selectTournament(tournamentId){
+
+        const selectedTournament = existingTournaments.find(
+            tournament => tournament.Tournament_id === Number(tournamentId)
+        )
+
+        if(!selectTournament) return;
+
+        const tournament = {
+            tournament_id: selectedTournament.Tournament_id,
+            sport: selectedTournament.Sport_id,
+            antalMatcher: selectedTournament.Matches_per_team,
+            start_date: selectedTournament.Start_date,
+            end_date: selectedTournament.End_date
+        }
+
+        setTournament(tournament)
+        setCurrentTournament(tournament)
+        tournamentInformation(tournament.tournament_id)
+    }
+
+    async function tournamentInformation(tournament_id) {
+
+        const response = await axios.get(`${API_URL}/api/tournament_teams/${tournament_id}`)
+
+        console.log(response.data)
+    }
+
     return (
         <>
             <div className="sticky-top w-100">
@@ -37,26 +109,32 @@ function Navbar({ setTournament, clear, role, setLoggedIn, isLoggedIn}) {
                             <span className="navbar-toggler-icon"></span>
                         </button>
                         <div className="collapse navbar-collapse ms-3" id="navbarNav">
-                            <ul className="navbar-nav w-100 d-flex justify-content-between">
+                            <ul className="navbar-nav w-100 d-flex justify-content-between align-items-center">
                                 
                                 {role == "user" && (
                                     <>
                                         {/*Visar kanppen när det inte finns en skapad turnering*/
                                         (tournament == null) &&
                                         <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div id="createTournament" type="button" className="btn buttonColor" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
+                                            <div id="createTournament" type="button" className="btn buttonColor navbar-control py-1" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
                                         </li>}
                                         {/*Visas först när alla spelare är angivna*/
                                         (tournament != null) &&
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div className="btn buttonColor" type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
+                                            <div className="btn buttonColor navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null)}}>Clear tournament</div>
                                         </li>}
+
+                                        <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                            <select name="selectTournament" id="selectTournament" className="form-control navbar-control py-1" onChange={(e) => selectTournament(e.target.value)}>
+                                                {torunamentOptions}
+                                            </select>
+                                        </li>
                                 
                                     </>
                                 )}
                                 {isLoggedIn &&                           
                                     <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
-                                        <div className="btn buttonColor" type="button" onClick={logout}>Logg out</div>
+                                        <div className="btn buttonColor navbar-control py-1" type="button" onClick={logout}>Logg out</div>
                                     </li>
                                 }
                             </ul>

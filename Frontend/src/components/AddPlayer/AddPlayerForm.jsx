@@ -44,7 +44,10 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
                         return response.data.player_id;
                     };
 
+                    
+                    
                     const fetchAPI2 = async (playerID) => {
+
                         const response2 = await axios.post(
                             `${API_URL}/api/tournament_teams`,
                             {
