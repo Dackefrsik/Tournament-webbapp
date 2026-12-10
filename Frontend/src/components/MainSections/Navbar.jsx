@@ -67,8 +67,6 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                 )
 
                 setTournamentOptions(options)
-
-
             }
         })
     }
@@ -120,7 +118,9 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             )
         )
 
-        setPlayers(existingPlayers)
+        const calculatedPlayers = calculateStandings(existingPlayers, matches)
+
+        setPlayers(calculatedPlayers)
         setMatches(matches)
         setTeams(teams)
     }
@@ -128,6 +128,54 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
     function onClear(){
         setTournamentOptions()
         createTournamentOptions()
+    }
+
+    // Function for calculating current standings to generet a correct tabel
+    function calculateStandings(teams, matches){
+
+        console.log(teams)
+        console.log(matches)
+
+        matches.forEach(match => {
+
+            const homeIndex = teams.findIndex(
+                team => team.tournament_team_id === match.Home_tournament_team_id
+            )
+
+            const awayIndex = teams.findIndex(
+                team => team.tournament_team_id == match.Away_tournament_team_id 
+            )
+
+            if(homeIndex === -1 || awayIndex === -1) {
+                return;
+            } 
+
+
+            let homePlayer = teams[homeIndex]
+            let awayPlayer = teams[awayIndex]
+            
+            homePlayer = homePlayer.addGoalDif(match.Home_goals - match.Away_goals)
+            awayPlayer = awayPlayer.addGoalDif(match.Away_goals - match.Home_goals)
+
+            if(match.Home_goals > match.Away_goals){
+                homePlayer = homePlayer.incrementPoint()
+            }
+            else if(match.Away_goals > match.Home_goals){
+                awayPlayer = awayPlayer.incrementPoint()
+            }
+            else {
+                homePlayer = homePlayer.incrementPointDraw()
+                awayPlayer = awayPlayer.incrementPointDraw()
+            }
+
+            homePlayer = homePlayer.addMatch(match)
+            awayPlayer = awayPlayer.addMatch(match)
+
+            teams[homeIndex] = homePlayer
+            teams[awayIndex] = awayPlayer
+        })
+
+        return teams
     }
 
     return (
