@@ -71,8 +71,8 @@ function AddPlayerToTable({ i, player }) {
             <tr key={i} className="" onClick={() => clickTable(i)}>
                 <td className="text-center ">{i + 1} </td>
                 <td className="text-center ">{player.name}</td>
-                <td className="text-center ">{player.points} pt</td>
-                <td className="text-center ">{player.matches.length} st</td>
+                <td className="text-center points">{player.points}</td>
+                <td className="text-center ">{player.matches.length}</td>
                 <td className="text-center ">{player.goalDif}</td>    
             </tr>
             {playerMatches}

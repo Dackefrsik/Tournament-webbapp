@@ -1,11 +1,33 @@
 /*Variabler för färgerna*/
-:root{
-    --Primary : #007BFF;
-    --Secondary : #FF7300;
-    --Light : #F8F9FA;
-    --Dark : #212529;
-    --Gray : #D6D8DB;
-    --ScrollBar : #999;
+:root {
+    /* Navigation */
+    --color-navbar: #0F172A;
+    --color-navbar-button: #334155;
+    --color-navbar-button-hover: #475569;
+
+    /* Primärfärger */
+    --color-primary: #1E293B;
+    --color-accent: #059669;
+    --color-accent-hover: #047857;
+    --color-secondary: #CBD5E1;
+    --color-secundary-hover: #E2E8F0;
+
+    /* Bakgrundsfärger */
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+
+    /* Textfärger */
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #64748B;
+
+    /* Kantlinjer */
+    --color-border: #94A3B8;
+
+    /* Tabeller */
+    --color-table-header: #F1F5F9;
+
+    /* Felmeddelanden */
+    --color-error: #DC2626;
 }
 
 /*#region Body*/
@@ -16,24 +38,76 @@ html {
 
 /*Bakgrundsfärg för body*/
 body{
-    background-color: var(--Light);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
 }
 /*#endregion*/
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.primary-button:hover {
+    background-color: var(--color-accent-hover);
+}
 
 /*#region Navbar*/
 /*Sätter backgrundsfärg för navbar*/
 nav{
-    background-color: var(--Primary);
+    background-color: var(--color-navbar);
+    color: var(--color-surface);
 }
 /*#endregion*/
 
 /*#region knappar*/
 /*Sätter färger på knappar*/
-.buttonColor, .buttonColor:hover{
-    background-color: var(--Secondary);
+.button-color-nav{
+    background-color: var(--color-navbar-button);
     border-radius: 0.4rem;
-    color: var(--Light);
+    color: var(--color-surface);
     font-size: 1.15rem;
+}
+
+.button-color-nav:hover {
+    background-color: var(--color-navbar-button-hover);
+}
+
+.button-color-main {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+}
+
+.button-color-main:hover{
+    background-color: var(--color-accent-hover);
+    color: var(--color-surface);
+}
+
+.button-color-secondary {
+    background-color: var(--color-secundary);
+    color: var(--color-primary);
+    border: 2px solid var(--color-border);
+}
+
+.button-color-secondary:hover {
+    background-color: var(--color-secundary-hover);
+    color: var(--color-primary);
+}
+
+.bg-active{
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    font-weight: bold;
+}
+
+.bg-inactive{
+    background-color: var(--color-border);
+    color: var(--color-surface);
+    font-weight: bold;
+}
+
+.form-control{
+    border: 2px solid var(--color-border);
 }
 
 /*Sätter färger på knapparna som stänger ner modals*/
@@ -49,27 +123,43 @@ nav{
 /*#region modal*/
 /*Stylar headern i modal*/
 .modal-header{
-    background-color: var(--Primary);
-    color: var(--Light);
+    background-color: var(--color-primary);
+    color: var(--color-background);
 }
 
 /*Sätter backgrundsfärg på resterande modal*/
 .modal-body, .modal-footer{
     background-color: var(--Light);
 }
+
+.modal-border-top {
+    border-top: 2px solid var(--color-border);
+}
 /*#endregion*/
 
 /*#region addPlayerCard*/
 /*Sätter bakgrund på "korten" där man anger nya spelare*/
-.addPlayerCard{
-    background-color: var(--Light);
-    border: 3px solid var(--Dark);
+.add-player-card{
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 2rem;
+}
+
+.add-player-header{
+    color: var(--color-primary);
+}
+
+.player-buttons{
+    max-width: 1200px;
+    margin: 0 auto;
 }
 /*#endregion*/
 
 /*#region Error text*/
-.textError{
-    color: var(--Secondary);
+.text-Error{
+    color: var(--color-error);
     min-height: 20px;
     max-height: 20px;
     padding-left: 3px;
@@ -85,35 +175,34 @@ nav{
 
 /*#region scrollbar*/
 /**/
-::-webkit-scrollbar{
+/* ::-webkit-scrollbar{
     width: 1rem; 
     background: #007BFF; 
 
-}
+} */
 
 /*Utseende för spåret som cscrollen åker i*/
-::-webkit-scrollbar-track {
+/* ::-webkit-scrollbar-track {
     background: var(--Light);
     margin-top: 66px;
-}
+} */
 
 /*Utseende för scrollbarens draghandtag*/
-::-webkit-scrollbar-thumb {
+/* ::-webkit-scrollbar-thumb {
     background: var(--ScrollBar);
     border-radius: 8px;
     border: 0.3rem solid var(--Light);
     margin-top: 20px;
-}
+} */
 
 /*Utseende för scrollbarens draghandtag när någon rör vid den*/
-::-webkit-scrollbar-thumb:hover {
+/* ::-webkit-scrollbar-thumb:hover {
     background: var(--ScrollBar);
     border: 0.3rem solid var(--Light);
     margin-top: 20px;
 
-}
+} */
 /*#endregion*/
-
 
 .responsive-with-login{
     width: 100%;
@@ -151,3 +240,52 @@ nav{
 .navbar-control {
     height: 38px;
 }
+
+/*#region table*/
+.table thead th{
+    color: var(--color-primary);
+    background-color: var(--color-table-header);
+}
+
+.table tbody td {
+    color: var(--color-text-primary);
+}
+
+.table-border{
+    border: 2px solid var(--color-border);
+}
+
+.table-border-top{
+    border-top: 2px solid var(--color-border);
+}
+
+.table-border-right{
+    border-right: 2px solid var(--color-border);
+}
+
+.table-border-left{
+    border-left: 2px solid var(--color-border);
+}
+
+.table-border-bottom{
+    border-bottom: 2px solid var(--color-border);
+}
+
+.table-group-divider{
+    border-top:  2px solid var(--color-primary);
+}
+
+.table thead tr:last-child th:not(.user-action){
+    border-top: 2px solid var(--color-border);
+    border-bottom:  2px solid var(--color-primary);
+}
+
+.table tbody tr:last-child td:not(.user-action) {
+    border-bottom: 2px solid var(--color-border);
+}
+
+.points{
+    font-weight: 600;
+}
+
+/*#endreagion*/

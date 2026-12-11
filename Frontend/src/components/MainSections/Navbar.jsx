@@ -183,7 +183,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             <div className="sticky-top w-100">
                 <nav className="navbar navbar-expand-lg w-100">
                     <div className="container-fluid">
-                        <button className="navbar-toggler ms-auto me-2 buttonColor" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <button className="navbar-toggler ms-auto me-2 button-color-nav" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span className="navbar-toggler-icon"></span>
                         </button>
                         <div className="collapse navbar-collapse ms-3" id="navbarNav">
@@ -194,16 +194,16 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                         {/*Visar kanppen när det inte finns en skapad turnering*/
                                         (tournament == null) &&
                                         <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div id="createTournament" type="button" className="btn buttonColor navbar-control py-1" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
+                                            <div id="createTournament" type="button" className="btn button-color-nav navbar-control py-1" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
                                         </li>}
                                         {/*Visas först när alla spelare är angivna*/
                                         (tournament != null) &&
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div className="btn buttonColor navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null); onClear()}}>Clear tournament</div>
+                                            <div className="btn button-color-nav navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null); onClear()}}>Clear tournament</div>
                                         </li>}
 
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <select name="selectTournament" id="selectTournament" className="form-control navbar-control py-1" onChange={(e) => selectTournament(e.target.value)}>
+                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1" onChange={(e) => selectTournament(e.target.value)}>
                                                 {torunamentOptions}
                                             </select>
                                         </li>
@@ -212,7 +212,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                 )}
                                 {isLoggedIn &&                           
                                     <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
-                                        <div className="btn buttonColor navbar-control py-1" type="button" onClick={logout}>Logg out</div>
+                                        <div className="btn button-color-nav navbar-control py-1" type="button" onClick={logout}>Logg out</div>
                                     </li>
                                 }
                             </ul>

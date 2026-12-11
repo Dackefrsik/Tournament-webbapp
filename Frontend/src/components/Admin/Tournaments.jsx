@@ -19,12 +19,12 @@ function Tournaments({tournaments, setTournament}){
                 <table className="table">
                     <thead>
                         <tr>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">ID</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">Sport</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">Name</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">Matches per team</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">Start date</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">End date</th>
+                            <th className="px-2 px-md-4 table-border-left d-none d-md-table-cell ">ID</th>
+                            <th className="px-2 px-md-4">Sport</th>
+                            <th className="px-2 px-md-4">Name</th>
+                            <th className="px-2 px-md-4 d-none d-md-table-cell">Matches per team</th>
+                            <th className="px-2 px-md-4 d-none d-md-table-cell">Start date</th>
+                            <th className="px-2 px-md-4 table-border-right d-none d-md-table-cell">End date</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -50,23 +50,23 @@ function Tournaments({tournaments, setTournament}){
 
                             return (
                                 <tr key={i} >
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">
+                                    <td className="px-2 px-md-4 d-none d-md-table-cell table-border-left">
                                         {tournament.Tournament_id}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4">
                                         {sport}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4">
                                         {tournament.Name}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">
+                                    <td className="px-2 px-md-4 d-none d-md-table-cell">
                                         {tournament.Matches_per_team}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">
+                                    <td className="px-2 px-md-4 d-none d-md-table-cell">
                                         {new Date(tournament.Start_date).toLocaleDateString("sv-SE")}
 
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle d-none d-md-table-cell">
+                                    <td className="px-2 px-md-4 d-none d-md-table-cell table-border-right">
                                         {new Date(tournament.End_date).toLocaleDateString("sv-SE")}
                                     </td>
                                     <td

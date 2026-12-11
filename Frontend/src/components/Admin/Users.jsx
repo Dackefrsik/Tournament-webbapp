@@ -29,7 +29,7 @@ function Users({users, setUsers}){
             <div className="w-100">
                 <div className="d-flex justify-content-between mb-1 pe-2">
                     <h2>User management</h2>
-                    <button className="btn btn-success me-4 text-white d-inline-flex align-items-center"
+                    <button className="btn button-color-main me-4 text-white d-inline-flex align-items-center"
                             onClick={() => addUser()}>
                         Add user 
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#FFFFFF" className="bi bi-plus-lg ms-1" viewBox="0 0 16 16" stroke="white" strokeWidth="0.8">
@@ -41,30 +41,30 @@ function Users({users, setUsers}){
                 <table className="table">
                     <thead>
                         <tr>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">ID</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">Username</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">Role</th>
-                            <th className="px-2 px-md-4 border border-1 border-secondary-subtle">Status</th>
+                            <th className="px-2 px-md-4 table-border-top table-border-left">ID</th>
+                            <th className="px-2 px-md-4 table-border-top">Username</th>
+                            <th className="px-2 px-md-4 table-border-top">Role</th>
+                            <th className="px-2 px-md-4 table-border-top table-border-right">Status</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="">
                         {users.map((user, i) => {
                             return (
                                 <tr key={i} >
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4 table-border-left">
                                         {user.User_id}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4 ">
                                         {user.Username}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4 ">
                                         {user.Role}
                                     </td>
-                                    <td className="px-2 px-md-4 border border-1 border-secondary-subtle">
+                                    <td className="px-2 px-md-4 table-border-right">
                                         <span className={`badge rounded-pill ${
                                             user.Is_active === 1
-                                                ? "bg-success-subtle text-success-emphasis"
-                                                : "bg-secondary-subtle text-secondary-emphasis"
+                                                ? "bg-active"
+                                                : "bg-inactive text-secondary-emphasis"
                                         }`}>
                                             {user.Is_active === 1 ? "Active" : "Inactive"}
                                         </span>

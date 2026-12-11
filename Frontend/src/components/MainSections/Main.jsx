@@ -1,4 +1,3 @@
-import {useState } from 'react';
 import AddPlayer from '../AddPlayer/AddPlayer.jsx';
 import Table from '../Table/Table.jsx';
 import PropTypes from 'prop-types';
@@ -6,8 +5,6 @@ import Player from '../../js/player.js'
 
 //Funktion som hanterar applikationens body tar emto den skapade truneringen
 function Main({ tournament, setPlayers, players, matches, setMatches, teams, showTable}) {
-
-    const[teamNames, setTeamNames] = useState(null)
 
     //#region Funktion som tar emot alla inmatad spelares namn
     function returnPlayer(playerName, player_id, tournament_team_id) {
@@ -27,8 +24,7 @@ function Main({ tournament, setPlayers, players, matches, setMatches, teams, sho
                 <AddPlayer 
                 returnPlayer={returnPlayer} 
                 players={players} 
-                tournamentid={tournament.tournament_id} 
-                returnTeamNames={setTeamNames}/>)}
+                tournamentid={tournament.tournament_id} />)}
 
             {/*Kollar om alla spelare är inmatade och visar tabellen med spelare*/}
             {tournament != null && showTable && ( <Table teams={teams} matches={matches} players={[...players].sort((a, b) => {

@@ -116,14 +116,14 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
     return(
         <>
             <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editTournamentDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
-                <div className="dialog-header bg-primary w-100">
+                <div className="dialog-header modal-header w-100">
                     <h1 className="dialog-title text-white p-2" id="exampleDialogLabel">Edit {selectedTournament?.Name}</h1>
                 </div>
                 <div className="dialog-body p-2">
                     <form action="post">
                         <label htmlFor="tournamentName" className="ps-2">
                             Name
-                            <span className="text-danger">
+                            <span className="text-Error">
                                 {nameAsterix}
                             </span>
                         </label>
@@ -131,7 +131,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
                         
                         <label htmlFor="matches" className="ps-2 mt-2">
                             Matches per team
-                            <span className="text-danger">
+                            <span className="text-Error">
                                 {matchesAsterix}
                             </span>
                         </label>
@@ -139,7 +139,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
 
                         <label htmlFor="startDate" className="ps-2 mt-2">
                             Start date
-                            <span className="text-danger">
+                            <span className="text-Error">
                                 {startDateAsterix}
                             </span>
                         </label>
@@ -147,7 +147,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
 
                         <label htmlFor="endDate" className="ps-2 mt-2">
                             End date
-                            <span className="text-danger">
+                            <span className="text-Error">
                                 {endDateAsterix}
                             </span>
                         </label>
@@ -155,10 +155,10 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
                     
                     </form>
                 </div>
-                <div className="dialog-footer d-flex justify-content-end p-2 border-top border-dark">
-                    <button type="button" className="btn btn-outline-secondary ms-2" data-bs-dismiss="dialog" onClick={() => {dialogRef.current.close()
+                <div className="dialog-footer d-flex justify-content-end p-2 modal-border-top">
+                    <button type="button" className="btn button-color-secondary ms-2" data-bs-dismiss="dialog" onClick={() => {dialogRef.current.close()
                     }}>Cancel</button>
-                    <button type="button" className="btn btn-success ms-1 me-2" onClick={() => updateTournament()}>Save changes</button>
+                    <button type="button" className="btn button-color-main ms-1 me-2" onClick={() => updateTournament()}>Save changes</button>
                 </div>
             </dialog>
         </>

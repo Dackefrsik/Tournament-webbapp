@@ -112,11 +112,11 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
     }
 
     return (
-        <form action="" className="form-group " >
+        <form action="" className="form-group add-player" >
             <div className="d-flex flex-column">
                 <div className="row">
                     {/*Skriver ut errortext*/}
-                    <p className="p-3 textError"> {errorTextSpelare} </p>
+                    <p className="p-3 text-Error"> {errorTextSpelare} </p>
                 </div>
                 <div className="row">
                     <div className="col">
@@ -127,8 +127,8 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
                         </div>
                     </div>
                     <div className="col-auto d-flex gap-2">
-                        <input type="submit" value="Add" className="btn btn-success flex-fill" onClick={handleClick} ref={buttonRef} />
-                        <input type="submit" value="Remove" className="btn btn-outline-danger flex-fill" onClick={removePlayer} ref={removePlayerRef} />
+                        <input type="submit" value="Add" className="btn button-color-main flex-fill" onClick={handleClick} ref={buttonRef} />
+                        <input type="submit" value="Remove" className="btn button-color-secondary flex-fill" onClick={removePlayer} ref={removePlayerRef} />
                     </div>
                 </div>
             </div>

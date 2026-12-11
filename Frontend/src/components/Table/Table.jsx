@@ -25,7 +25,7 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
             <div className={"d-md-block d-flex justify-content-end gap-2 me-1 ms-md-3"}>
                 <button
                         type="button"
-                        className="btn btn-primary mt-2"
+                        className="btn button-color-main mt-2"
                         data-bs-toggle="modal"
                         data-bs-target="#ModalAddResult"
                     >
@@ -34,14 +34,14 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
             </div>
 
             <div className="container d-flex justify-content-center mt-3">
-                <table className="table table-bordered" >
+                <table className="table table-border" >
                     <thead>
                         <tr key={0}>
-                            <th scope="col" className="text-center w-20">Place</th>
-                            <th scope="col" className="text-center w-5">Name</th>
-                            <th scope="col" className="text-center w-20">Points</th>
+                            <th scope="col" className="text-center w-20">Rank</th>
+                            <th scope="col" className="text-center w-5">Team</th>
+                            <th scope="col" className="text-center w-20">Pts</th>
                             <th scope="col" className="text-center w-20">GP</th>
-                            <th scope="col" className="text-center w-20">GD +/-</th>
+                            <th scope="col" className="text-center w-20">GD</th>
                         </tr>
                     </thead>
                     <tbody className="table-group-divider" key={1}>

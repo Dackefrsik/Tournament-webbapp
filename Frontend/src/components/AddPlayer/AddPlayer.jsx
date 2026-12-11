@@ -5,7 +5,7 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 
 
-function AddPlayer({returnPlayer, players, tournamentid, returnTeamNames}) {
+function AddPlayer({returnPlayer, players, tournamentid}) {
 
     // Håller reda på vilka spelarformulär som visas
     const [playerForms, setPlayerForms] = useState([]);
@@ -55,8 +55,6 @@ function AddPlayer({returnPlayer, players, tournamentid, returnTeamNames}) {
                 const teamName = response.data.map(team => team.Name);
 
                 console.log("Names in create: ", teamName)
-
-                returnTeamNames(teamName)
                 
 
             } catch (error){
@@ -66,9 +64,7 @@ function AddPlayer({returnPlayer, players, tournamentid, returnTeamNames}) {
             setErrorMessage(null)
         }
         else{
-            setErrorMessage(
-                <p className="text-danger fw-semibold">Error! Add at least two teams</p>
-            )
+            setErrorMessage("Add at least two teams!")
 
         }
         
@@ -76,25 +72,27 @@ function AddPlayer({returnPlayer, players, tournamentid, returnTeamNames}) {
 
     return (
         <>
-            <div className={buttonVisibilitie ? "d-md-block d-flex justify-content-end gap-2 me-1 ms-md-3" : "d-none"}>
-                <button
-                    type="button"
-                    className="btn btn-primary mt-2 me-md-2"
-                    onClick={addNewPlayer}
-                >
-                    New player
-                </button>
-                <button
-                    type="button"
-                    className="btn btn-success mt-2"
-                    onClick={showInitialTable}
+            <div className="player-buttons">
+                <div className={buttonVisibilitie ? "" : "d-none"}>
+                    <button
+                        type="button"
+                        className="btn button-color-secondary mt-2 me-md-2"
+                        onClick={addNewPlayer}
                     >
-                    Done    
-                </button>
-                
-            </div>
-            <div className="mt-1 me-1 ms-md-2 d-flex justify-content-end d-md-block">
-                {errorMessage}
+                        New player
+                    </button>
+                    <button
+                        type="button"
+                        className="btn button-color-main mt-2"
+                        onClick={showInitialTable}
+                        >
+                        Done    
+                    </button>
+                    
+                </div>
+                <div className="mt-1 me-1 ms-md-2 d-flex justify-content-end d-md-block">
+                    <p className="text-Error">{errorMessage}</p>
+                </div>
             </div>
 
             {playerForms.map(player => (
@@ -102,10 +100,10 @@ function AddPlayer({returnPlayer, players, tournamentid, returnTeamNames}) {
                 player.visible && (
 
                     <div
-                        className="addPlayer p-2 m-1 rounded-3 addPlayerCard"
+                        className="p-2 rounded-3 add-player-card"
                         key={player.id}
                     >
-                        <h3 className="mt-2 ms-2">
+                        <h3 className="mt-2 ms-2 add-player-header">
                             Player {player.number}
                         </h3>
 
@@ -128,7 +126,6 @@ AddPlayer.propTypes = {
     returnPlayer: PropTypes.func.isRequired,
     players: PropTypes.arrayOf(PropTypes.object),
     tournamentid : PropTypes.any.isRequired,
-    returnTeamNames : PropTypes.any.isRequired
 };
 
 export default AddPlayer;

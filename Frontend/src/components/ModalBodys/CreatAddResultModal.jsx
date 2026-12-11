@@ -2,59 +2,26 @@ import PropTypes from "prop-types"
 import { useEffect, useState, useRef } from "react"
 import axios from "axios"
 const API_URL = import.meta.env.VITE_API_URL;
-
-//#region klass för varje match
-class match {
-    constructor(tournament_id, home_id, away_id, home, away, homeGoal, awayGoal, matchDate) {
-        this.tournament_id = tournament_id
-        this.home_id = home_id
-        this.away_id = away_id
-        this.home = home;
-        this.away = away;
-        this.homeGoal = homeGoal;
-        this.awayGoal = awayGoal;
-        this.matchDate = matchDate
-    }
-
-    getHome() {
-        return this.home;
-    }
-
-    getHomeGoal() {
-        return this.homeGoal;
-    }
-
-    getAway() {
-        return this.away;
-    }
-
-    getAwayGoal() {
-        return this.awayGoal;
-    }
-}
-//#endregion
+import match from "../../js/matchs";
 
 function CreateAddResultModal({ setPlayers, players, matches, setMatches, tournament}) {
 
     //#region UseRefs
     //useRef för att kunna hämta värden från formuläret 
-    const[selectedHomeTeam, setSelectedHoamTeam] = useState(null)
-    const homeGoalRef = useRef("");
-    const[selectedAwayTeam, setSelectedAwayTeam] = useState(null)
-    const awayGoalRef = useRef("");
-    const charedPoint = useRef("");
+    const homeTeamRef = useRef(null)
+    const homeGoalRef = useRef(null);
+    const awayTeamRef = useRef(null)
+    const awayGoalRef = useRef(null);
+    const charedPoint = useRef(null);
     const matchDateRef = useRef(null)
 
     //Usref för modalen 
-    const modalRef = useRef("");
+    const modalRef = useRef(null);
     //#endregion
 
     //#region Usestates
     //Usestate för matcher
     //const [matches, setMatch] = useState([]);
-
-    //Usestate för att gömma modalen 
-    const [modal, setModal] = useState(null);
 
     //Errortext match
     const [errorText, setErrorText] = useState("");
@@ -67,37 +34,30 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
     //#region Useeffect som används för att komma åt referensen av modalens nuvarande instans 
     useEffect(() => {
-    const element = modalRef.current;
+        const element = modalRef.current;
 
-    if (!element) return;
+        if (!element) return;
 
-    const modalInstance =
-        window.bootstrap.Modal.getOrCreateInstance(element);
+        const handleHidden = () => {
+            clearForm();
+        };
 
-    setModal(modalInstance);
+        element.addEventListener("hidden.bs.modal", handleHidden)
 
-    const handleShown = () => {
-        if (charedPoint.current) {
-            charedPoint.current.checked = false;
-        }
-    };
+        return () => {
+            element.removeEventListener("hidden.bs.modal", handleHidden);
+        };
 
-    element.addEventListener("shown.bs.modal", handleShown);
-
-    return () => {
-        element.removeEventListener("shown.bs.modal", handleShown);
-    };
-
-}, []);
+    }, []);
     //#endregion
 
     //#region Funktion för att skapa options för varje lag
     function createOption(){
         let options = []
-        options.push(<option value="" disabled selected>Välj ett lag</option>)
-        players.map((player, i) => {
+        options.push(<option value="" disabled>Välj ett lag</option>)
+        players.map((player) => {
             options.push(
-                <option value={player.name} key={i} data-player_id={player.player_id}>{player.name}</option>
+                <option value={player.name} key={player.tournament_team_id} data-player_id={player.player_id}>{player.name}</option>
             )
         })
         
@@ -108,6 +68,11 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
     //#region Funktion för att registrera matcher
     async function registerMatch() {
+
+        const selectedHomeTeam = homeTeamRef.current.value;
+        const selectedAwayTeam = awayTeamRef.current.value;
+        const isSuddenDeath = charedPoint.current?.checked ?? false;
+
         //Kolar om det har valts ett hemmalag
         if (selectedHomeTeam && selectedHomeTeam != "") {
 
@@ -154,7 +119,6 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
                                     console.log("Tournament ID:", tournament.tournament_id);
 
-
                                     // Kollar om matchen inte har spelats
                                     const matchExists = matches.some(singleMatch =>
                                             singleMatch.Home_tournament_team_id === home_id &&
@@ -166,7 +130,6 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                         setErrorText("Matchen har redan spelats!");
                                         return;
                                     }
-
                                     
                                     //Skapar en ny match
                                     newMatch = new match(
@@ -188,8 +151,8 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                         return;
                                     }
 
-                                    //Kallar på funktion för att tömma formuläret
-                                    clearForm();
+                                    //Kallar på funktion för att stänga formuläret
+                                    closeModal();
 
                                     //Setter matchen genom att kopiera de tidigare och lägga till den nya
                                     setMatches(prevMatches => [...prevMatches, newMatch]);
@@ -203,7 +166,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                             //Kollar om det var seger
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
-                                                if(charedPoint.current?.checked){
+                                                if(isSuddenDeath){
                                                     return player.incrementPointSuddenWin().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
 
                                                 }
@@ -218,7 +181,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                             }
                                             //Förlust
                                             else {
-                                                if(charedPoint.current?.checked){
+                                                if(isSuddenDeath){
                                                     return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
 
                                                 }
@@ -232,7 +195,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                             //Kollar om det var förlust
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
-                                                if(charedPoint.current?.checked){
+                                                if(isSuddenDeath){
                                                     return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
                                                 }
                                                 else{
@@ -245,7 +208,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                             }
                                             //Seger
                                             else {
-                                            if(charedPoint.current?.checked){
+                                            if(isSuddenDeath){
                                                     return player.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
                                                 }
                                                 else{
@@ -305,16 +268,15 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
         clearError();
 
         //Tömmer inputfälten i modalen 
-        setSelectedHoamTeam(null)
-        setSelectedAwayTeam(null)
+        homeTeamRef.current.value = "";
+        awayTeamRef.current.value = "";
         homeGoalRef.current.value = "";
         awayGoalRef.current.value = "";
         matchDateRef.current.value = "";
 
-        const modalInstance =
-            window.bootstrap.Modal.getInstance(modalRef.current);
-
-        modalInstance?.hide();
+        if(charedPoint.current) {
+            charedPoint.current.checked = false;
+        }
     }
 
     function clearError() {
@@ -347,51 +309,59 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
         return respons.data
     }
 
+    function closeModal(){
+        const modalInstance = 
+            window.bootstrap.Modal.getInstance(modalRef.current);
+
+            modalInstance?.hide()
+    }
+
     return (
         <div className="modal fade" id="ModalAddResult" tabIndex="-1" aria-hidden="true" ref={modalRef}>
             <div className="modal-dialog">
                 <div className="modal-content">
                     <div className="modal-header">
                         <h1 className="modal-title fs-5 text-white" id="exampleModalLabel">Add resault</h1>
-                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div className="modal-body">
                         <div>
                             <form action="" className="form-group">
                                 <div className="d-flex flex-column">
                                     {/*Skriver ut errortext*/}
-                                    <p className="textError"> {errorTextHome} </p>
+                                    <p className="text-Error"> {errorTextHome} </p>
                                     <div className="form-floating">
                                         <select 
                                             name="Home" 
                                             className="mb-2 form-control" 
                                             id="antalDeltagare" 
-                                            onChange={(e) => setSelectedHoamTeam(e.target.value)}>
+                                            ref={homeTeamRef}
+                                            defaultValue="">
                                             {createOption()}
                                         </select>
                                             
                                         <label htmlFor="Home">Hemma</label>
                                     </div>
                                     {/*Skriver ut errortext*/}
-                                    <p className="textError"> {errorTextHomeGoal} </p>
+                                    <p className="text-Error"> {errorTextHomeGoal} </p>
                                     <div className="form-floating">
                                         <input type="number" name="HomeGoal" className="mb-2 form-control" id="antalMatcher" min="0" ref={homeGoalRef} />
                                         <label htmlFor="HomeGoal">Antal mål hemma</label>
                                     </div>
                                     {/*Skriver ut errortext*/}
-                                    <p className="textError"> {errorTextAway} </p>
+                                    <p className="text-Error"> {errorTextAway} </p>
                                     <div className="form-floating">
                                         <select 
                                             name="Away" 
                                             className="mb-2 form-control" 
                                             id="antalDeltagare" 
-                                            onChange={(e) => setSelectedAwayTeam(e.target.value)}>
+                                            ref={awayTeamRef}
+                                            defaultValue="">
                                             {createOption()}
                                         </select>
                                         <label htmlFor="antalDeltagare">Borta</label>
                                     </div>
                                     {/*Skriver ut errortext*/}
-                                    <p className="textError"> {errorTextAwayGoal} </p>
+                                    <p className="text-Error"> {errorTextAwayGoal} </p>
                                     <div className="form-floating">
                                         <input type="number" name="AwayGoal" className="form-control" id="antalMatcher" min="0" ref={awayGoalRef} />
                                         <label htmlFor="AwayGoal">Antal mål borta</label>
@@ -403,7 +373,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                         <label htmlFor="Sudden" className="btn btn-outline-primary">Sudden death/ penalties</label>
                                     </div>}
                                     
-                                    <p className="textError">{errorTextMatchDate}</p>
+                                    <p className="text-Error">{errorTextMatchDate}</p>
                                     <div className="form-floating">
                                         <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
                                         <label htmlFor="MatchDate">Ange match datum</label>
@@ -413,21 +383,21 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                             </form>
                         </div>
                         {/*Skriver ut errortext*/}
-                        <p className="textError"> {errorText} </p>
+                        <p className="text-Error"> {errorText} </p>
                     </div>
-                    <div className="modal-footer">
+                    <div className="modal-footer modal-border-top">
                         {/*Knappen som returnerar den skapade funktionen till navbar modulen*/}
                         <button 
                             type="button" 
-                            className="btn btn-outline-secondary" 
-                            onClick={() => clearForm()}
+                            className="btn button-color-secondary" 
+                            onClick={() => closeModal()}
                             >
                                 Cancel
                         </button>
                         
                         <button 
                             type="button"
-                            className="btn btn-success"
+                            className="btn button-color-main"
                             onClick={() => registerMatch()}
                             >
                                 Save result
