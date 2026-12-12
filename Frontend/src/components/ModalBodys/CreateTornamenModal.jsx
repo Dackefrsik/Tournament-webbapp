@@ -74,7 +74,6 @@ function CreateTornamentModalBody({ returnTournament }) {
                                         response.data.start_date,
                                         response.data.end_date
                                     );
-                                    console.log("ID: ", response.data.tournament_id)
                                     if (newTournament === null) {
                                         return;
                                     }
@@ -97,28 +96,28 @@ function CreateTornamentModalBody({ returnTournament }) {
                             closeModal()
                         }
                         else{
-                            setErrorTextEndDate("Måste ange ett slut datum")
+                            setErrorTextEndDate("Enter a end date")
                         }
 
                     
                     }
                     else{
-                        setErrorTextStartDate("Måste ange ett start datum")
+                        setErrorTextStartDate("Enter a start date")
                     }
                     
                 }
                 //Sätter error på antal matcher
                 else{
-                    setErrorTextMatcher("Måste ange minst 1 match!")
+                    setErrorTextMatcher("Teams must play at least one game")
                 }
             }
-            //Sätter error på antal spelare
+            //Sätter error på antal matcher
             else{
-                setErrorTextName("Måste ange ett namn");
+                setErrorTextName("Tournmanet must have a name");
             }
         }
         else{
-            setErrorTextSport("Måste välja en sport");
+            setErrorTextSport("Must chose a sport");
         }
     }
     //#endregion
@@ -166,11 +165,11 @@ function CreateTornamentModalBody({ returnTournament }) {
                                 <div className="d-flex flex-column">
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="selectTeam">Välj sport</label>
+                                            <label htmlFor="selectTeam">Chose sport</label>
                                             <p className="text-Error">{errorTextSport}</p>
                                         </div>
                                         <select name="selectTeam" id="selectTeam" className="form-select" ref={changeSportRef}>
-                                            <option disabled selected value="default">Välj sport</option>
+                                            <option disabled selected value="default">Chose sport</option>
                                             <AddSportsToModal/>
                                         </select>
                                     </div>
@@ -183,7 +182,7 @@ function CreateTornamentModalBody({ returnTournament }) {
                                     </div>
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="antalMatcher">Antal Matcher</label>
+                                            <label htmlFor="antalMatcher">Total games per team</label>
                                             <p className="text-Error"> {errorTextMatcher} </p>
                                         </div>
                                         <input type="number" name="antalMatcher" className="mb-2 form-control" id="antalMatcher" placeholder="Antal matcher" min="1" ref={antalMatcherRef}/>

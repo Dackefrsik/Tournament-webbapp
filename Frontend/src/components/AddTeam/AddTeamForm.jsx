@@ -82,18 +82,16 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
                 }
                 //Felmedelande om angiven spelare redan existerar
                 else {
-                    setErrorTextSpelare("Spelaren är redan angiven");
+                    setErrorTextSpelare("Team is allready entered");
                 }
             }
             else{
-                setErrorTextSpelare("Namn måste vara minst tre tecken!");
+                setErrorTextSpelare("Teamname must be at least three characters");
             }
-
-
         }
         //Felmedelande om spelarnamn är tomt
         else {
-            setErrorTextSpelare("Måste ange spelare vid namn!");
+            setErrorTextSpelare("Enter a teamname");
         }
 
         //.blur tar bort fokus på knappen
@@ -103,7 +101,6 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
 
     const removeteam = (event) => {
         event.preventDefault()
-        console.log("Remove team...")
         handleVisibility(buttonID);
     }
 
@@ -115,7 +112,7 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
                     <div className="col-12 col-md-8">
                         <div className="form-floating">
                             <input type="text" name="Name" className="form-control " id="Name" placeholder="Namm" ref={inputNameRef} />
-                            <label htmlFor="Name">Namn</label>
+                            <label htmlFor="Name">Name</label>
                         </div>
                     </div>
                     <div className="col-12 col-md-4 mt-2 mt-md-0 d-flex gap-2">

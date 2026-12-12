@@ -23,7 +23,7 @@ function LoginModal({setLoggedin, title}){
         clearErrorText()
 
         if(usernameRef.current.value.trim() !== ""){
-            if(passwordRef.current.value.trim() !== ""){
+            if(passwordRef.current.value !== ""){
                 
                 try{
                     const response = await LoginControl()
@@ -39,26 +39,21 @@ function LoginModal({setLoggedin, title}){
                             navigation("/")
                         }
                     }
-                    else{
-                        setLoggedin(false)
-                    }
                 }catch(error){
-                setLoggedin(false)
+                    setLoggedin(false)
 
-                setPasswordErrorText(
-                    error.response?.data?.error ||
-                    "Inloggningen misslyckades, inaktiverad användare"
-                )
-            }
-
-                
+                    setPasswordErrorText(
+                        error.response?.data?.error ||
+                        "Login filed"
+                    )
+                }                
             }
             else{    
-                setPasswordErrorText("Måste ange ett lösenord!")
+                setPasswordErrorText("Enter a password")
             }
         }
         else{
-            setUsernameErrorText("Måste ange ett användarnamn!")
+            setUsernameErrorText("Enter a username")
         }   
 
     }
@@ -87,17 +82,17 @@ function LoginModal({setLoggedin, title}){
                 <h1 className="dialog-title text-white" id="LoginDialogLabel">{title}</h1>
             </div>
             <div className="dialog-body ps-3 pe-3">
-                <form action="POST" className="form-group">
+                <form method="POST" className="form-group">
                     <p className="text-Error">{usernameErrorText}</p>
                     <div className="form-floating">
                         <input type="text" id="username" name="username" className="mb-2 form-control" ref={usernameRef} />
-                        <label htmlFor="username">Användarnamn</label>
+                        <label htmlFor="username">Username</label>
                     </div>
 
                     <p className="text-Error">{passwordErrorText}</p>
                     <div className="form-floating">
                         <input type="password" name="password" id="password" className="mb-2 form-control" ref={passwordRef} />
-                        <label htmlFor="passwoed">Lösenord</label>
+                        <label htmlFor="password">Password</label>
 
                     </div>
 

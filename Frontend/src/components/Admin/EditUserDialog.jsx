@@ -197,8 +197,8 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                         </label>
                         <select name="role" id="role" className="form-control" ref={RoleRef} onChange={() => roleChange()}>
                             <option value="" selected disabled>Change role</option>
-                            <option value="admin">admin</option>
-                            <option value="user">user</option>
+                            <option value="admin">Admin</option>
+                            <option value="user">User</option>
                         </select>
 
                         <label htmlFor="status" className="ps-2 mt-2">

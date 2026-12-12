@@ -160,7 +160,10 @@ def create_table():
 
             result = cursor.fetchall()
 
-            return jsonify(result), 200
+            return jsonify({
+                "result" : result,
+                "message" : "Table successfully created"
+                }), 200
 
     except mysql.connector.Error as err:
             mydb.rollback()
@@ -218,7 +221,7 @@ def postResult():
 #endregion
 
 # region Loggin
-@app.route("/api/Loggin", methods=["POST"])
+@app.route("/api/Login", methods=["POST"])
 def loggin():
 
     data = request.get_json()
@@ -226,7 +229,7 @@ def loggin():
     password = data.get("password")
 
     if not username or not password:
-        return jsonify({"error": "Användarnamn och lösenord krävs"}), 400
+        return jsonify({"error": "Enter username and password"}), 400
     
     mydb = None
 
@@ -249,24 +252,24 @@ def loggin():
 
             user = cursor.fetchone()
 
-            if user and check_password_hash(user["Password_hash"], password):
+            if not user or not check_password_hash(user["Password_hash"], password):
                 return jsonify({
-                    "success" : True,
-                    "username" : user["Username"],
-                    "role" : user["Role"],
-                    "Is_active" : user["Is_active"]
-                }), 201
+                    "success" : False,
+                    "error" : "Invalid username or password"
+                }), 401
 
             if user["Is_active"] == 0:
                 return jsonify({
                     "success" : False,
-                    "error" : "Inaktiverad användare"
+                    "error" : "Your account has been deactibated"
                 }), 403
 
             return jsonify({
-                "success" : False,
-                "error" : "Felaktigt användarnman eller lösenord"
-            }), 401
+                "success" : True,
+                "username" : user["Username"],
+                "role" : user["Role"],
+                "Is_active" : user["Is_active"]
+            }), 200
 
     except mysql.connector.Error as err:
         mydb.rollback()
@@ -295,7 +298,7 @@ def get_users():
 
             result = cursor.fetchall()
 
-            return jsonify(result), 201
+            return jsonify(result), 200
 
     except mysql.connector.Error as err:
         mydb.rollback()
@@ -359,8 +362,9 @@ def createUser():
             )
 
             cursor.execute(sql, values)
+            mydb.commit()
             return jsonify({
-                "message": "User successfully added",
+                "message": "User successfully created",
                 "user": {
                     "User_id": cursor.lastrowid,
                     "Username": data["Username"],
@@ -368,12 +372,7 @@ def createUser():
                     "Is_active": data["Is_active"]
                 }
             }), 201
-        
-        mydb.commit()
 
-        return jsonify({
-            "message" : "Match successfully added",
-        }), 201
     except mysql.connector.Error as err:
         if mydb is not None:
             mydb.rollback()
@@ -427,13 +426,7 @@ def updateUser(user_id):
                     "Role": data["Role"],
                     "Is_active": data["Is_active"]
                     }
-                }), 201
-        
-
-
-        return jsonify({
-            "message" : "User successfuly updated",
-        }), 201
+                }), 200
 
     except mysql.connector.Error as err:
         if mydb is not None:
@@ -445,7 +438,7 @@ def updateUser(user_id):
         mydb.close()
 # endregion
 
-# region update sprot
+# region update tournament
 @app.route("/api/tournament/<int:tournament_id>", methods=["PATCH"])
 def updateTournament(tournament_id):
 
@@ -486,11 +479,7 @@ def updateTournament(tournament_id):
                     "Start_date" : data["Start_date"],
                     "End_date" : data["End_date"]
                 }
-            }), 201
-
-        return jsonify({
-            "message" : "User successfuly updated",
-        }), 201
+            }), 200
 
     except mysql.connector.Error as err:
         if mydb is not None:
@@ -544,7 +533,8 @@ def tournament_team(tournament_id):
             return jsonify({
                 "teams" : teams,
                 "matches" : matches
-            }), 209
+            }), 200
+
     except mysql.connector.Error as err:
         if mydb is not None:
             mydb.rollback()

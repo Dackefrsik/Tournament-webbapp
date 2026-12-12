@@ -101,8 +101,6 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     let home_id = null;
                                     let away_id = null;
 
-                                    console.log("Playes:", teams)
-
                                     teams.map((Team) => {
                                         if(Team.name === selectedHomeTeam)  {
                                             home_id = Team.tournament_team_id;
@@ -116,8 +114,6 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                         }
                                     })
 
-                                    console.log("Tournament ID:", tournament.tournament_id);
-
                                     // Kollar om matchen inte har spelats
                                     const matchExists = matches.some(singleMatch =>
                                             singleMatch.Home_tournament_team_id === home_id &&
@@ -126,7 +122,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
 
                                     if (matchExists) {
                                         clearError();
-                                        setErrorTextHome("Matchen har redan spelats!");
+                                        setErrorTextHome("The match has already been played");
                                         return;
                                     }
                                     
@@ -145,8 +141,8 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     try {
                                         await postMatch(newMatch);
                                     } catch (error) {
-                                        console.error("Kunde inte spara matchen:", error);
-                                        setErrorTextHome("Resultatet kunde inte sparas!");
+                                        console.error("Couldn't save game", error);
+                                        setErrorTextHome("Could not save the result");
                                         return;
                                     }
 
@@ -222,41 +218,41 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                 }
                                 else {
                                     clearError();
-                                    setErrorTextMatchDate("Matchen måste spelas när turneringen pågår!")
+                                    setErrorTextMatchDate("The match has to be played during the tournament")
                                 }
                             }
                             else{
                                 clearError();
-                                setErrorTextMatchDate("Det behöver anges en matchdag!")
+                                setErrorTextMatchDate("You need to enter a matchday")
                             }
                             
                         }
                         //Visar fel för bortamål
                         else {
                             clearError();
-                            setErrorTextAwayGoal("Bortamål måste anges och vara minst 0!");
+                            setErrorTextAwayGoal("Enter the away teams goals");
                         }
                     }
                     else{
                         clearError();
-                        setErrorTextHome("Ett lag kan inte möta sig själv!")
+                        setErrorTextHome("A team can't play against itself")
                     }
                 }
                 //Visar fel för bortnamn
                 else {
                     clearError();
-                    setErrorTextAway("Måste välja en spelare!");
+                    setErrorTextAway("You must chose an away team");
                 }
             }
             //Visar fel för hemmamål
             else {
                 clearError();
-                setErrorTextHomeGoal("Hemmamål måste anges och vara minst 0!");
+                setErrorTextHomeGoal("Enter the home teams goals");
             }
         }
         else {
             clearError();
-            setErrorTextHome("Måste välja en spelare!")
+            setErrorTextHome("You must chose a home team")
         }
     }
     //#endregion
@@ -327,7 +323,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                 <div className="d-flex flex-column">
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="Home">Hemma</label>
+                                            <label htmlFor="Home">Home team</label>
                                             <p className="text-Error"> {errorTextHome} </p>
                                         </div> 
                                         <select 
@@ -341,14 +337,14 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     </div>
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="HomeGoal">Antal mål hemma</label>
+                                            <label htmlFor="HomeGoal">Home goals</label>
                                             <p className="text-Error"> {errorTextHomeGoal} </p>
                                         </div>
                                         <input type="number" name="HomeGoal" className="mb-2 form-control" id="antalMatcher" min="0" ref={homeGoalRef} />
                                     </div>
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="antalDeltagare">Borta</label>
+                                            <label htmlFor="antalDeltagare">Away team</label>
                                             <p className="text-Error"> {errorTextAway} </p>
                                         </div>
                                         <select 
@@ -362,7 +358,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     </div>
                                     <div className="form-floating">
                                         <div className="d-flex">
-                                            <label htmlFor="AwayGoal">Antal mål borta</label>
+                                            <label htmlFor="AwayGoal">Away goals</label>
                                             <p className="text-Error"> {errorTextAwayGoal} </p>
                                         </div>
                                         <input type="number" name="AwayGoal" className="form-control" id="antalMatcher" min="0" ref={awayGoalRef} />
@@ -376,7 +372,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     <div className="form-floating">
                                     <div className="d-flex">
                                         <p className="text-Error">{errorTextMatchDate}</p>
-                                        <label htmlFor="MatchDate">Ange match datum</label>
+                                        <label htmlFor="MatchDate">Match date</label>
                                     </div>
                                         <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
                                     </div>

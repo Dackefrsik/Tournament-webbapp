@@ -9,7 +9,6 @@ function AddSportsToModal(){
     //Vektor för de option element som ska skrivas ut i modalens select
     let elemnts = [];
 
-
     //Går igenom alla sporter och skapar ett option element
     sports.forEach(sport => {
         elemnts.push(<option key={sports.indexOf(sport)} value={sports.indexOf(sport) + 1}> {sport} </option>);
@@ -17,7 +16,6 @@ function AddSportsToModal(){
 
 
     //#endregion
-
     return (
         <>
             {elemnts}
