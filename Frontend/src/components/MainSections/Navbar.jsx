@@ -6,10 +6,8 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 import Player from '../../js/player'
 
-
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
-function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable, setPlayers}) {
-
+function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable}){
     const navigation = useNavigate();
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
@@ -105,7 +103,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
 
         console.log("Vald turnerign:", tournament)
 
-        const existingPlayers = teams.map(team => 
+        const existingTeams = teams.map(team => 
             new Player(
                 team.Team_id,
                 team.Name,
@@ -118,11 +116,10 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             )
         )
 
-        const calculatedPlayers = calculateStandings(existingPlayers, matches)
+        const calculatedTeams = calculateStandings(existingTeams, matches)
 
-        setPlayers(calculatedPlayers)
         setMatches(matches)
-        setTeams(teams)
+        setTeams(calculatedTeams)
     }
 
     function onClear(){
@@ -236,8 +233,7 @@ Navbar.propTypes = {
     isLoggedIn : PropTypes.bool.isRequired,
     setMatches : PropTypes.func,
     setTeams : PropTypes.func,
-    setShowTable : PropTypes.func,
-    setPlayers : PropTypes.func
+    setShowTable : PropTypes.func
 }
 
 export default Navbar;

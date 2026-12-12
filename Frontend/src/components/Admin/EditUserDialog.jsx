@@ -225,8 +225,8 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
 }
 
 EditUserDialog.propTypes = {
-    dialogRef : PropTypes.any.isRequired,
-    selectedUser : PropTypes.any,
+    dialogRef : PropTypes.object.isRequired,
+    selectedUser : PropTypes.array,
     title : PropTypes.string.isRequired,
     buttonText : PropTypes.string.isRequired,
     setUsers : PropTypes.func

@@ -1,9 +1,9 @@
 //#region klass för spelare
-class Player {
+class Team {
 
     //Konstruktor för att skapa objekt av en spelare
-    constructor(player_id, name, tournament_team_id, points, games, goalDif, matches, sport) {
-        this.player_id = player_id,
+    constructor(Team_id, name, tournament_team_id, points, games, goalDif, matches, sport) {
+        this.Team_id = Team_id,
         this.name = name;
         this.tournament_team_id = tournament_team_id,
         this.points = points;
@@ -41,8 +41,8 @@ class Player {
 
 
         if(this.sport == "Fotboll" || this.sport == "Ishockey" || this.sport == "Innebandy"){
-            return new Player(
-            this.player_id,
+            return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 3,
@@ -54,8 +54,8 @@ class Player {
 
         }
         else if(this.sport == "Rugby"){
-            return new Player(
-            this.player_id,
+            return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 4,
@@ -66,8 +66,8 @@ class Player {
         );
         }
         else if(this.sport == "Handboll"){
-            return new Player(
-            this.player_id,
+            return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 2,
@@ -99,8 +99,8 @@ class Player {
         }
         
         if(this.sport == "Fotboll" || this.sport == "Handboll" || this.sport == "Innebandy" || this.sport == "Ishockey"){
-            return new Player(
-            this.player_id,
+            return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 1,
@@ -111,8 +111,8 @@ class Player {
         );
         }
         else if(this.sport == "Rugby"){
-            return new Player(
-            this.player_id,
+            return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 2,
@@ -126,8 +126,8 @@ class Player {
 
     //Funktion för att öka poängen vid vinst i sudden eller på straffar i Innebandy eller Hockey
     incrementPointSuddenWin(){
-        return new Player(
-            this.player_id,
+        return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 2,
@@ -140,8 +140,8 @@ class Player {
 
     //Funktion för att öka poängen vid förlust i sudden eller på straffar i Innebandy eller Hockey
     incrementPointSuddenDefete(){
-        return new Player(
-            this.player_id,
+        return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points + 1,
@@ -159,8 +159,8 @@ class Player {
 
     //Funktion som plussar på målskillnaden
     addGoalDif(goalDif) {
-        return new Player(
-            this.player_id,
+        return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points,
@@ -174,8 +174,8 @@ class Player {
 
     //Funktion som ökar målskillnaden
     reduceGoalDif(goalDif) {
-        return new Player(
-            this.player_id,
+        return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points,
@@ -193,8 +193,8 @@ class Player {
 
     //Funktion som lägger till en ny match 
     addMatch(newMatch){
-        return new Player(
-            this.player_id,
+        return new Team(
+            this.Team_id,
             this.name,
             this.tournament_team_id,
             this.points,
@@ -212,4 +212,4 @@ class Player {
 }
 //#endregion
 
-export default Player
+export default Team

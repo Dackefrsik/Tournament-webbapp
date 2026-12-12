@@ -9,13 +9,11 @@ function Boddy() {
   //useState för att kunna hämta den skapade tävlingen 
   const [tournament, setTournament] = useState(null);
 
-  //useState för spelare
-  const [players, setPlayers] = useState([]);
-
+  //useState för teams
+  const [teams, setTeams] = useState([])
+  
   //useState för matcher
   const [matches, setMatches] = useState([]);
-
-  const [teams, setTeams] = useState([])
 
   const[showTable, setShowTable] = useState(false)
 
@@ -25,11 +23,11 @@ function Boddy() {
   //#region Funktion för att tömma nuvarande turnering och börja om
   function clearTournament(){
 
-    console.log("Running function clear")
     //Tömmer turnings och spelarobjeklt
     setTournament(null);
-    setPlayers([]);
+    setTeams([]);
     setMatches([]);
+    setShowTable(false);
   }
   //#endregion
 
@@ -38,8 +36,27 @@ function Boddy() {
     <>
       
       {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
-      <Navbar setTournament={setTournament} players={players} setPlayers={setPlayers} clear={clearTournament} role={"user"} setLoggedIn={setLoggedin} isLoggedIn={isLoggedin} setMatches={setMatches} setTeams={setTeams} setShowTable={setShowTable}/>
-      {tournament != null && <Main tournament={tournament} setPlayers={setPlayers} players={players} matches={matches} tournamentSport={tournament.sport} setMatches={setMatches} teams={teams} showTable={showTable}/>}
+      <Navbar 
+        setTournament={setTournament}  
+        clear={clearTournament} 
+        role={"user"} 
+        setLoggedIn={setLoggedin} 
+        isLoggedIn={isLoggedin} 
+        setMatches={setMatches} 
+        setTeams={setTeams} 
+        setShowTable={setShowTable}
+      />
+      {tournament != null && 
+        <Main 
+          tournament={tournament} 
+          matches={matches} 
+          tournamentSport={tournament.sport} 
+          setMatches={setMatches} 
+          teams={teams} 
+          setTeams={setTeams} 
+          showTable={showTable} 
+          setShowTable={setShowTable}
+        />}
       
       { !isLoggedin && 
           <LogginModal setLoggedin={setLoggedin} title={"Loggin"}/>

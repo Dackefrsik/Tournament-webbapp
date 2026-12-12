@@ -94,7 +94,7 @@ function Tournaments({tournaments, setTournament}){
 
 Tournaments.propTypes = {
     tournaments : PropTypes.array.isRequired,
-    setTournament : PropTypes.any.isRequired
+    setTournament : PropTypes.func.isRequired
 }
 
 export default Tournaments

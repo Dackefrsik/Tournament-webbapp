@@ -4,7 +4,7 @@ import axios from "axios"
 const API_URL = import.meta.env.VITE_API_URL;
 import match from "../../js/matchs";
 
-function CreateAddResultModal({ setPlayers, players, matches, setMatches, tournament}) {
+function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament}) {
 
     //#region UseRefs
     //useRef för att kunna hämta värden från formuläret 
@@ -54,7 +54,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
     function createOption(){
         let options = []
         options.push(<option value="" disabled>Välj ett lag</option>)
-        players.map((player) => {
+        teams.map((player) => {
             options.push(
                 <option value={player.name} key={player.tournament_team_id} data-player_id={player.player_id}>{player.name}</option>
             )
@@ -101,9 +101,9 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                     let home_id = null;
                                     let away_id = null;
 
-                                    console.log("Playes:", players)
+                                    console.log("Playes:", teams)
 
-                                    players.map((player) => {
+                                    teams.map((player) => {
                                         if(player.name === selectedHomeTeam)  {
                                             home_id = player.tournament_team_id;
 
@@ -157,7 +157,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                     setMatches(prevMatches => [...prevMatches, newMatch]);
 
                                     //Går igenom alla splare
-                                    setPlayers(players => players.map(player => {
+                                    setTeams(teams => teams.map(player => {
 
                                         //Checkar om spelaren var hemma
                                         if (player.name == newMatch.getHome()) {
@@ -410,11 +410,11 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
 //Validerar mina props
 CreateAddResultModal.propTypes = {
-    setPlayers : PropTypes.func.isRequired,
-    players : PropTypes.array.isRequired,
+    setTeams : PropTypes.func.isRequired,
+    teams : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
-    tournament : PropTypes.any.isRequired
+    tournament : PropTypes.object.isRequired
 }
 
 export default CreateAddResultModal;

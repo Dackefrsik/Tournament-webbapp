@@ -1,24 +1,32 @@
-import AddPlayerToTable from "./AddPlayerToTable"
+import AddTeamToTable from "./AddTeamToTable"
 import PropTypes from "prop-types";
 import CreateAddResultModal from "../ModalBodys/CreatAddResultModal";
 //Funktion för komponent som tar emot alla spelare
 //och returnerar en tabell över turneringen
-function Table({ players, teams, matches, setMatches, setPlayers, tournament }) {
+function Table({ matches, teams, setMatches, setTeams, tournament }) {
 
     //Vektor som håller i alla raderna för
     //respektive spelare
     let playerRows = [];
 
+    console.log("lag:", teams)
+
     //#region for-loop som går igenom alla spelare och skapar rader för dem
     teams.forEach((team, i) => {
             console.log("Name: ", team)
             //Skapar en ny rad utifrån komponenten AddPlayerTpTable
-            let playerRow = <AddPlayerToTable i={i} player={players[i]} />
+            let playerRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
 
             //Pushar raden till playerRows
             playerRows.push(playerRow);
         });
     //#endregion
+
+    function isTournamentCompleted() {
+        const totalMatches = (teams.length * (teams.length - 1) / 2) * tournament.antalMatcher;
+
+        return matches.length >= totalMatches
+    }
 
     return (
         <>
@@ -26,14 +34,14 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
                 <div className="d-flex justify-content-end">
                     <button
                             type="button"
-                            className="btn button-color-main mb-2"
+                            className={!isTournamentCompleted() ? "btn button-color-main mb-2" : "d-none"}
                             data-bs-toggle="modal"
                             data-bs-target="#ModalAddResult"
                         >
                             Add result
                     </button>
                 </div>
-                <table className="table table-border" >
+                <table className="table table-border align-middle" >
                     <thead>
                         <tr key={0}>
                             <th scope="col" className="text-center w-20">Rank</th>
@@ -50,8 +58,8 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
                 </table>
             </div>
             <CreateAddResultModal 
-                    setPlayers={setPlayers} 
-                    players={players} 
+                    setTeams={setTeams} 
+                    teams={teams} 
                     matches={matches} 
                     setMatches={setMatches} 
                     tournament={tournament}
@@ -62,11 +70,10 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
 
 //Validerar mina props
 Table.propTypes = {
-    players : PropTypes.arrayOf(PropTypes.object).isRequired,
     teams : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
-    setPlayers : PropTypes.func.isRequired,
+    setTeams : PropTypes.func.isRequired,
     tournament : PropTypes.object.isRequired
 };
 

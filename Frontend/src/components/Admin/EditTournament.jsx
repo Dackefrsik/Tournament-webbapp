@@ -166,9 +166,9 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
 }
 
 EditTournament.propTypes = {
-    dialogRef : PropTypes.any.isRequired,
-    selectedTournament : PropTypes.any.isRequired,
-    setTournament : PropTypes.any.isRequired
+    dialogRef : PropTypes.object.isRequired,
+    selectedTournament : PropTypes.array.isRequired,
+    setTournament : PropTypes.func.isRequired
 }
 
 export default EditTournament

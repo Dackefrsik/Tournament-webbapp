@@ -5,7 +5,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 /*Funktion som tar emot funktion för att ändra synlighet 
 och id vär at veta vilken div vars synlighet ska ändras*/
-function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tournamentid, setErrorTextSpelare }) {
+function AddPlayerForm({ handleVisibility, buttonID, returnTeams, teams, tournamentid, setErrorTextSpelare }) {
 
     //Sätter en referens på ett element istället 
     // för att använda quewrySelect
@@ -15,7 +15,7 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
 
     //#region Funktion för att kolla om angiven spelare existerar för att undvika duplicerade namn
     function playerExist(playerName) {
-        return players.some(player => player.name == playerName);
+        return teams.some(player => player.name == playerName);
     }
     //#endregion
 
@@ -42,8 +42,6 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
                         return response.data.player_id;
                     };
 
-                    
-                    
                     const fetchAPI2 = async (playerID) => {
 
                         const response2 = await axios.post(
@@ -67,7 +65,7 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
                             // Skickar lagets ID till nästa funktion
                             const data = await fetchAPI2(playerID);
 
-                            returnPlayer(
+                            returnTeams(
                                 inputNameRef.current.value, 
                                 playerID, 
                                 data.tournament_id
@@ -133,12 +131,12 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
 
 //Validerar mina props
 AddPlayerForm.propTypes = {
-    handleVisibility: PropTypes.func.isRequired,
-    buttonID: PropTypes.string.isRequired,
-    returnPlayer: PropTypes.func.isRequired,
-    players: PropTypes.array.isRequired,
-    tournamentid : PropTypes.any.isRequired,
-    setErrorTextSpelare : PropTypes.any.isRequired
+    handleVisibility : PropTypes.func.isRequired,
+    buttonID : PropTypes.string.isRequired,
+    returnTeams : PropTypes.func.isRequired,
+    teams : PropTypes.array.isRequired,
+    tournamentid : PropTypes.number.isRequired,
+    setErrorTextSpelare : PropTypes.func.isRequired
 }
 
 export default AddPlayerForm;

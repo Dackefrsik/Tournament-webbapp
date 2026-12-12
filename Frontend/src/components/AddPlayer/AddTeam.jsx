@@ -5,7 +5,7 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 
 
-function AddPlayer({returnPlayer, players, tournamentid}) {
+function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
 
     // Håller reda på vilka spelarformulär som visas
     const [playerForms, setPlayerForms] = useState([]);
@@ -42,8 +42,8 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
     }
 
     async function showInitialTable(){
-        console.log("Amount of players: ", players.length)
-        if (players.length >= 2){
+        
+        if (teams.length >= 2){
             try {
             const response = await axios.get(`${API_URL}/api/createTabele`,
                 {
@@ -57,6 +57,8 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
                 const teamName = response.data.map(team => team.Name);
 
                 console.log("Names in create: ", teamName)
+
+                setShowTable(true)
                 
 
             } catch (error){
@@ -118,8 +120,8 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
                         <AddPlayerForm
                             handleVisibility={() => handleVisibility(player.id)}
                             buttonID={player.id}
-                            returnPlayer={returnPlayer}
-                            players={players}
+                            returnTeams={returnTeams}
+                            teams={teams}
                             tournamentid={tournamentid}
                             setErrorTextSpelare={setErrorTextSpelare}
                         />
@@ -132,9 +134,10 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
 }
 
 AddPlayer.propTypes = {
-    returnPlayer: PropTypes.func.isRequired,
-    players: PropTypes.arrayOf(PropTypes.object),
-    tournamentid : PropTypes.any.isRequired,
+    returnTeams: PropTypes.func.isRequired,
+    teams: PropTypes.arrayOf(PropTypes.object),
+    tournamentid : PropTypes.number.isRequired,
+    setShowTable : PropTypes.func.isRequired
 };
 
 export default AddPlayer;

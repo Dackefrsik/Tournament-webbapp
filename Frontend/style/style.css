@@ -172,13 +172,6 @@ nav{
 }
 /*#endregion*/
 
-/*#region färg för fält för matcher*/
-.matchRowColor{
-    background-color: var(--Gray) !important;
-    font-size: 14px;
-}
-/*#endregion*/
-
 /*#region scrollbar*/
 /**/
 /* ::-webkit-scrollbar{
@@ -292,6 +285,21 @@ nav{
 
 .points{
     font-weight: 600;
+}
+
+.match-row {
+    font-size: 0.875rem;
+}
+
+.match-row td {
+    background-color: #F1F5F9;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+table {
+    table-layout: fixed;
+    width: 100%;
 }
 
 /*#endreagion*/
