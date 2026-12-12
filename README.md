@@ -1,39 +1,71 @@
-## 🔵🟠⚪⚫ Color palette 
+# Tournament-webbapp
 
-![Color palette](https://github.com/Dackefrsik/Tornament-webbapp/blob/main/tournament-manging-webbapp/src/assets/Color%20palette.png)
+## About 
 
-Skapat med https://coolors.co/
+Tis web-application is made for managing tournaments withing some give teamsports. You can create tournaments, see current satndings in a table and add new results
 
-## 🎮⚽️🏆 Visa matcher 
+## Sports
 
-Klicakr man på en rad i tabellen kommer dess spelade matcher med resultat att visas
+It currently suports Football, Handball, Ishockey, Floorball (Innebandy) and Rugby
 
-## 🏆Vinnare
+### ⚽️ Rules in fotboll 
 
-Vinnaren är satt när alla matcher är spelade och knappen för att mata in nya matcher försvinner ur gränssnittet
-Vinnaren pressenteras med #FFD700
+3p for a win 
+1p for a draw 
 
-## ⚽️ Regler i fotboll 
+### 🤾 Rules in Handboll
 
-3p för vinst 
-1p för oavgjort 
+2p for a win
+1p for a draw
 
-## 🤾 Regler i Handboll
+### 🏒 Rules in Ishockey and Innebandy
 
-2p för vunst
-1p för oavgjort
+3p for a win dunring regular time
+2p for a win during overtime ore on panalties
+1p for los in overtiem or through penalties
 
-## 🏒 Regler i Ishockey/ innebandy
+### 🏈 Regler i rugby 
 
-3p för vinst under ordinarie tid
-2p för vinst på övertid eller straffar
-1p förlust efter ordinarie tid
+4p for a win 
+2p for a draw
 
-## 🏈 Regler i rugby 
+### 🏆Vinnare
 
-4p för vinst
-2p för oavgjort
+The winner is presented with a golden star at the top of the table once the tournament is finnished
 
-## ❗ Viktigt 
+## Frontend
 
-Just nu finns det inget viktigt att anmärka på
+The sorce files for the frontend can be found in `/Fontend`
+
+## Backend 
+
+The source files for the backend can be found in `/Backend`
+
+## Project structure
+
+```text
+Tournament-webbapp/
+├── Backend/
+│    ├── .venv/
+│    ├── src/
+│    └── backend.md
+├── Frontend/
+│    ├── src/
+│    │	├── assets/
+│    │   │   └── Color_pallette.png
+│    │	├── components/
+│    │   │   ├── AddTeam/
+│    │   │   ├── Admin/
+│    │   │   ├── MainSection/
+│    │   │   ├── ModalBodys/
+│    │   │   ├── Table/
+│    │   │   ├── App.jsx
+│    │   │   └── main.jsx
+│    │	├── js/
+│    │	└── style/
+│    ├── frontend.md
+│    ├── index.html
+│    └── package.json/
+│        └── package-lock.json
+├── .gitignore
+└── README.md

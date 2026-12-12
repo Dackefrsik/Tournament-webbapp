@@ -51,7 +51,7 @@ def create_tournament():
         mydb.close()
 # endregion
 
-# region posting players
+# region posting teams
 @app.route("/api/add_team", methods=["POST"])
 def add_player():
 
@@ -204,9 +204,9 @@ def postResult():
         mydb.commit()
 
         return jsonify({
-                    "message": "Match successfully added",
-                    "tournament_id": cursor.lastrowid
-                }), 201
+                "message": "Match successfully added",
+                "tournament_id": cursor.lastrowid
+            }), 201
 
     except mysql.connector.Error as err:
         print("Database error:", err)
@@ -491,7 +491,7 @@ def updateTournament(tournament_id):
         mydb.close()
 # endregion
 
-#  region tournament teams
+# region tournament teams
 @app.route("/api/tournament_teams/<int:tournament_id>", methods=["GET"])
 def tournament_team(tournament_id):
 
@@ -543,7 +543,6 @@ def tournament_team(tournament_id):
 
     finally:
         mydb.close()
-
 
 # endregion
 
