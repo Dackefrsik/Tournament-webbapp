@@ -54,9 +54,9 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
     function createOption(){
         let options = []
         options.push(<option value="" disabled>Välj ett lag</option>)
-        teams.map((player) => {
+        teams.map((Team) => {
             options.push(
-                <option value={player.name} key={player.tournament_team_id} data-player_id={player.player_id}>{player.name}</option>
+                <option value={Team.name} key={Team.tournament_team_id} data-Team_id={Team.Team_id}>{Team.name}</option>
             )
         })
         
@@ -103,14 +103,14 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
 
                                     console.log("Playes:", teams)
 
-                                    teams.map((player) => {
-                                        if(player.name === selectedHomeTeam)  {
-                                            home_id = player.tournament_team_id;
+                                    teams.map((Team) => {
+                                        if(Team.name === selectedHomeTeam)  {
+                                            home_id = Team.tournament_team_id;
 
                                             console.log(home_id)
                                         }
-                                        else if(player.name === selectedAwayTeam){
-                                            away_id = player.tournament_team_id;
+                                        else if(Team.name === selectedAwayTeam){
+                                            away_id = Team.tournament_team_id;
                                         
                                             console.log(away_id)
                                         }
@@ -157,65 +157,65 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     setMatches(prevMatches => [...prevMatches, newMatch]);
 
                                     //Går igenom alla splare
-                                    setTeams(teams => teams.map(player => {
+                                    setTeams(teams => teams.map(Team => {
 
                                         //Checkar om spelaren var hemma
-                                        if (player.name == newMatch.getHome()) {
+                                        if (Team.name == newMatch.getHome()) {
 
                                             //Kollar om det var seger
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
                                                 if(isSuddenDeath){
-                                                    return player.incrementPointSuddenWin().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    return Team.incrementPointSuddenWin().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
 
                                                 }
                                                 else{
-                                                    return player.incrementPoint().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    return Team.incrementPoint().addGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
 
                                                 }
                                             }
                                             //Kollar om det var oavgjort
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
-                                                return player.incrementPointDraw().addMatch(newMatch);
+                                                return Team.incrementPointDraw().addMatch(newMatch);
                                             }
                                             //Förlust
                                             else {
                                                 if(isSuddenDeath){
-                                                    return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    return Team.incrementPointSuddenDefete().reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
 
                                                 }
                                                 else{
-                                                    return player.reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    return Team.reduceGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
                                                 }
                                             }
                                         }
                                         //Kollar om spearen var borta
-                                        else if (player.name == newMatch.getAway()) {
+                                        else if (Team.name == newMatch.getAway()) {
                                             //Kollar om det var förlust
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
                                                 if(isSuddenDeath){
-                                                    return player.incrementPointSuddenDefete().reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    return Team.incrementPointSuddenDefete().reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
                                                 }
                                                 else{
-                                                    return player.reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
+                                                    return Team.reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
                                                 }
                                             }
                                             //Kollar om det var oavgjort
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
-                                                return player.incrementPointDraw().addMatch(newMatch);
+                                                return Team.incrementPointDraw().addMatch(newMatch);
                                             }
                                             //Seger
                                             else {
                                             if(isSuddenDeath){
-                                                    return player.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    return Team.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
                                                 }
                                                 else{
-                                                    return player.incrementPoint().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
+                                                    return Team.incrementPoint().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
                                                 }
                                             }
                                         }
-                                        return player
+                                        return Team
                                     }
                                     )
                                     )

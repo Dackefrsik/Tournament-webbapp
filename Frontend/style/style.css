@@ -143,23 +143,24 @@ nav{
 }
 /*#endregion*/
 
-/*#region addPlayerCard*/
+/*#region addTeamCard*/
 /*Sätter bakgrund på "korten" där man anger nya spelare*/
-.add-player-card{
+.add-team-card{
     background-color: var(--color-surface);
     border: 2px solid var(--color-border);
     max-width: 1200px;
     margin: 0 auto;
-    margin-top: 1rem;
+    width: 90%;
 }
 
-.add-player-header{
+.add-team-header{
     color: var(--color-primary);
 }
 
-.player-buttons{
+.team-buttons{
     max-width: 1200px;
     margin: 0 auto;
+    width: 90%;
 }
 /*#endregion*/
 
@@ -238,6 +239,12 @@ nav{
 
 .navbar-control {
     height: 38px;
+}
+
+.tournament-select{
+    background-color: var(--color-primary);
+    color: var(--color-table-header);
+    border-color: var(--color-navbar-button-hover);
 }
 
 /*#region table*/

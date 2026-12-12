@@ -1,14 +1,14 @@
 import { useState } from "react";
-import AddPlayerForm from "./AddPlayerForm";
+import AddTeamForm from "./AddTeamForm";
 import PropTypes from "prop-types";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 
 
-function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
+function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
 
     // Håller reda på vilka spelarformulär som visas
-    const [playerForms, setPlayerForms] = useState([]);
+    const [teamForms, setTeamForms] = useState([]);
 
     const [buttonVisibilitie, setButtonVisibilitie] = useState(true)
 
@@ -17,9 +17,9 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
     const [errorTextSpelare, setErrorTextSpelare] = useState(null);
 
     // Lägger till ett nytt spelarformulär
-    function addNewPlayer() {
+    function addNewTeam() {
 
-        setPlayerForms(prev => [
+        setTeamForms(prev => [
             ...prev,
             {
                 id: crypto.randomUUID(),
@@ -32,11 +32,11 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
     // Döljer formuläret när spelaren har lagts till
     function handleVisibility(id) {
 
-        setPlayerForms(prev =>
-            prev.map(player =>
-                player.id === id
-                    ? { ...player, visible: false }
-                    : player
+        setTeamForms(prev =>
+            prev.map(team =>
+                team.id === id
+                    ? { ...team, visible: false }
+                    : team
             )
         );
     }
@@ -76,17 +76,17 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
 
     return (
         <div>
-            <div className="player-buttons mt-2">
-                <div className={buttonVisibilitie ? "d-flex justify-content-end align-items-center" : "d-none"}>
-                    <div className=" d-flex justify-content-end d-md-block">
-                        <p className="text-Error mb-0 me-3">{errorMessage}</p>
+            <div className="team-buttons mt-2">
+                <div className={buttonVisibilitie ? "d-flex justify-content-end align-items-stretch gap-2 text-nowrap " : "d-none"}>
+                    <div className=" d-none d-md-flex justify-content-end align-items-center d-flex">
+                        <p className="text-Error ms-2 mb-4 mb-md-0 me-md-3">{errorMessage}</p>
                     </div>
                     <button
                         type="button"
                         className="btn button-color-secondary mt-2 me-md-2"
-                        onClick={addNewPlayer}
+                        onClick={addNewTeam}
                     >
-                        New player
+                        New Team
                     </button>
                     <button
                         type="button"
@@ -96,20 +96,23 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
                         Done    
                     </button>                   
                 </div>
+                <div className="d-flex d-md-none justify-content-end">
+                    <p className="small text-Error ms-2 mt-2 me-md-3">{errorMessage}</p>
+                </div>
                 
             </div>
 
-            {playerForms.map(player => (
+            {teamForms.map(team => (
 
-                player.visible && (
+                team.visible && (
 
                     <div
-                        className="p-2 rounded-3 add-player-card"
-                        key={player.id}
+                        className="p-2 rounded-3 add-team-card mt-md-3 mb-3 mt-mb-0"
+                        key={team.id}
                     >
                         <div className="d-flex align-item-center mt-2 ms-2">
-                            <h3 className="add-player-header">
-                                Player {player.number}
+                            <h3 className="add-team-header">
+                                Team {team.number}
                             </h3>
                                 {/*Skriver ut errortext*/}
                                 <p className="mt-2 ps-3 text-Error mb-0"> {errorTextSpelare} </p>
@@ -117,9 +120,9 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
                         </div>
                         
 
-                        <AddPlayerForm
-                            handleVisibility={() => handleVisibility(player.id)}
-                            buttonID={player.id}
+                        <AddTeamForm
+                            handleVisibility={() => handleVisibility(team.id)}
+                            buttonID={team.id}
                             returnTeams={returnTeams}
                             teams={teams}
                             tournamentid={tournamentid}
@@ -133,11 +136,11 @@ function AddPlayer({returnTeams, teams, tournamentid, setShowTable}) {
     );
 }
 
-AddPlayer.propTypes = {
+AddTeam.propTypes = {
     returnTeams: PropTypes.func.isRequired,
     teams: PropTypes.arrayOf(PropTypes.object),
     tournamentid : PropTypes.number.isRequired,
     setShowTable : PropTypes.func.isRequired
 };
 
-export default AddPlayer;
+export default AddTeam;

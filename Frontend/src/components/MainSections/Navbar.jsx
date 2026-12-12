@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
-import Player from '../../js/player'
+import Team from '../../js/team.js'
 
 //Funktion för navbar, den tar emot funktionen som skickas till den som props
 function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable}){
@@ -104,7 +104,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
         console.log("Vald turnerign:", tournament)
 
         const existingTeams = teams.map(team => 
-            new Player(
+            new Team(
                 team.Team_id,
                 team.Name,
                 team.Tournament_team_id,
@@ -148,28 +148,28 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             } 
 
 
-            let homePlayer = teams[homeIndex]
-            let awayPlayer = teams[awayIndex]
+            let homeTeam = teams[homeIndex]
+            let awayTeam = teams[awayIndex]
             
-            homePlayer = homePlayer.addGoalDif(match.Home_goals - match.Away_goals)
-            awayPlayer = awayPlayer.addGoalDif(match.Away_goals - match.Home_goals)
+            homeTeam = homeTeam.addGoalDif(match.Home_goals - match.Away_goals)
+            awayTeam = awayTeam.addGoalDif(match.Away_goals - match.Home_goals)
 
             if(match.Home_goals > match.Away_goals){
-                homePlayer = homePlayer.incrementPoint()
+                homeTeam = homeTeam.incrementPoint()
             }
             else if(match.Away_goals > match.Home_goals){
-                awayPlayer = awayPlayer.incrementPoint()
+                awayTeam = awayTeam.incrementPoint()
             }
             else {
-                homePlayer = homePlayer.incrementPointDraw()
-                awayPlayer = awayPlayer.incrementPointDraw()
+                homeTeam = homeTeam.incrementPointDraw()
+                awayTeam = awayTeam.incrementPointDraw()
             }
 
-            homePlayer = homePlayer.addMatch(match)
-            awayPlayer = awayPlayer.addMatch(match)
+            homeTeam = homeTeam.addMatch(match)
+            awayTeam = awayTeam.addMatch(match)
 
-            teams[homeIndex] = homePlayer
-            teams[awayIndex] = awayPlayer
+            teams[homeIndex] = homeTeam
+            teams[awayIndex] = awayTeam
         })
 
         return teams
@@ -178,13 +178,13 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
     return (
         <>
             <div className="sticky-top w-100">
-                <nav className="navbar navbar-expand-lg w-100">
+                <nav className="navbar navbar-expand-lg w-100" data-bs-theme="dark">
                     <div className="container-fluid">
                         <button className="navbar-toggler ms-auto me-2 button-color-nav" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span className="navbar-toggler-icon"></span>
                         </button>
                         <div className="collapse navbar-collapse ms-3" id="navbarNav">
-                            <ul className="navbar-nav w-100 d-flex justify-content-between align-items-center">
+                            <ul className="navbar-nav w-100 d-flex justify-content-between">
                                 
                                 {role == "user" && (
                                     <>
@@ -200,7 +200,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                         </li>}
 
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1" value={tournament?.tournament_id ?? ""} onChange={(e) => selectTournament(e.target.value)}>
+                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1 tournament-select" value={tournament?.tournament_id ?? ""} onChange={(e) => selectTournament(e.target.value)}>
                                                 {torunamentOptions}
                                             </select>
                                         </li>
@@ -209,7 +209,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                 )}
                                 {isLoggedIn &&                           
                                     <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
-                                        <div className="btn button-color-nav navbar-control py-1" type="button" onClick={logout}>Logg out</div>
+                                        <div className="btn button-color-nav navbar-control py-1" type="button" onClick={logout}>Log out</div>
                                     </li>
                                 }
                             </ul>

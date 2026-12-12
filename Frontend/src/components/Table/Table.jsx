@@ -7,18 +7,18 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
 
     //Vektor som håller i alla raderna för
     //respektive spelare
-    let playerRows = [];
+    let TeamRows = [];
 
     console.log("lag:", teams)
 
     //#region for-loop som går igenom alla spelare och skapar rader för dem
     teams.forEach((team, i) => {
             console.log("Name: ", team)
-            //Skapar en ny rad utifrån komponenten AddPlayerTpTable
-            let playerRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
+            //Skapar en ny rad utifrån komponenten AddTeamTpTable
+            let TeamRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
 
-            //Pushar raden till playerRows
-            playerRows.push(playerRow);
+            //Pushar raden till TeamRows
+            TeamRows.push(TeamRow);
         });
     //#endregion
 
@@ -52,8 +52,8 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
                         </tr>
                     </thead>
                     <tbody className="table-group-divider" key={1}>
-                        {/*Skriver ut raderna i playerRows*/}
-                        {playerRows}
+                        {/*Skriver ut raderna i TeamRows*/}
+                        {TeamRows}
                     </tbody>
                 </table>
             </div>

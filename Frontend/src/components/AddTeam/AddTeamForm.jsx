@@ -5,17 +5,17 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 /*Funktion som tar emot funktion för att ändra synlighet 
 och id vär at veta vilken div vars synlighet ska ändras*/
-function AddPlayerForm({ handleVisibility, buttonID, returnTeams, teams, tournamentid, setErrorTextSpelare }) {
+function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamentid, setErrorTextSpelare }) {
 
     //Sätter en referens på ett element istället 
     // för att använda quewrySelect
     const inputNameRef = useRef(null);
     const buttonRef = useRef(null);
-    const removePlayerRef = useRef(null);
+    const removeteamRef = useRef(null);
 
     //#region Funktion för att kolla om angiven spelare existerar för att undvika duplicerade namn
-    function playerExist(playerName) {
-        return teams.some(player => player.name == playerName);
+    function teamExist(teamName) {
+        return teams.some(team => team.name == teamName);
     }
     //#endregion
 
@@ -29,55 +29,55 @@ function AddPlayerForm({ handleVisibility, buttonID, returnTeams, teams, tournam
 
             if (inputNameRef.current.value.trim().length >= 3) {
                 //Kollar om spelaren redan är registrerad
-                if (!playerExist(inputNameRef.current.value.trim())) {
+                if (!teamExist(inputNameRef.current.value.trim())) {
 
                     const fetchAPI = async () => {
                         const response = await axios.post(
-                            `${API_URL}/api/add_player`,
+                            `${API_URL}/api/add_team`,
                             {
                                 name: inputNameRef.current.value
                             }
                         );
 
-                        return response.data.player_id;
+                        return response.data.team_id;
                     };
 
-                    const fetchAPI2 = async (playerID) => {
+                    const fetchAPI2 = async (teamID) => {
 
                         const response2 = await axios.post(
                             `${API_URL}/api/tournament_teams`,
                             {
                                 tournament_id: tournamentid,
-                                team_id: playerID
+                                team_id: teamID
                             }
                         );
 
                         return response2.data
                     };
 
-                    const savePlayer = async () => {
+                    const saveteam = async () => {
                         try {
                             // Väntar på att laget skapas
-                            const playerID = await fetchAPI();
+                            const teamID = await fetchAPI();
 
-                            console.log("Player ID:", playerID);
+                            console.log("team ID:", teamID);
 
                             // Skickar lagets ID till nästa funktion
-                            const data = await fetchAPI2(playerID);
+                            const data = await fetchAPI2(teamID);
 
                             returnTeams(
                                 inputNameRef.current.value, 
-                                playerID, 
+                                teamID, 
                                 data.tournament_id
                             );
 
                             handleVisibility(buttonID);
                         } catch (error) {
-                            console.log("Error saving player:", error.response?.data ?? error);
+                            console.log("Error saving team:", error.response?.data ?? error);
                         }
                     };
 
-                    savePlayer();
+                    saveteam();
 
                 }
                 //Felmedelande om angiven spelare redan existerar
@@ -101,27 +101,26 @@ function AddPlayerForm({ handleVisibility, buttonID, returnTeams, teams, tournam
     }
     //#endregion
 
-    const removePlayer = (event) => {
+    const removeteam = (event) => {
         event.preventDefault()
-        console.log("Remove player...")
+        console.log("Remove team...")
         handleVisibility(buttonID);
     }
 
     return (
-        <form action="" className="form-group">
+        <form action="" className="form-group ">
             <div className="d-flex flex-column">
                 
                 <div className="row">
-                    <div className="col">
-
+                    <div className="col-12 col-md-8">
                         <div className="form-floating">
-                            <input type="text" name="Name" className=" form-control" id="Name" placeholder="Namm" ref={inputNameRef} />
+                            <input type="text" name="Name" className="form-control " id="Name" placeholder="Namm" ref={inputNameRef} />
                             <label htmlFor="Name">Namn</label>
                         </div>
                     </div>
-                    <div className="col-auto d-flex gap-2">
+                    <div className="col-12 col-md-4 mt-2 mt-md-0 d-flex gap-2">
                         <input type="submit" value="Add" className="btn button-color-main flex-fill" onClick={handleClick} ref={buttonRef} />
-                        <input type="submit" value="Remove" className="btn button-color-secondary flex-fill" onClick={removePlayer} ref={removePlayerRef} />
+                        <input type="submit" value="Remove" className="btn button-color-secondary flex-fill" onClick={removeteam} ref={removeteamRef} />
                     </div>
                 </div>
             </div>
@@ -130,7 +129,7 @@ function AddPlayerForm({ handleVisibility, buttonID, returnTeams, teams, tournam
 }
 
 //Validerar mina props
-AddPlayerForm.propTypes = {
+AddteamForm.propTypes = {
     handleVisibility : PropTypes.func.isRequired,
     buttonID : PropTypes.string.isRequired,
     returnTeams : PropTypes.func.isRequired,
@@ -139,4 +138,4 @@ AddPlayerForm.propTypes = {
     setErrorTextSpelare : PropTypes.func.isRequired
 }
 
-export default AddPlayerForm;
+export default AddteamForm;

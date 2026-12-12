@@ -59,7 +59,7 @@ function Boddy() {
         />}
       
       { !isLoggedin && 
-          <LogginModal setLoggedin={setLoggedin} title={"Loggin"}/>
+          <LogginModal setLoggedin={setLoggedin} title={"Log in"}/>
       }
     </>
   )

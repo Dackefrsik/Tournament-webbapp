@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 const API_URL = import.meta.env.VITE_API_URL;
 import axios from "axios";
 
-function LogginModal({setLoggedin, title}){
+function LoginModal({setLoggedin, title}){
 
     const navigation = useNavigate();
 
@@ -19,14 +19,14 @@ function LogginModal({setLoggedin, title}){
         modalRef.current.showModal();
     }, [])
 
-    async function loggin(){
+    async function Login(){
         clearErrorText()
 
         if(usernameRef.current.value.trim() !== ""){
             if(passwordRef.current.value.trim() !== ""){
                 
                 try{
-                    const response = await logginControl()
+                    const response = await LoginControl()
 
                     console.log("Response: ", response)
 
@@ -68,8 +68,8 @@ function LogginModal({setLoggedin, title}){
         setUsernameErrorText("")
     }
 
-    async function logginControl(){
-        const respons = await axios.post(`${API_URL}/api/Loggin`,
+    async function LoginControl(){
+        const respons = await axios.post(`${API_URL}/api/Login`,
             {
                 username : usernameRef.current.value.trim(),
                 password : passwordRef.current.value.trim()
@@ -82,9 +82,9 @@ function LogginModal({setLoggedin, title}){
 
     return(
         
-        <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
+        <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="LoginDialog" ref={modalRef}>
             <div className="dialog-header modal-header w-100">
-                <h1 className="dialog-title text-white" id="LogginDialogLabel">{title}</h1>
+                <h1 className="dialog-title text-white" id="LoginDialogLabel">{title}</h1>
             </div>
             <div className="dialog-body ps-3 pe-3">
                 <form action="POST" className="form-group">
@@ -107,17 +107,17 @@ function LogginModal({setLoggedin, title}){
                 <button 
                     type="button" 
                     className="btn button-color-main"
-                    onClick={() => loggin()}>
-                        Loggin
+                    onClick={() => Login()}>
+                        Log in
                 </button>
             </div>
         </dialog>
     )
 }
 
-LogginModal.propTypes = {
+LoginModal.propTypes = {
     setLoggedin : PropTypes.func.isRequired,
     title : PropTypes.string.isRequired,
 }
 
-export default LogginModal
+export default LoginModal

@@ -1,18 +1,18 @@
-import AddPlayer from '../AddPlayer/AddPlayer.jsx';
+import AddTeam from '../AddTeam/AddTeam.jsx';
 import Table from '../Table/Table.jsx';
 import PropTypes from 'prop-types';
-import Player from '../../js/player.js'
+import Team from '../../js/team.js'
 
 //Funktion som hanterar applikationens body tar emto den skapade truneringen
 function Main({ tournament, matches, setMatches, teams, setTeams, showTable, setShowTable}) {
 
     //#region Funktion som tar emot alla inmatad spelares namn
-    function returnTeams(playerName, player_id, tournament_team_id) {
+    function returnTeams(TeamName, Team_id, tournament_team_id) {
 
-        let newPlayer = new Player(player_id, playerName, tournament_team_id, 0, 0, 0, [], tournament.sport);
+        let newTeam = new Team(Team_id, TeamName, tournament_team_id, 0, 0, 0, [], tournament.sport);
 
         //Kopierar tidigare spelare och lägger till den nya
-        setTeams(prevIn => [...prevIn, newPlayer]);        
+        setTeams(prevIn => [...prevIn, newTeam]);        
     }
     //#endregion
 
@@ -21,7 +21,7 @@ function Main({ tournament, matches, setMatches, teams, setTeams, showTable, set
             {/*Skriver ut komponenten för att ange deltager med namn
             En gång för varje spelare som angets när tävlingen satts upp*/ }
             {tournament != null && !showTable && (
-                <AddPlayer 
+                <AddTeam 
                 returnTeams={returnTeams} 
                 teams = {teams}
                 tournamentid={tournament.tournament_id} 

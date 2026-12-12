@@ -52,7 +52,7 @@ def create_tournament():
 # endregion
 
 # region posting players
-@app.route("/api/add_player", methods=["POST"])
+@app.route("/api/add_team", methods=["POST"])
 def add_player():
 
     data = request.get_json()
@@ -78,7 +78,7 @@ def add_player():
 
         return jsonify({
             "message": "Team successfully added!",
-            "player_id": cursor.lastrowid
+            "team_id": cursor.lastrowid
         }), 201
 
     except mysql.connector.Error as err:
