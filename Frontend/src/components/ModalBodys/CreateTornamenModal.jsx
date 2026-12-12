@@ -157,39 +157,54 @@ function CreateTornamentModalBody({ returnTournament }) {
             <div className="modal-dialog">
                 <div className="modal-content">
                     <div className="modal-header">
-                        <h1 className="modal-title fs-5 text-white" id="exampleModalLabel">Create tornament</h1>
+                        <h1 className="modal-title text-white" id="exampleModalLabel">Create tornament</h1>
                     </div>
                     <div className="modal-body">
                         <div>
                             <form action="" className="form-group">
-                                <p className="text-Error">{errorTextSport}</p>
+                                
                                 <div className="d-flex flex-column">
-                                    <select name="selectTeam" id="selectTeam" className="form-control" ref={changeSportRef}>
-                                        <option disabled selected value="default">Välj sport</option>
-                                        <AddSportsToModal/>
-                                    </select>
-
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextName} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="selectTeam">Välj sport</label>
+                                            <p className="text-Error">{errorTextSport}</p>
+                                        </div>
+                                        <select name="selectTeam" id="selectTeam" className="form-select" ref={changeSportRef}>
+                                            <option disabled selected value="default">Välj sport</option>
+                                            <AddSportsToModal/>
+                                        </select>
+                                    </div>
+                                    <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="tournamentName">Name</label>
+                                            <p className="text-Error"> {errorTextName} </p>
+                                        </div>
                                         <input type="text" name="tournamentName" className="mb-2 form-control" id="tournamentName" placeholder="Name of tournament" ref={tournamentNameRef} />
-                                        <label htmlFor="tournamentName">Name</label>
                                     </div>
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextMatcher} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="antalMatcher">Antal Matcher</label>
+                                            <p className="text-Error"> {errorTextMatcher} </p>
+                                        </div>
                                         <input type="number" name="antalMatcher" className="mb-2 form-control" id="antalMatcher" placeholder="Antal matcher" min="1" ref={antalMatcherRef}/>
-                                        <label htmlFor="antalMatcher">Antal Matcher</label>
+                                        
                                     </div>
-                                    <p className="text-Error">{errorTextStartDate}</p>
+                                    
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="startDate">Start date</label>
+                                            <p className="text-Error">{errorTextStartDate}</p>
+                                        </div>
                                         <input type="date" name="starDate" className="mb-2 form-control" id="startDate" placeholder="Select start date" ref={start_date}/>
-                                        <label htmlFor="startDate">Start date</label>
                                     </div>
-                                    <p className="text-Error">{errorTextEndDate}</p>
+                                    
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="endDate">End date</label>
+                                            <p className="text-Error">{errorTextEndDate}</p>
+                                        </div>
                                         <input type="date" name="endDate" className="form-control" id="endDate" placeholder="Select end date" ref={end_date}/>
-                                        <label htmlFor="endDate">End date</label>
+
                                     </div>
                                 </div>
                             </form>

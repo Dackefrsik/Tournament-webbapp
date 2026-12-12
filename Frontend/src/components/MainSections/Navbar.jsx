@@ -203,7 +203,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                         </li>}
 
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1" onChange={(e) => selectTournament(e.target.value)}>
+                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1" value={tournament?.tournament_id ?? ""} onChange={(e) => selectTournament(e.target.value)}>
                                                 {torunamentOptions}
                                             </select>
                                         </li>

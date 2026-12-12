@@ -116,8 +116,8 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
     return(
         <>
             <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editTournamentDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
-                <div className="dialog-header modal-header w-100">
-                    <h1 className="dialog-title text-white p-2" id="exampleDialogLabel">Edit {selectedTournament?.Name}</h1>
+                <div className="dialog-header modal-header">
+                    <h1 className="dialog-title text-white" id="exampleDialogLabel">Edit {selectedTournament?.Name}</h1>
                 </div>
                 <div className="dialog-body p-2">
                     <form action="post">
@@ -156,9 +156,9 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
                     </form>
                 </div>
                 <div className="dialog-footer d-flex justify-content-end p-2 modal-border-top">
-                    <button type="button" className="btn button-color-secondary ms-2" data-bs-dismiss="dialog" onClick={() => {dialogRef.current.close()
+                    <button type="button" className="btn button-color-secondary" data-bs-dismiss="dialog" onClick={() => {dialogRef.current.close()
                     }}>Cancel</button>
-                    <button type="button" className="btn button-color-main ms-1 me-2" onClick={() => updateTournament()}>Save changes</button>
+                    <button type="button" className="btn button-color-main" onClick={() => updateTournament()}>Save changes</button>
                 </div>
             </dialog>
         </>

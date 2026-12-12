@@ -24,7 +24,6 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
     //const [matches, setMatch] = useState([]);
 
     //Errortext match
-    const [errorText, setErrorText] = useState("");
     const [errorTextHome, setErrorTextHome] = useState("");
     const [errorTextHomeGoal, setErrorTextHomeGoal] = useState("");
     const [errorTextAway, setErrorTextAway] = useState("");
@@ -127,7 +126,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
                                     if (matchExists) {
                                         clearError();
-                                        setErrorText("Matchen har redan spelats!");
+                                        setErrorTextHome("Matchen har redan spelats!");
                                         return;
                                     }
                                     
@@ -147,7 +146,7 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                         await postMatch(newMatch);
                                     } catch (error) {
                                         console.error("Kunde inte spara matchen:", error);
-                                        setErrorText("Resultatet kunde inte sparas!");
+                                        setErrorTextHome("Resultatet kunde inte sparas!");
                                         return;
                                     }
 
@@ -281,7 +280,6 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
 
     function clearError() {
         //Tar bort errotexten
-        setErrorText("");
         setErrorTextAway("");
         setErrorTextAwayGoal("");
         setErrorTextHome("");
@@ -321,50 +319,53 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
             <div className="modal-dialog">
                 <div className="modal-content">
                     <div className="modal-header">
-                        <h1 className="modal-title fs-5 text-white" id="exampleModalLabel">Add resault</h1>
+                        <h1 className="modal-title text-white" id="exampleModalLabel">Add resault</h1>
                     </div>
                     <div className="modal-body">
                         <div>
                             <form action="" className="form-group">
                                 <div className="d-flex flex-column">
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextHome} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="Home">Hemma</label>
+                                            <p className="text-Error"> {errorTextHome} </p>
+                                        </div> 
                                         <select 
                                             name="Home" 
-                                            className="mb-2 form-control" 
+                                            className="form-select" 
                                             id="antalDeltagare" 
                                             ref={homeTeamRef}
                                             defaultValue="">
                                             {createOption()}
                                         </select>
-                                            
-                                        <label htmlFor="Home">Hemma</label>
                                     </div>
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextHomeGoal} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="HomeGoal">Antal mål hemma</label>
+                                            <p className="text-Error"> {errorTextHomeGoal} </p>
+                                        </div>
                                         <input type="number" name="HomeGoal" className="mb-2 form-control" id="antalMatcher" min="0" ref={homeGoalRef} />
-                                        <label htmlFor="HomeGoal">Antal mål hemma</label>
                                     </div>
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextAway} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="antalDeltagare">Borta</label>
+                                            <p className="text-Error"> {errorTextAway} </p>
+                                        </div>
                                         <select 
                                             name="Away" 
-                                            className="mb-2 form-control" 
+                                            className="form-select" 
                                             id="antalDeltagare" 
                                             ref={awayTeamRef}
                                             defaultValue="">
                                             {createOption()}
                                         </select>
-                                        <label htmlFor="antalDeltagare">Borta</label>
                                     </div>
-                                    {/*Skriver ut errortext*/}
-                                    <p className="text-Error"> {errorTextAwayGoal} </p>
                                     <div className="form-floating">
+                                        <div className="d-flex">
+                                            <label htmlFor="AwayGoal">Antal mål borta</label>
+                                            <p className="text-Error"> {errorTextAwayGoal} </p>
+                                        </div>
                                         <input type="number" name="AwayGoal" className="form-control" id="antalMatcher" min="0" ref={awayGoalRef} />
-                                        <label htmlFor="AwayGoal">Antal mål borta</label>
                                     </div>
                                     
                                     {(tournament != null && (tournament.sport == "Ishockey" || tournament.sport == "Innebandy")) && 
@@ -372,18 +373,16 @@ function CreateAddResultModal({ setPlayers, players, matches, setMatches, tourna
                                         <input type="checkbox" name="point" id="Sudden" className="btn-check" autoComplete="off" ref={charedPoint} value={false}/>
                                         <label htmlFor="Sudden" className="btn btn-outline-primary">Sudden death/ penalties</label>
                                     </div>}
-                                    
-                                    <p className="text-Error">{errorTextMatchDate}</p>
                                     <div className="form-floating">
-                                        <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
+                                    <div className="d-flex">
+                                        <p className="text-Error">{errorTextMatchDate}</p>
                                         <label htmlFor="MatchDate">Ange match datum</label>
                                     </div>
-
+                                        <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
+                                    </div>
                                 </div>
                             </form>
                         </div>
-                        {/*Skriver ut errortext*/}
-                        <p className="text-Error"> {errorText} </p>
                     </div>
                     <div className="modal-footer modal-border-top">
                         {/*Knappen som returnerar den skapade funktionen till navbar modulen*/}

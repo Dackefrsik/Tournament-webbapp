@@ -1,19 +1,17 @@
 import PropTypes from "prop-types";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import axios from 'axios';
 const API_URL = import.meta.env.VITE_API_URL;
 
 /*Funktion som tar emot funktion för att ändra synlighet 
 och id vär at veta vilken div vars synlighet ska ändras*/
-function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tournamentid }) {
+function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tournamentid, setErrorTextSpelare }) {
 
     //Sätter en referens på ett element istället 
     // för att använda quewrySelect
     const inputNameRef = useRef(null);
     const buttonRef = useRef(null);
     const removePlayerRef = useRef(null);
-
-    const [errorTextSpelare, setErrorTextSpelare] = useState("");
 
     //#region Funktion för att kolla om angiven spelare existerar för att undvika duplicerade namn
     function playerExist(playerName) {
@@ -112,12 +110,9 @@ function AddPlayerForm({ handleVisibility, buttonID, returnPlayer, players, tour
     }
 
     return (
-        <form action="" className="form-group add-player" >
+        <form action="" className="form-group">
             <div className="d-flex flex-column">
-                <div className="row">
-                    {/*Skriver ut errortext*/}
-                    <p className="p-3 text-Error"> {errorTextSpelare} </p>
-                </div>
+                
                 <div className="row">
                     <div className="col">
 
@@ -142,7 +137,8 @@ AddPlayerForm.propTypes = {
     buttonID: PropTypes.string.isRequired,
     returnPlayer: PropTypes.func.isRequired,
     players: PropTypes.array.isRequired,
-    tournamentid : PropTypes.any.isRequired
+    tournamentid : PropTypes.any.isRequired,
+    setErrorTextSpelare : PropTypes.any.isRequired
 }
 
 export default AddPlayerForm;

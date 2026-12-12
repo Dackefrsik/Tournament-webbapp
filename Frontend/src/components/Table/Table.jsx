@@ -22,18 +22,17 @@ function Table({ players, teams, matches, setMatches, setPlayers, tournament }) 
 
     return (
         <>
-            <div className={"d-md-block d-flex justify-content-end gap-2 me-1 ms-md-3"}>
-                <button
-                        type="button"
-                        className="btn button-color-main mt-2"
-                        data-bs-toggle="modal"
-                        data-bs-target="#ModalAddResult"
-                    >
-                        Add result
-                </button>
-            </div>
-
-            <div className="container d-flex justify-content-center mt-3">
+            <div className="container d-flex justify-content-center flex-column mt-3">
+                <div className="d-flex justify-content-end">
+                    <button
+                            type="button"
+                            className="btn button-color-main mb-2"
+                            data-bs-toggle="modal"
+                            data-bs-target="#ModalAddResult"
+                        >
+                            Add result
+                    </button>
+                </div>
                 <table className="table table-border" >
                     <thead>
                         <tr key={0}>

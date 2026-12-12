@@ -14,6 +14,8 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
 
     const[errorMessage, setErrorMessage] = useState(null)
 
+    const [errorTextSpelare, setErrorTextSpelare] = useState(null);
+
     // Lägger till ett nytt spelarformulär
     function addNewPlayer() {
 
@@ -71,9 +73,12 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
     }            
 
     return (
-        <>
-            <div className="player-buttons">
-                <div className={buttonVisibilitie ? "" : "d-none"}>
+        <div>
+            <div className="player-buttons mt-2">
+                <div className={buttonVisibilitie ? "d-flex justify-content-end align-items-center" : "d-none"}>
+                    <div className=" d-flex justify-content-end d-md-block">
+                        <p className="text-Error mb-0 me-3">{errorMessage}</p>
+                    </div>
                     <button
                         type="button"
                         className="btn button-color-secondary mt-2 me-md-2"
@@ -87,12 +92,9 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
                         onClick={showInitialTable}
                         >
                         Done    
-                    </button>
-                    
+                    </button>                   
                 </div>
-                <div className="mt-1 me-1 ms-md-2 d-flex justify-content-end d-md-block">
-                    <p className="text-Error">{errorMessage}</p>
-                </div>
+                
             </div>
 
             {playerForms.map(player => (
@@ -103,9 +105,15 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
                         className="p-2 rounded-3 add-player-card"
                         key={player.id}
                     >
-                        <h3 className="mt-2 ms-2 add-player-header">
-                            Player {player.number}
-                        </h3>
+                        <div className="d-flex align-item-center mt-2 ms-2">
+                            <h3 className="add-player-header">
+                                Player {player.number}
+                            </h3>
+                                {/*Skriver ut errortext*/}
+                                <p className="mt-2 ps-3 text-Error mb-0"> {errorTextSpelare} </p>
+                            
+                        </div>
+                        
 
                         <AddPlayerForm
                             handleVisibility={() => handleVisibility(player.id)}
@@ -113,12 +121,13 @@ function AddPlayer({returnPlayer, players, tournamentid}) {
                             returnPlayer={returnPlayer}
                             players={players}
                             tournamentid={tournamentid}
+                            setErrorTextSpelare={setErrorTextSpelare}
                         />
 
                     </div>
                 )
             ))}
-        </>
+        </div>
     );
 }
 

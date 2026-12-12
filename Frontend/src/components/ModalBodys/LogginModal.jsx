@@ -83,11 +83,10 @@ function LogginModal({setLoggedin, title}){
     return(
         
         <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="logginDialog" ref={modalRef}>
-            <div className="dialog-header modal-header w-100 p-3">
+            <div className="dialog-header modal-header w-100">
                 <h1 className="dialog-title text-white" id="LogginDialogLabel">{title}</h1>
             </div>
             <div className="dialog-body ps-3 pe-3">
-        
                 <form action="POST" className="form-group">
                     <p className="text-Error">{usernameErrorText}</p>
                     <div className="form-floating">
@@ -104,7 +103,7 @@ function LogginModal({setLoggedin, title}){
 
                 </form>
             </div>
-            <div className="dialog-footer d-flex justify-content-end pe-3 pb-2">
+            <div className="dialog-footer d-flex justify-content-end pe-3 pb-2 modal-border-top">
                 <button 
                     type="button" 
                     className="btn button-color-main"

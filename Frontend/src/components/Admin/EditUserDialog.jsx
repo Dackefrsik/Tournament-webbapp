@@ -168,8 +168,8 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
     return(
         <>
             <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editUserDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
-                <div className="dialog-header modal-header w-100">
-                    <h1 className="dialog-title text-white p-2" id="exampleDialogLabel">{title} {selectedUser?.Username}</h1>
+                <div className="dialog-header modal-header">
+                    <h1 className="dialog-title text-white" id="exampleDialogLabel">{title} {selectedUser?.Username}</h1>
                 </div>
                 <div className="dialog-body p-2">
                     <form action="post">
@@ -215,9 +215,9 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                     
                     </form>
                 </div>
-                <div className="dialog-footer d-flex justify-content-end p-2 modal-border-top">
-                    <button type="button" className="btn button-color-secondary ms-2" data-bs-dismiss="dialog" onClick={() => dialogRef.current.close()}>Cancel</button>
-                    <button type="button" className="btn button-color-main ms-1 me-2" onClick={() => submit()}>{buttonText}</button>
+                <div className="dialog-footer d-flex justify-content-end modal-border-top">
+                    <button type="button" className="btn button-color-secondary" data-bs-dismiss="dialog" onClick={() => dialogRef.current.close()}>Cancel</button>
+                    <button type="button" className="btn button-color-main" onClick={() => submit()}>{buttonText}</button>
                 </div>
             </dialog>
         </>
