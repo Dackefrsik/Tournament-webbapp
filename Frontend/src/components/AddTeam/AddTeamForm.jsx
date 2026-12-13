@@ -3,34 +3,34 @@ import { useRef } from "react";
 import axios from 'axios';
 const API_URL = import.meta.env.VITE_API_URL;
 
-/*Funktion som tar emot funktion för att ändra synlighet 
-och id vär at veta vilken div vars synlighet ska ändras*/
-function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamentid, setErrorTextSpelare }) {
+/* Compent for handeling form for adding a new team */
+function AddteamForm({ removeForm, buttonID, returnTeams, teams, tournamentid, setErrorTextSpelare }) {
 
-    //Sätter en referens på ett element istället 
-    // för att använda quewrySelect
+    // #region useRefs for form elements
     const inputNameRef = useRef(null);
     const buttonRef = useRef(null);
     const removeteamRef = useRef(null);
+    // #endregion
 
-    //#region Funktion för att kolla om angiven spelare existerar för att undvika duplicerade namn
+    //#region function that checks if a team name already entered
     function teamExist(teamName) {
         return teams.some(team => team.name == teamName);
     }
     //#endregion
 
-    //#region Funktion som hanterar addering av spelare
+    //#region function that handels the addition of a new user
     const handleClick = (event) => {
         event.preventDefault();
 
-        //Skickar spelarens namn till baka till main
-        //Tar bort div:n med formuläret i om det har text i sig
+        // Send teamnames back to main
+        // Removes the dive with the form if it contains a valid teamname
         if (inputNameRef.current && inputNameRef.current.value.trim() !== "") {
 
             if (inputNameRef.current.value.trim().length >= 3) {
-                //Kollar om spelaren redan är registrerad
+                
                 if (!teamExist(inputNameRef.current.value.trim())) {
-
+                    
+                    // Posting the name to the database
                     const fetchAPI = async () => {
                         const response = await axios.post(
                             `${API_URL}/api/add_team`,
@@ -42,6 +42,7 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
                         return response.data.team_id;
                     };
 
+                    // Posting the teams relation to the tournament
                     const fetchAPI2 = async (teamID) => {
 
                         const response2 = await axios.post(
@@ -55,55 +56,59 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
                         return response2.data
                     };
 
+                    // Saving the team
                     const saveteam = async () => {
                         try {
-                            // Väntar på att laget skapas
+                            // Creating the team
                             const teamID = await fetchAPI();
 
-                            console.log("team ID:", teamID);
-
-                            // Skickar lagets ID till nästa funktion
+                            // Utilises teamID to save its relatioon to the tournament
                             const data = await fetchAPI2(teamID);
 
+                            // Returning team information
                             returnTeams(
                                 inputNameRef.current.value, 
                                 teamID, 
                                 data.tournament_id
                             );
 
-                            handleVisibility(buttonID);
+                            removeForm(buttonID);
                         } catch (error) {
+                            // Log relevent error
                             console.log("Error saving team:", error.response?.data ?? error);
                         }
                     };
 
                     saveteam();
-
                 }
-                //Felmedelande om angiven spelare redan existerar
+                // Error message if team allready entered
                 else {
                     setErrorTextSpelare("Team is allready entered");
                 }
             }
+            // Error message if team name is to short
             else{
-                setErrorTextSpelare("Teamname must be at least three characters");
+                setErrorTextSpelare("Team name must be at least three characters");
             }
         }
-        //Felmedelande om spelarnamn är tomt
+        // Error message if teamname is empty
         else {
-            setErrorTextSpelare("Enter a teamname");
+            setErrorTextSpelare("Enter a team name");
         }
 
-        //.blur tar bort fokus på knappen
+        // Removes fovus on add button
         buttonRef.current.blur();
     }
     //#endregion
 
-    const removeteam = (event) => {
+    // #region removing form for adding new player
+    const removeTeamForm = (event) => {
         event.preventDefault()
-        handleVisibility(buttonID);
+        removeForm(buttonID);
     }
+    // #endregion
 
+    // #region returning HTML from component 
     return (
         <form action="" className="form-group ">
             <div className="d-flex flex-column">
@@ -117,22 +122,24 @@ function AddteamForm({ handleVisibility, buttonID, returnTeams, teams, tournamen
                     </div>
                     <div className="col-12 col-md-4 mt-2 mt-md-0 d-flex gap-2">
                         <input type="submit" value="Add" className="btn button-color-main flex-fill" onClick={handleClick} ref={buttonRef} />
-                        <input type="submit" value="Remove" className="btn button-color-secondary flex-fill" onClick={removeteam} ref={removeteamRef} />
+                        <input type="submit" value="Remove" className="btn button-color-secondary flex-fill" onClick={removeTeamForm} ref={removeteamRef} />
                     </div>
                 </div>
             </div>
         </form>
     )
+    // #endregion
 }
 
-//Validerar mina props
+// #regoion propTypes validation
 AddteamForm.propTypes = {
-    handleVisibility : PropTypes.func.isRequired,
+    removeForm : PropTypes.func.isRequired,
     buttonID : PropTypes.string.isRequired,
     returnTeams : PropTypes.func.isRequired,
     teams : PropTypes.array.isRequired,
     tournamentid : PropTypes.number.isRequired,
     setErrorTextSpelare : PropTypes.func.isRequired
 }
+// #endregion
 
 export default AddteamForm;

@@ -4,56 +4,47 @@ import AddSportsToModal from "./AddSportsToModal";
 import axios from 'axios';
 const API_URL = import.meta.env.VITE_API_URL;
 import tournament from "../../js/tournament";
-/**
- * Funktion som skapar en modal med funktionalitete
- * Den tar emot funktionen returnTournament för att kunna
- * returnera den nya funktionen
- */
-function CreateTornamentModalBody({ returnTournament }) {
+
+function CreateTornamentModalBody({ returnTournament, modalRef }) {
 
     //#region useRefs
-    //useRef som tar emot värden för antalet spelare och matcher
     const tournamentNameRef = useRef(null);
     const antalMatcherRef = useRef(null);
     const buttonSubmit = useRef(null);
-    const modalRef = useRef(null);
     const changeSportRef = useRef(null);
     const start_date = useRef(null);
     const end_date = useRef(null);
+    //#endregion
 
     //#region useStates
     const[errorTextSport, setErrorTextSport] = useState("")
-
     const[errorTextName, setErrorTextName] = useState("");
-
     const[errorTextMatcher, setErrorTextMatcher] = useState(""); 
-
     const[errorTextStartDate, setErrorTextStartDate] = useState("")
-
     const[errorTextEndDate, setErrorTextEndDate] = useState("")
-
     //#endregion
 
-    //#region funktion som sparas i createTornamennt 
+    //#region function for saving tournament in database
     const createTornement = async () => {
 
         resetError();
-        //Tar emot värden för spelare och matcher
+        
+        //Tournament information
         const tournamentName = tournamentNameRef.current.value;
         const antalMatcher = Number(antalMatcherRef.current.value);
         const sport = changeSportRef.current.value;
 
-        //Kollar om turneringen har ett namn
+        // Check for a name
         if(sport !== "default"){
             if(tournamentName.trim()){
-                //Kollar om antal matcher är fler än noll
+                // Checl that games are at least 1
                 if (Number.isInteger(antalMatcher) && antalMatcher > 0) {
-                    //Kollar om det finns ett datum då turnerningen ska starta
+                    // checking for start date
                     if(start_date.current.value){
-                        //Kollar om det finns ett datum då turneringen ska avslutas
+                        // cheking for end date
                         if(end_date.current.value){
-                            //Skapar en ny funktion utifrån konstrunktorn i klassen tournament
-                            
+
+                            // Creating a new tournament and posting it to the backen API
                             let newTournament = null;
                             const fetchAPI = async() => {
                                 try {
@@ -66,6 +57,7 @@ function CreateTornamentModalBody({ returnTournament }) {
                                             end_date: end_date.current.value
                                         }
                                     )
+                                    // New tournament object
                                     newTournament = new tournament(
                                         response.data.tournament_id,
                                         sport,
@@ -77,52 +69,46 @@ function CreateTornamentModalBody({ returnTournament }) {
                                     if (newTournament === null) {
                                         return;
                                     }
-                                } catch (error){
+                                } 
+                                catch (error){
                                     console.log("Error posting to tournaments:", error)
                                 }
                                 };
                                 await fetchAPI()
 
-                            //Tömmer input fälten i modalen 
-                            tournamentNameRef.current.value = "";
-                            antalMatcherRef.current.value = "";
-                            start_date.current.value = "";
-                            end_date.current.value = "";
-
-                            //Returnerar den nya turneringen
+                            // Return the new modal 
                             returnTournament(newTournament);
+                            resetForm();
 
-                            //Gömmer modalen
-                            closeModal()
                         }
+                        // Error text end date
                         else{
                             setErrorTextEndDate("Enter a end date")
-                        }
-
-                    
+                        }           
                     }
+                    // Error text start date
                     else{
                         setErrorTextStartDate("Enter a start date")
                     }
-                    
                 }
-                //Sätter error på antal matcher
+                // Error text matches
                 else{
                     setErrorTextMatcher("Teams must play at least one game")
                 }
             }
-            //Sätter error på antal matcher
+            // Error text name
             else{
                 setErrorTextName("Tournmanet must have a name");
             }
         }
+        // Error text sport
         else{
             setErrorTextSport("Must chose a sport");
         }
     }
     //#endregion
 
-    //#region funktion för att återställa errors '
+    //#region function to reset form and close modal
     function resetForm() {
         resetError();
 
@@ -143,14 +129,13 @@ function CreateTornamentModalBody({ returnTournament }) {
     }
     //#endregion 
 
+    //#region function for closing modal
     function closeModal(){
-        const modal = window.bootstrap.Modal.getInstance(modalRef.current);
-
-        if(modal){
-            modal.hide();
-        }
+        modalRef.current.close()
     }
-
+    //#endregion
+    
+    //#region Returning HTML form component
     return (
         <div className="modal fade" id="ModalCreateTournament" tabIndex="-1" aria-hidden="true" ref={modalRef}>
             <div className="modal-dialog">
@@ -215,8 +200,7 @@ function CreateTornamentModalBody({ returnTournament }) {
                             className="btn button-color-secondary" 
                             onClick={() => resetForm()}>
                                 Cancel
-                            </button>
-                        {/*Knappen som returnerar den skapade funktionen till navbar modulen*/}
+                        </button>
                         <button 
                             type="button" 
                             className="btn button-color-main"  
@@ -229,11 +213,14 @@ function CreateTornamentModalBody({ returnTournament }) {
             </div>
         </div>
     )
+    //#endregion
 }
 
-//Validerar mina props
+//#region propTypes validation
 CreateTornamentModalBody.propTypes = {
     returnTournament : PropTypes.func.isRequired,
+    modalRef : PropTypes.object.isRequired
 }
+//#endregion
 
 export default CreateTornamentModalBody;

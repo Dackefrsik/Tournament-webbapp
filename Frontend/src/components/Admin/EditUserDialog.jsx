@@ -5,16 +5,22 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
 
+    // #region useRef
     const UsernameRef = useRef()
     const PasswordRef = useRef()
     const RoleRef = useRef()
     const StatusRef = useRef()
+    // #endregion
 
+    // #region useState 
     const [usernameAsterix, setUsernameAsterix] = useState("")
     const [passwordAsterix, setPasswordAsterix] = useState("")
     const [roleAsterix, setRoleAsterix] = useState("")
     const [statusAsterix, setStatusAsterix] = useState("")
+    // #endregion
 
+    // #region functions for updating form indicating changes in information that needs to be saved
+    // username
     function usernameChange(){
         if(title !== "Add user"){
             if(UsernameRef.current.value === ""){
@@ -29,7 +35,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
         }
     }
         
-
+    // password
     function passwordChange(){
         if(title !== "Add user"){
             if(PasswordRef.current.value === ""){
@@ -44,6 +50,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
         }
     }
 
+    // role
     function roleChange(){
         if(title !== "Add user"){
             if(RoleRef.current.value === ""){
@@ -58,6 +65,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
         }                                   
     }
 
+    // status
     function statusChange(){
         if(title !== "Add user"){
             if(StatusRef.current.value === ""){
@@ -71,8 +79,12 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
             }
         }   
     }
+    // #endregion
 
+    // #region function for managing userinformation
     async function submit() {
+
+        // Adding a new user
         if (title === "Add user") {
             try {
                 const response = await axios.post(
@@ -95,6 +107,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                 console.error(error);
             }
         }
+        // Editing a user
         else if(title === "Edit"){
             try {
                 let username = null
@@ -121,7 +134,6 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                     role = RoleRef.current.value
                 }
 
-
                 let is_active = null
                 if (StatusRef.current.value === ""){
                     is_active = selectedUser.Is_active
@@ -144,7 +156,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                         ? response.data.user
                         : user
                 ));
-                console.log(response.data);
+
                 dialogRef.current.close();
                 clearForm()
             } catch (error) {
@@ -152,8 +164,9 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
             }
         }
     }
+    // #endregion
 
-
+    // #region clearing information in form 
     function clearForm(){
         UsernameRef.current.value = ""
         setUsernameAsterix("")
@@ -164,7 +177,9 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
         StatusRef.current.value = ""
         setStatusAsterix("")
     }
+    // #endregion
 
+    // #region Returning HTML from component
     return(
         <>
             <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editUserDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
@@ -222,8 +237,10 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
             </dialog>
         </>
     )
+    // #endregion
 }
 
+// #region propType validation
 EditUserDialog.propTypes = {
     dialogRef : PropTypes.object.isRequired,
     selectedUser : PropTypes.array,
@@ -231,5 +248,6 @@ EditUserDialog.propTypes = {
     buttonText : PropTypes.string.isRequired,
     setUsers : PropTypes.func
 }
+// #endregion
 
 export default EditUserDialog

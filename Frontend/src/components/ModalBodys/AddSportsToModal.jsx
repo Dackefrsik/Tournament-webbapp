@@ -1,26 +1,27 @@
-//Komponent som adderar sporter till select formuläret i modalen som skapar en ny turnering 
 function AddSportsToModal(){
 
-    //#region Funktionalitet för att skriva ut olika sporter
+    //#region Functionality for creating options for each sport
 
-    //Vektor som håller i sporterna
+    //Array including each sport
     let sports = ["Fotboll", "Ishockey", "Handboll", "Innebandy", "Rugby"];
 
-    //Vektor för de option element som ska skrivas ut i modalens select
+    //Array for storing each option element
     let elemnts = [];
 
-    //Går igenom alla sporter och skapar ett option element
+    //Creating an option element for each sport
     sports.forEach(sport => {
         elemnts.push(<option key={sports.indexOf(sport)} value={sports.indexOf(sport) + 1}> {sport} </option>);
     });
-
-
     //#endregion
+
+
+    //#region Rreturning HTML from component
     return (
         <>
             {elemnts}
         </>
     )
+    //#endregion
 }
 
 export default AddSportsToModal;

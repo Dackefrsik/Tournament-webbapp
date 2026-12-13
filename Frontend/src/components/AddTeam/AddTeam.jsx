@@ -4,19 +4,24 @@ import PropTypes from "prop-types";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 
-
 function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
 
-    // Håller reda på vilka spelarformulär som visas
+    // #region
+    // Managing the teams that needs to be shown in the form
     const [teamForms, setTeamForms] = useState([]);
 
+    // Handels the visibility of the buttons for adding new team and creating the table
     const [buttonVisibilitie, setButtonVisibilitie] = useState(true)
 
+    // Error message adding to few teams
     const[errorMessage, setErrorMessage] = useState(null)
 
+    // Error message for player and player name
     const [errorTextSpelare, setErrorTextSpelare] = useState(null);
+    // #endregion
 
-    // Lägger till ett nytt spelarformulär
+    // #Region functions showing and hiding form for adding new players
+    // Adding a form for adding a new player
     function addNewTeam() {
 
         setTeamForms(prev => [
@@ -29,39 +34,37 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
         ]);
     }
 
-    // Döljer formuläret när spelaren har lagts till
-    function handleVisibility(id) {
-
+    // Removing the form when player is added 
+    function removeForm(id) {
         setTeamForms(prev =>
-            prev.map(team =>
-                team.id === id
-                    ? { ...team, visible: false }
-                    : team
-            )
+            prev.filter(team => team.id === id)
         );
     }
+    // #endregion
 
+    // #region creating the initial table when pressing Done
     async function showInitialTable(){
         
         if (teams.length >= 2){
             try {
-            const response = await axios.get(`${API_URL}/api/createTabele`,
-                {
-                    params: {
-                        tournament_id : tournamentid
-                    }
+                const response = await axios.get(`${API_URL}/api/createTabele`,
+                    {
+                        params: {
+                            tournament_id : tournamentid
+                        }
 
-                })
-                console.log(response.data)
+                    })
+                    console.log(response.data)
 
-                const teamName = response.data.map(team => team.Name);
+                    const teamName = response.data.map(team => team.Name);
 
-                console.log("Names in create: ", teamName)
+                    console.log("Names in create: ", teamName)
 
-                setShowTable(true)
-                
+                    setShowTable(true)
+                    
 
-            } catch (error){
+                } 
+            catch (error){
                 console.log("Error creating table:", error)
             }
             setButtonVisibilitie(false)
@@ -70,10 +73,11 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
         else{
             setErrorMessage("Add at least two teams!")
 
-        }
-        
-    }            
+        }   
+    }    
+    // #endregion        
 
+    // #region return HTML in component
     return (
         <div>
             <div className="team-buttons mt-2">
@@ -102,26 +106,23 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
                 
             </div>
 
+            {/* Adding a new form to the UI each time the user presses the "New Team" butto*/}
             {teamForms.map(team => (
-
                 team.visible && (
-
                     <div
                         className="p-2 rounded-3 add-team-card mt-md-3 mb-3 mt-mb-0"
                         key={team.id}
                     >
                         <div className="d-flex align-item-center mt-2 ms-2">
                             <h3 className="add-team-header">
-                                Team {team.number}
+                                Team {teamForms.length + 1}
                             </h3>
-                                {/*Skriver ut errortext*/}
                                 <p className="mt-2 ps-3 text-Error mb-0"> {errorTextSpelare} </p>
                             
                         </div>
                         
-
                         <AddTeamForm
-                            handleVisibility={() => handleVisibility(team.id)}
+                            removeForm={() => removeForm(team.id)}
                             buttonID={team.id}
                             returnTeams={returnTeams}
                             teams={teams}
@@ -134,13 +135,16 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
             ))}
         </div>
     );
+    // #endregion 
 }
 
+// #region propTypes
 AddTeam.propTypes = {
     returnTeams: PropTypes.func.isRequired,
     teams: PropTypes.arrayOf(PropTypes.object),
     tournamentid : PropTypes.number.isRequired,
     setShowTable : PropTypes.func.isRequired
 };
+// #endregion
 
 export default AddTeam;

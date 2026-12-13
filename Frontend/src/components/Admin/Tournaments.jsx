@@ -4,14 +4,19 @@ import EditTournament from "./EditTournament"
 
 function Tournaments({tournaments, setTournament}){
 
+    //#region useRefs and useStates
     const dialogRef = useRef(null)
     const[selectedTournament, setSelectedTournament] = useState(null)
+    //#endregion
 
+    //#region Opening modal for editing tournament
     function openDialog(tournament){
         dialogRef.current.showModal()
         setSelectedTournament(tournament)
     }
+    //#endregion
 
+    //#region Returning HTML from function
     return(
         <>
             <div className="w-100">
@@ -45,8 +50,6 @@ function Tournaments({tournaments, setTournament}){
                             else if(tournament.Sport_id === 5){
                                 sport = "Rugby"
                             }
-
-
 
                             return (
                                 <tr key={i} >
@@ -89,12 +92,14 @@ function Tournaments({tournaments, setTournament}){
             <EditTournament selectedTournament={selectedTournament} dialogRef={dialogRef} setTournament={setTournament}/>
         </>
     )
-
+    //#endregion
 }
 
+//#region propTypes validation
 Tournaments.propTypes = {
     tournaments : PropTypes.array.isRequired,
     setTournament : PropTypes.func.isRequired
 }
+//#endregion
 
 export default Tournaments

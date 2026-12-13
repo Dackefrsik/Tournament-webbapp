@@ -1,7 +1,7 @@
-//#region klass för spelare
+//#region class for teams
 class Team {
 
-    //Konstruktor för att skapa objekt av en spelare
+    //Constructor for creating a team 
     constructor(Team_id, name, tournament_team_id, points, games, goalDif, matches, sport) {
         this.Team_id = Team_id,
         this.name = name;
@@ -13,12 +13,12 @@ class Team {
         this.sport = sport;
     }
 
-    //Get för spelarnamn
+    //Get for playername
     getName() {
         return this.name;
     }
 
-    //Funktion för att öka poäng vid vinst
+    // Function for incrementing points on whin
     incrementPoint() {
         if (this.sport == 1){
             this.sport = "Fotboll"
@@ -36,51 +36,46 @@ class Team {
             this.sport = "Rugby"
         }
 
-        console.log("Sport:", this.sport)
-
-
-
         if(this.sport == "Fotboll" || this.sport == "Ishockey" || this.sport == "Innebandy"){
             return new Team(
-            this.Team_id,
-            this.name,
-            this.tournament_team_id,
-            this.points + 3,
-            this.games,
-            this.goalDif,
-            this.matches,
-            this.sport
-        );
-
+                this.Team_id,
+                this.name,
+                this.tournament_team_id,
+                this.points + 3,
+                this.games,
+                this.goalDif,
+                this.matches,
+                this.sport
+            );
         }
         else if(this.sport == "Rugby"){
             return new Team(
-            this.Team_id,
-            this.name,
-            this.tournament_team_id,
-            this.points + 4,
-            this.games,
-            this.goalDif,
-            this.matches,
-            this.sport
-        );
+                this.Team_id,
+                this.name,
+                this.tournament_team_id,
+                this.points + 4,
+                this.games,
+                this.goalDif,
+                this.matches,
+                this.sport
+            );
         }
         else if(this.sport == "Handboll"){
             return new Team(
-            this.Team_id,
-            this.name,
-            this.tournament_team_id,
-            this.points + 2,
-            this.games,
-            this.goalDif,
-            this.matches,
-            this.sport
-        );
+                this.Team_id,
+                this.name,
+                this.tournament_team_id,
+                this.points + 2,
+                this.games,
+                this.goalDif,
+                this.matches,
+                this.sport
+            );
         }
 
     }
 
-    //Funktion för att öka poäng vid oavgjort
+    //Function for incrementing points on draw
     incrementPointDraw() {
         if (this.sport == 1){
             this.sport = "Fotboll"
@@ -100,31 +95,31 @@ class Team {
         
         if(this.sport == "Fotboll" || this.sport == "Handboll" || this.sport == "Innebandy" || this.sport == "Ishockey"){
             return new Team(
-            this.Team_id,
-            this.name,
-            this.tournament_team_id,
-            this.points + 1,
-            this.games,
-            this.goalDif,
-            this.matches,
-            this.sport
-        );
+                this.Team_id,
+                this.name,
+                this.tournament_team_id,
+                this.points + 1,
+                this.games,
+                this.goalDif,
+                this.matches,
+                this.sport
+            );
         }
         else if(this.sport == "Rugby"){
             return new Team(
-            this.Team_id,
-            this.name,
-            this.tournament_team_id,
-            this.points + 2,
-            this.games,
-            this.goalDif,
-            this.matches,
-            this.sport
-        );
+                this.Team_id,
+                this.name,
+                this.tournament_team_id,
+                this.points + 2,
+                this.games,
+                this.goalDif,
+                this.matches,
+                this.sport
+            );
         }
     }
 
-    //Funktion för att öka poängen vid vinst i sudden eller på straffar i Innebandy eller Hockey
+    //Function for incrementing points when winning trhough sudden or on penalties in Floorball (Innebandy) or Ishockey
     incrementPointSuddenWin(){
         return new Team(
             this.Team_id,
@@ -138,7 +133,7 @@ class Team {
         );
     }
 
-    //Funktion för att öka poängen vid förlust i sudden eller på straffar i Innebandy eller Hockey
+    //Function for incrementing points when loosing in sudden or through penalties in Floorball (Innebandy) or Ishockey
     incrementPointSuddenDefete(){
         return new Team(
             this.Team_id,
@@ -152,12 +147,12 @@ class Team {
         );
     }
 
-    //Funktion för att hämta poäng
+    // Function for getting points
     getPoints() {
         return this.points;
     }
 
-    //Funktion som plussar på målskillnaden
+    //Function for increasing goaldifference
     addGoalDif(goalDif) {
         return new Team(
             this.Team_id,
@@ -172,7 +167,7 @@ class Team {
 
     }
 
-    //Funktion som ökar målskillnaden
+    //Function for reducing goaldifference
     reduceGoalDif(goalDif) {
         return new Team(
             this.Team_id,
@@ -186,12 +181,12 @@ class Team {
         );
     }
 
-    //Funktion som hämtar målskillnaden
+    //Function for getting goaldifference
     getGoalDif() {
         return this.goalDif;
     }
 
-    //Funktion som lägger till en ny match 
+    //Function adding a new match
     addMatch(newMatch){
         return new Team(
             this.Team_id,
@@ -202,10 +197,10 @@ class Team {
             this.goalDif,
             [...this.matches, newMatch],
             this.sport
-    );
-}
+        );
+    }
 
-    //Funktion som hämtar spelade matcher
+    //Function getting metches 
     getMatches(){
         return this.matches;
     }

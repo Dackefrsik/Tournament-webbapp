@@ -3,50 +3,52 @@ import Table from '../Table/Table.jsx';
 import PropTypes from 'prop-types';
 import Team from '../../js/team.js'
 
-//Funktion som hanterar applikationens body tar emto den skapade truneringen
+//Main function for managing the application body
 function Main({ tournament, matches, setMatches, teams, setTeams, showTable, setShowTable}) {
 
-    //#region Funktion som tar emot alla inmatad spelares namn
+    //#region Function that collect each teams names
     function returnTeams(TeamName, Team_id, tournament_team_id) {
 
+        //Creating a new team
         let newTeam = new Team(Team_id, TeamName, tournament_team_id, 0, 0, 0, [], tournament.sport);
 
-        //Kopierar tidigare spelare och lägger till den nya
+        //Copies existing players and adds the new one
         setTeams(prevIn => [...prevIn, newTeam]);        
     }
     //#endregion
 
+    //#region Returning HTML form Component
     return (
         <>
-            {/*Skriver ut komponenten för att ange deltager med namn
-            En gång för varje spelare som angets när tävlingen satts upp*/ }
-            {tournament != null && !showTable && (
+            
+            {// Running component for adding teams if tournament exists but their is no table to show
+            tournament != null && !showTable && (
                 <AddTeam 
                 returnTeams={returnTeams} 
                 teams = {teams}
                 tournamentid={tournament.tournament_id} 
                 setShowTable={setShowTable}/>)}
 
-            {/*Kollar om alla spelare är inmatade och visar tabellen med spelare*/}
-            {tournament != null && showTable && ( <Table matches={matches} teams={[...teams].sort((a, b) => {
+            
+            {// Showing table when all teams are entered
+            tournament != null && showTable && ( <Table matches={matches} teams={[...teams].sort((a, b) => {
                 
-                //Om spelarna har samma poäng så sorterar den på målskillnad
+                //Sort teams on goaldifference if they got the same points
                 if(b.getPoints() == a.getPoints()){
                     return b.getGoalDif() - a.getGoalDif();
                 }
+                //Sort teams based on points
                 else{
-                    //sorterar på poäng
                     return b.getPoints() - a.getPoints();
                 }
 
             })} setMatches={setMatches} setTeams={setTeams} tournament={tournament}/>)}
-
         </>
-
     )
+    //#endregion
 }
 
-//Validerar mina props
+//#region propType validation
 Main.propTypes ={
     tournament : PropTypes.object.isRequired,
     matches : PropTypes.array.isRequired,
@@ -56,5 +58,6 @@ Main.propTypes ={
     showTable : PropTypes.bool.isRequired,
     setShowTable : PropTypes.func.isRequired
 }
+//#endregion
 
 export default Main

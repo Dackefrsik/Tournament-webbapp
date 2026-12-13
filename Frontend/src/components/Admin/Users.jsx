@@ -5,12 +5,16 @@ import PropTypes from "prop-types";
 
 function Users({users, setUsers}){
 
+    //#region useRefs and useStates
     const dialogRef = useRef(null)
 
     const[selectedUser, setSelectedUser] = useState(null)
     const[modalTitle, setModalTitle] = useState(null)
     const[buttonText, setButtonText] = useState(null)
+    //#endregion
 
+    //#region Functions for open dialog
+    // Update user
     function openDialog(user){
         dialogRef.current.showModal()
         setSelectedUser(user)
@@ -18,12 +22,15 @@ function Users({users, setUsers}){
         setButtonText("Update user")
     }
 
+    // Add new user
     function addUser(){
         dialogRef.current.showModal()
         setModalTitle("Add user")
         setButtonText("Add user")
     }
+    //#endregion
 
+    //#region Returning HTML from component
     return (
         <>
             <div className="w-100">
@@ -89,11 +96,14 @@ function Users({users, setUsers}){
             <EditUserDialog dialogRef={dialogRef} selectedUser={selectedUser} title={modalTitle} buttonText={buttonText} setUsers={setUsers}/>
         </>
     )
+    //#endregion
 }
 
+//#region propTypes validation
 Users.propTypes = {
     users : PropTypes.array.isRequired,
     setUsers : PropTypes.array.isRequired
 }
+//#endregion
 
 export default Users

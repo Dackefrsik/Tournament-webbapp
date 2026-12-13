@@ -1,12 +1,16 @@
 import propTypes from "prop-types"
 
 function Stats({users, matches, tournaments}){
+
+    // #region Filtering active tournaments
     const date = new Date()
     const activeTournaments = tournaments.filter(tournament =>
         new Date(tournament.Start_date) <= date &&
         new Date(tournament.End_date) >= date
     )
+    // #endregion
 
+    // #region returning HTML in function 
     return(
         <div className="p-2 mt-2 mb-5 d-flex justify-content-evenly ">
             <section className="card stat-width">
@@ -41,12 +45,15 @@ function Stats({users, matches, tournaments}){
             </section>
         </div>
     )
+    // #endregion
 }
 
+// #region propTypes validation
 Stats.propTypes = {
     users : propTypes.array.isRequired,
     matches : propTypes.array.isRequired,
     tournaments : propTypes.array.isRequired
 }
+// #endregion
 
 export default Stats

@@ -5,25 +5,25 @@ import LogginModal from '../ModalBodys/LogginModal';
 
 function Boddy() {
 
-  //#region useState
-  //useState för att kunna hämta den skapade tävlingen 
+  //#region useStates
+  // Latest created tournament
   const [tournament, setTournament] = useState(null);
 
-  //useState för teams
   const [teams, setTeams] = useState([])
   
-  //useState för matcher
+  // Played matches
   const [matches, setMatches] = useState([]);
 
+  // Table visibilitie
   const[showTable, setShowTable] = useState(false)
 
   const [isLoggedin, setLoggedin] = useState(false);
   //#endregion
 
-  //#region Funktion för att tömma nuvarande turnering och börja om
+  //#region Function that removes current tournament from UI and resetting application 
   function clearTournament(){
 
-    //Tömmer turnings och spelarobjeklt
+    // Clearing states
     setTournament(null);
     setTeams([]);
     setMatches([]);
@@ -31,11 +31,11 @@ function Boddy() {
   }
   //#endregion
 
-  //Returnerar alla kmomponenter som ska ingå i vår DOM
+  //#region Returning components to create the DOM
   return (
     <>
       
-      {/*Komponent för navbar som returnerar parametrarna för trävlingen*/}
+      {/*Navbar*/}
       <Navbar 
         setTournament={setTournament}  
         clear={clearTournament} 
@@ -46,7 +46,10 @@ function Boddy() {
         setTeams={setTeams} 
         setShowTable={setShowTable}
       />
-      {tournament != null && 
+
+
+      {/*Main is shown if their is an existing tournament*/
+      tournament != null && 
         <Main 
           tournament={tournament} 
           matches={matches} 
@@ -58,11 +61,13 @@ function Boddy() {
           setShowTable={setShowTable}
         />}
       
-      { !isLoggedin && 
+      {/*Login form*/
+      !isLoggedin && 
           <LogginModal setLoggedin={setLoggedin} title={"Log in"}/>
       }
     </>
   )
+  //#endregion
 }
 
 export default Boddy  

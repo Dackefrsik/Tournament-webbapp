@@ -1,7 +1,7 @@
-//#region Klass med en konstruktor som skapar ett objekt av turneringen 
+//#region class for creating a tournament object
 class tournament {
 
-    //Konstruktor för att skapa en turnering
+    //constructor for creating a tournament
     constructor(tournament_id, sport, antalDeltagare, antalMatcher, start_date, end_date) {
         this.tournament_id = tournament_id,
         this.sport = sport,

@@ -1,4 +1,4 @@
-//#region klass för varje match
+//#region clas for matches
 class match {
     constructor(tournament_id, home_id, away_id, home, away, homeGoal, awayGoal, matchDate) {
         this.tournament_id = tournament_id

@@ -1,74 +1,83 @@
 import AddTeamToTable from "./AddTeamToTable"
 import PropTypes from "prop-types";
 import CreateAddResultModal from "../ModalBodys/CreatAddResultModal";
-//Funktion för komponent som tar emot alla spelare
-//och returnerar en tabell över turneringen
+import { useRef } from "react";
+
+
 function Table({ matches, teams, setMatches, setTeams, tournament }) {
 
-    //Vektor som håller i alla raderna för
-    //respektive spelare
+    const modalRef = useRef(null);
+
+    // Array for holding each team
     let TeamRows = [];
 
-    console.log("lag:", teams)
-
-    //#region for-loop som går igenom alla spelare och skapar rader för dem
+    //#region for-each that add each team to the table
     teams.forEach((team, i) => {
-            console.log("Name: ", team)
-            //Skapar en ny rad utifrån komponenten AddTeamTpTable
-            let TeamRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
 
-            //Pushar raden till TeamRows
+            // Creating a row for team through AddTeamToTable
+            let TeamRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
             TeamRows.push(TeamRow);
         });
     //#endregion
 
+    //#region Function that checks if the tournament is finnished 
     function isTournamentCompleted() {
-        const totalMatches = (teams.length * (teams.length - 1) / 2) * tournament.antalMatcher;
+
+        let totalTeams = teams.lenght; 
+        let teamsMinusOne = totalTeams - 1; // A team cant play itself
+        let matchesPerTeam = tournament.antalMatcher; 
+
+
+        const totalMatches = (totalTeams * teamsMinusOne / 2) * matchesPerTeam;
 
         return matches.length >= totalMatches
     }
+    //#endregion
 
+    //#region returning HTML from component
     return (
-        <>
-            <div className="container d-flex justify-content-center flex-column mt-3">
-                <div className="d-flex justify-content-end">
-                    <button
-                            type="button"
-                            className={!isTournamentCompleted() ? "btn button-color-main mb-2" : "d-none"}
-                            data-bs-toggle="modal"
-                            data-bs-target="#ModalAddResult"
-                        >
-                            Add result
-                    </button>
+            <>
+                <div className="container d-flex justify-content-center flex-column mt-3">
+                    <div className="d-flex justify-content-end">
+                        <button
+                                type="button"
+                                className={!isTournamentCompleted() ? "btn button-color-main mb-2" : "d-none"}
+                                data-bs-toggle="modal"
+                                data-bs-target="#ModalAddResult"
+                            >
+                                Add result
+                        </button>
+                    </div>
+                    <table className="table table-border align-middle" >
+                        <thead>
+                            <tr key={0}>
+                                <th scope="col" className="text-center w-20">Rank</th>
+                                <th scope="col" className="text-center w-5">Team</th>
+                                <th scope="col" className="text-center w-20">Pts</th>
+                                <th scope="col" className="text-center w-20">GP</th>
+                                <th scope="col" className="text-center w-20">GD</th>
+                            </tr>
+                        </thead>
+                        <tbody className="table-group-divider" key={1}>
+                            {/*Skriver ut raderna i TeamRows*/}
+                            {TeamRows}
+                        </tbody>
+                    </table>
                 </div>
-                <table className="table table-border align-middle" >
-                    <thead>
-                        <tr key={0}>
-                            <th scope="col" className="text-center w-20">Rank</th>
-                            <th scope="col" className="text-center w-5">Team</th>
-                            <th scope="col" className="text-center w-20">Pts</th>
-                            <th scope="col" className="text-center w-20">GP</th>
-                            <th scope="col" className="text-center w-20">GD</th>
-                        </tr>
-                    </thead>
-                    <tbody className="table-group-divider" key={1}>
-                        {/*Skriver ut raderna i TeamRows*/}
-                        {TeamRows}
-                    </tbody>
-                </table>
-            </div>
-            <CreateAddResultModal 
-                    setTeams={setTeams} 
-                    teams={teams} 
-                    matches={matches} 
-                    setMatches={setMatches} 
-                    tournament={tournament}
-                />
+                <CreateAddResultModal 
+                        setTeams={setTeams} 
+                        teams={teams} 
+                        matches={matches} 
+                        setMatches={setMatches} 
+                        tournament={tournament}
+                        modalRef={modalRef}
+                    />
             </>
-    )
+        )
+    //#endregion
 }
 
-//Validerar mina props
+//#region propTypes validation
 Table.propTypes = {
     teams : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
@@ -76,5 +85,6 @@ Table.propTypes = {
     setTeams : PropTypes.func.isRequired,
     tournament : PropTypes.object.isRequired
 };
+//#endregion
 
 export default Table

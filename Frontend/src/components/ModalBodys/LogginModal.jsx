@@ -6,19 +6,27 @@ import axios from "axios";
 
 function LoginModal({setLoggedin, title}){
 
+    // Route navigation
     const navigation = useNavigate();
 
-    const modalRef = useRef(null)
+    //#region useRefs
+    const modalRef = useRef()
     const usernameRef = useRef()
     const passwordRef = useRef()
+    //#endregion
 
+    //#region useStates
     const [usernameErrorText, setUsernameErrorText] = useState("")
     const [passwordErrorText, setPasswordErrorText] = useState("")
+    //#endregion
 
+    //#region showing current modal
     useEffect(() => {
         modalRef.current.showModal();
     }, [])
+    //#endregion
 
+    //#region Function for login
     async function Login(){
         clearErrorText()
 
@@ -58,11 +66,14 @@ function LoginModal({setLoggedin, title}){
 
     }
 
+    //#region function for clearing error
     function clearErrorText(){
         setPasswordErrorText("")
         setUsernameErrorText("")
     }
+    //#endregion
 
+    //#region function for validating log in
     async function LoginControl(){
         const respons = await axios.post(`${API_URL}/api/Login`,
             {
@@ -73,10 +84,10 @@ function LoginModal({setLoggedin, title}){
 
         return respons
     }
+    //#endregion
 
-
+    //#region Retruning HTML from component
     return(
-        
         <dialog className="dialog p-0 rounded-2 border-0 responsive-with-login" id="loginDialog" aria-labelledby="LoginDialog" ref={modalRef}>
             <div className="dialog-header modal-header w-100">
                 <h1 className="dialog-title text-white" id="LoginDialogLabel">{title}</h1>
@@ -108,11 +119,14 @@ function LoginModal({setLoggedin, title}){
             </div>
         </dialog>
     )
+    //#endregion
 }
 
+//#region propTupes validation
 LoginModal.propTypes = {
     setLoggedin : PropTypes.func.isRequired,
     title : PropTypes.string.isRequired,
 }
+//#endregion
 
 export default LoginModal

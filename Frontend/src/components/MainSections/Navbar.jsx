@@ -1,51 +1,57 @@
 import CreateTornamentModal from "../ModalBodys/CreateTornamenModal";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 import Team from '../../js/team.js'
 
-//Funktion för navbar, den tar emot funktionen som skickas till den som props
 function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable}){
+    
+    // useNavigation for redirecting user based on user role
     const navigation = useNavigate();
+    
+    const dialogRef = useRef()
+
     //#region useStates
     const [tournament, setCurrentTournament] = useState(null);
     const [existingTournaments, setExistingTournaments] = useState([])
     const [torunamentOptions, setTournamentOptions] = useState([])
-
     //#endregion
 
+    //#region useEffect that runs function for creating options for selecting existing tournaments 
     useEffect(() => {
         createTournamentOptions()
     },[])
+    //#endregion
 
-    //#region Funktion för att kunna spara den skapade turneringen 
-    function returnTournament(newTournament) {
-        //Returnerar turneringen 
+    //#region function for saving and returning a new tournaments
+    function returnTournament(newTournament) {   
         setTournament(newTournament);
         setCurrentTournament(newTournament);
-
-        //setAntalMatcher(newTournament.antalMatcher * newTournament.antalDeltagare);
-
-        console.log("Antalet matcher", newTournament.antalMatcher);
     }
     //#endregion
 
+    //#region log out and redirect user
     function logout(){
         navigation("/")
         setLoggedIn(false)
     }
+    //#endregion
 
+    //#region Function for creating options for selectin an existing tournament
     async function createTournamentOptions(){
 
+        //Colecting data from database
         const response = await axios.get(`${API_URL}/api/data`)
         setExistingTournaments(response.data.tournaments)
 
-        const options = [<option value="" disabled selected key="default">Välj befintlig turnering</option>]
+        const options = [<option value="" disabled selected key="default">Chose an existing tournament</option>]
 
+        // Creating each option
         response.data.tournaments.map(tournament => {
 
+            // Filter out tournaments that have ended
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
@@ -68,15 +74,19 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             }
         })
     }
+    //#endregion
 
+    //#region Function for selecting a tournament
     function selectTournament(tournamentId){
 
+        //Checkingn if their is a selected tournament
         const selectedTournament = existingTournaments.find(
             tournament => tournament.Tournament_id === Number(tournamentId)
         )
 
         if(!selectedTournament) return;
 
+        //Creating a new tournament based on information from the selected on
         const newTournament = {
             tournament_id: selectedTournament.Tournament_id,
             sport: selectedTournament.Sport_id,
@@ -89,20 +99,20 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
         setCurrentTournament(newTournament)
         tournamentInformation(newTournament)
     }
+    //#endregion
 
+    //#region Function for gathering infomrations avout the teams in the tournament
     async function tournamentInformation(newTournament) {
 
+        // Calling the backend API
         const response = await axios.get(`${API_URL}/api/tournament_teams/${newTournament.tournament_id}`)
 
-        console.log(response.data)
-
-        setShowTable(response.data.teams.length > 0)
+        setShowTable(response.data.teams.length > 2)
 
         const teams = response.data.teams
         const matches = response.data.matches
 
-        console.log("Vald turnerign:", tournament)
-
+        // Creating teams based on teams beling to selected tournament
         const existingTeams = teams.map(team => 
             new Team(
                 team.Team_id,
@@ -116,25 +126,29 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
             )
         )
 
+        //  Calculating teamStandings to get an accurate table based on previous matches
         const calculatedTeams = calculateStandings(existingTeams, matches)
-
+        
+        // Saving tournament information
         setMatches(matches)
         setTeams(calculatedTeams)
     }
+    //#endregion
 
+    //#region Function reset list of tournaments to set default option
     function onClear(){
         setTournamentOptions()
         createTournamentOptions()
     }
+    //#endregion
 
-    // Function for calculating current standings to generet a correct tabel
+    //#regioon Function for calculating current standings to generet a correct tabel
     function calculateStandings(teams, matches){
 
-        console.log(teams)
-        console.log(matches)
-
+        // Going throuch each match 
         matches.forEach(match => {
 
+            // Checking if teams matches home or away teams for the current match
             const homeIndex = teams.findIndex(
                 team => team.tournament_team_id === match.Home_tournament_team_id
             )
@@ -147,13 +161,15 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                 return;
             } 
 
-
+            // Retreriving relevent ionformation for the table
             let homeTeam = teams[homeIndex]
             let awayTeam = teams[awayIndex]
             
+            // Goaldifference
             homeTeam = homeTeam.addGoalDif(match.Home_goals - match.Away_goals)
             awayTeam = awayTeam.addGoalDif(match.Away_goals - match.Home_goals)
 
+            // Points
             if(match.Home_goals > match.Away_goals){
                 homeTeam = homeTeam.incrementPoint()
             }
@@ -165,16 +181,19 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                 awayTeam = awayTeam.incrementPointDraw()
             }
 
+            // Updating playd matches for team
             homeTeam = homeTeam.addMatch(match)
             awayTeam = awayTeam.addMatch(match)
 
+            // Setting the updated team
             teams[homeIndex] = homeTeam
             teams[awayIndex] = awayTeam
         })
-
         return teams
     }
+    //#endregion
 
+    //#region Returning HTML from component
     return (
         <>
             <div className="sticky-top w-100">
@@ -188,12 +207,12 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                 
                                 {role == "user" && (
                                     <>
-                                        {/*Visar kanppen när det inte finns en skapad turnering*/
+                                        {/*Showing button if the tournament don't exist*/
                                         (tournament == null) &&
                                         <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
-                                            <div id="createTournament" type="button" className="btn button-color-nav navbar-control py-1" data-bs-toggle="modal" data-bs-target="#ModalCreateTournament">Create new tournament</div>
+                                            <div id="createTournament" type="button" className="btn button-color-nav navbar-control py-1" onClick={() => dialogRef.current.showModal()}>Create new tournament</div>
                                         </li>}
-                                        {/*Visas först när alla spelare är angivna*/
+                                        {/*Showing button when tournament exists*/
                                         (tournament != null) &&
                                         <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
                                             <div className="btn button-color-nav navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null); onClear()}}>Clear tournament</div>
@@ -207,7 +226,8 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                 
                                     </>
                                 )}
-                                {isLoggedIn &&                           
+                                {/*Button for log out */
+                                isLoggedIn &&                           
                                     <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
                                         <div className="btn button-color-nav navbar-control py-1" type="button" onClick={logout}>Log out</div>
                                     </li>
@@ -217,14 +237,15 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                     </div>
                 </nav>
             </div>
-            {/*Kallar på CreateTornamentModalBody när användaren klickar på knappen Create tournament
-            tar emot funktionen returnTornament för att kunna returnera resultatet från modalen */}
-            <CreateTornamentModal returnTournament={returnTournament}/>
+            {/* Running the CreateTornamentModalBody component when the user presses the "Create tournament" button
+            uses the function returnTornament to return a new tournament from the modal*/}
+            <CreateTornamentModal returnTournament={returnTournament} modalRef={dialogRef}/>
         </>
     );
+    //#endregion
 }
 
-//Validerar mina props
+//#region propType validation
 Navbar.propTypes = {
     setTournament : PropTypes.func,
     clear : PropTypes.func,
@@ -235,5 +256,6 @@ Navbar.propTypes = {
     setTeams : PropTypes.func,
     setShowTable : PropTypes.func
 }
+//#endregion
 
 export default Navbar;

@@ -1,28 +1,21 @@
 import PropTypes from "prop-types"
-import { useEffect, useState, useRef } from "react"
+import { useState, useRef } from "react"
 import axios from "axios"
 const API_URL = import.meta.env.VITE_API_URL;
 import match from "../../js/matchs";
 
-function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament}) {
+function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament, modalRef}) {
 
-    //#region UseRefs
-    //useRef för att kunna hämta värden från formuläret 
+    //#region useRefs
     const homeTeamRef = useRef(null)
     const homeGoalRef = useRef(null);
     const awayTeamRef = useRef(null)
     const awayGoalRef = useRef(null);
     const charedPoint = useRef(null);
     const matchDateRef = useRef(null)
-
-    //Usref för modalen 
-    const modalRef = useRef(null);
-    //#endregion
+    //#endregion 
 
     //#region Usestates
-    //Usestate för matcher
-    //const [matches, setMatch] = useState([]);
-
     //Errortext match
     const [errorTextHome, setErrorTextHome] = useState("");
     const [errorTextHomeGoal, setErrorTextHomeGoal] = useState("");
@@ -31,76 +24,60 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
     const [errorTextMatchDate, setErrorTextMatchDate] = useState("");
     //#endregion
 
-    //#region Useeffect som används för att komma åt referensen av modalens nuvarande instans 
-    useEffect(() => {
-        const element = modalRef.current;
-
-        if (!element) return;
-
-        const handleHidden = () => {
-            clearForm();
-        };
-
-        element.addEventListener("hidden.bs.modal", handleHidden)
-
-        return () => {
-            element.removeEventListener("hidden.bs.modal", handleHidden);
-        };
-
-    }, []);
-    //#endregion
-
-    //#region Funktion för att skapa options för varje lag
+    //#region Function that creats options for chosing a team
     function createOption(){
         let options = []
-        options.push(<option value="" disabled>Välj ett lag</option>)
+        options.push(<option value="" disabled>Chose a team</option>)
         teams.map((Team) => {
             options.push(
                 <option value={Team.name} key={Team.tournament_team_id} data-Team_id={Team.Team_id}>{Team.name}</option>
             )
         })
         
-        return options.map((option) => {return option})
+        return options;
     }
-    
     //#endregion
 
-    //#region Funktion för att registrera matcher
+    //#region Function for register matches
     async function registerMatch() {
 
         const selectedHomeTeam = homeTeamRef.current.value;
         const selectedAwayTeam = awayTeamRef.current.value;
         const isSuddenDeath = charedPoint.current?.checked ?? false;
 
-        //Kolar om det har valts ett hemmalag
+        //Check if theire is a chosen home team
         if (selectedHomeTeam && selectedHomeTeam != "") {
 
-            //Kollar om det angivits mål för hemalaget
+            //Check if there is imputed goals for the home team
             let homeGoal = Number(homeGoalRef.current.value);
             if (homeGoalRef.current.value !== "" && Number.isInteger(homeGoal) && homeGoal >= 0) {
 
-                //Kollar om det har valts ett bortalag
+                //Check if their is a chosen away team
                 if (selectedAwayTeam && selectedAwayTeam != "") {
 
+                    // Check that a team dosen't go a match against itself
                     if(selectedHomeTeam !== selectedAwayTeam){
-                        //Kollar om det har angivits mål för bortalaget
+
+                        //Check if there is imputed goals for the away team
                         let awayGoal = Number(awayGoalRef.current.value);
                         if (awayGoalRef.current.value !== "" && Number.isInteger(awayGoal) && awayGoal >= 0) {
 
+                            //Check for an imputed matche date
                             if(matchDateRef.current.value && matchDateRef.current.value != null){
 
+                                // Creating matching date objects based on the given data
                                 const matchDate = new Date(matchDateRef.current.value);
                                 const startDate = new Date(tournament.start_date);
                                 const endDate = new Date(tournament.end_date);
 
+                                //Check if match is played during the tournament
                                 if (matchDate >= startDate && matchDate <= endDate) {
-                                    //Variabel för att kolla om vald match har spelats eller ej
-
-                                    //Variabel för ny match 
+                                    //Variabels for a new match
                                     let newMatch;
                                     let home_id = null;
                                     let away_id = null;
 
+                                    // Going through each team and see if they play the match
                                     teams.map((Team) => {
                                         if(Team.name === selectedHomeTeam)  {
                                             home_id = Team.tournament_team_id;
@@ -114,7 +91,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                         }
                                     })
 
-                                    // Kollar om matchen inte har spelats
+                                    // Check if match allready been played
                                     const matchExists = matches.some(singleMatch =>
                                             singleMatch.Home_tournament_team_id === home_id &&
                                             singleMatch.Away_tournament_team_id === away_id
@@ -126,7 +103,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                         return;
                                     }
                                     
-                                    //Skapar en ny match
+                                    //creates a new match object
                                     newMatch = new match(
                                         tournament.tournament_id,
                                         home_id,
@@ -146,19 +123,19 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                         return;
                                     }
 
-                                    //Kallar på funktion för att stänga formuläret
+                                    // closing the modal
                                     closeModal();
 
-                                    //Setter matchen genom att kopiera de tidigare och lägga till den nya
+                                    // Adding the new match to the array of matches
                                     setMatches(prevMatches => [...prevMatches, newMatch]);
 
-                                    //Går igenom alla splare
+                                    // Going through each team and update their infomration
                                     setTeams(teams => teams.map(Team => {
 
-                                        //Checkar om spelaren var hemma
+                                        // Home team
                                         if (Team.name == newMatch.getHome()) {
 
-                                            //Kollar om det var seger
+                                            //Checking results
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
                                                 if(isSuddenDeath){
@@ -170,7 +147,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
 
                                                 }
                                             }
-                                            //Kollar om det var oavgjort
+                                            // Draw
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
                                                 return Team.incrementPointDraw().addMatch(newMatch);
                                             }
@@ -185,9 +162,9 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                                 }
                                             }
                                         }
-                                        //Kollar om spearen var borta
+                                        // Away team
                                         else if (Team.name == newMatch.getAway()) {
-                                            //Kollar om det var förlust
+                                            // loss
                                             if (newMatch.homeGoal > newMatch.awayGoal) {
 
                                                 if(isSuddenDeath){
@@ -197,13 +174,13 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                                     return Team.reduceGoalDif(newMatch.homeGoal - newMatch.awayGoal).addMatch(newMatch);
                                                 }
                                             }
-                                            //Kollar om det var oavgjort
+                                            // Draw
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
                                                 return Team.incrementPointDraw().addMatch(newMatch);
                                             }
-                                            //Seger
+                                            // Victory
                                             else {
-                                            if(isSuddenDeath){
+                                                if(isSuddenDeath){
                                                     return Team.incrementPointSuddenWin().addGoalDif(newMatch.awayGoal - newMatch.homeGoal).addMatch(newMatch);
                                                 }
                                                 else{
@@ -216,40 +193,43 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                     )
                                     )
                                 }
+                                // Error game played 
                                 else {
                                     clearError();
                                     setErrorTextMatchDate("The match has to be played during the tournament")
                                 }
                             }
+                            // Error enter a matchday
                             else{
                                 clearError();
                                 setErrorTextMatchDate("You need to enter a matchday")
-                            }
-                            
+                            }  
                         }
-                        //Visar fel för bortamål
+                        // Error enter away teams goals
                         else {
                             clearError();
                             setErrorTextAwayGoal("Enter the away teams goals");
                         }
                     }
+                    // Error can't play against itself
                     else{
                         clearError();
                         setErrorTextHome("A team can't play against itself")
                     }
                 }
-                //Visar fel för bortnamn
+                // Error chose away team
                 else {
                     clearError();
                     setErrorTextAway("You must chose an away team");
                 }
             }
-            //Visar fel för hemmamål
+            // Error home goals
             else {
                 clearError();
                 setErrorTextHomeGoal("Enter the home teams goals");
             }
         }
+        // Error choese home team
         else {
             clearError();
             setErrorTextHome("You must chose a home team")
@@ -257,12 +237,11 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
     }
     //#endregion
 
-    //#region Funtkion för att städa formuläret
+    //#region Function for reseting form
     function clearForm() {
 
         clearError();
 
-        //Tömmer inputfälten i modalen 
         homeTeamRef.current.value = "";
         awayTeamRef.current.value = "";
         homeGoalRef.current.value = "";
@@ -273,7 +252,9 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
             charedPoint.current.checked = false;
         }
     }
+    //#endregion
 
+    //#region Function for clearing form
     function clearError() {
         //Tar bort errotexten
         setErrorTextAway("");
@@ -284,9 +265,8 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
     }
     //#endregion
 
+    //#region Fucntion for posting a game
     async function postMatch(newMatch) {
-
-        console.log(newMatch)
 
         const respons = await axios.post(`${API_URL}/api/addResult`,
             {
@@ -302,115 +282,120 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
 
         return respons.data
     }
+    //#endregion
 
+    //#region Function for closing modal
     function closeModal(){
-        const modalInstance = 
-            window.bootstrap.Modal.getInstance(modalRef.current);
-
-            modalInstance?.hide()
+        modalRef.current.close();
     }
+    //#endregion
 
+    //#region Returning HTML from component
     return (
-        <div className="modal fade" id="ModalAddResult" tabIndex="-1" aria-hidden="true" ref={modalRef}>
-            <div className="modal-dialog">
-                <div className="modal-content">
-                    <div className="modal-header">
-                        <h1 className="modal-title text-white" id="exampleModalLabel">Add resault</h1>
-                    </div>
-                    <div className="modal-body">
-                        <div>
-                            <form action="" className="form-group">
-                                <div className="d-flex flex-column">
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="Home">Home team</label>
-                                            <p className="text-Error"> {errorTextHome} </p>
-                                        </div> 
-                                        <select 
-                                            name="Home" 
-                                            className="form-select" 
-                                            id="antalDeltagare" 
-                                            ref={homeTeamRef}
-                                            defaultValue="">
-                                            {createOption()}
-                                        </select>
-                                    </div>
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="HomeGoal">Home goals</label>
-                                            <p className="text-Error"> {errorTextHomeGoal} </p>
-                                        </div>
-                                        <input type="number" name="HomeGoal" className="mb-2 form-control" id="antalMatcher" min="0" ref={homeGoalRef} />
-                                    </div>
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="antalDeltagare">Away team</label>
-                                            <p className="text-Error"> {errorTextAway} </p>
-                                        </div>
-                                        <select 
-                                            name="Away" 
-                                            className="form-select" 
-                                            id="antalDeltagare" 
-                                            ref={awayTeamRef}
-                                            defaultValue="">
-                                            {createOption()}
-                                        </select>
-                                    </div>
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="AwayGoal">Away goals</label>
-                                            <p className="text-Error"> {errorTextAwayGoal} </p>
-                                        </div>
-                                        <input type="number" name="AwayGoal" className="form-control" id="antalMatcher" min="0" ref={awayGoalRef} />
-                                    </div>
-                                    
-                                    {(tournament != null && (tournament.sport == "Ishockey" || tournament.sport == "Innebandy")) && 
-                                    <div className="btn-toolbar mt-3" role="toolbar" aria-label="Basic checkbox toggle button group">
-                                        <input type="checkbox" name="point" id="Sudden" className="btn-check" autoComplete="off" ref={charedPoint} value={false}/>
-                                        <label htmlFor="Sudden" className="btn btn-outline-primary">Sudden death/ penalties</label>
-                                    </div>}
-                                    <div className="form-floating">
-                                    <div className="d-flex">
-                                        <p className="text-Error">{errorTextMatchDate}</p>
-                                        <label htmlFor="MatchDate">Match date</label>
-                                    </div>
-                                        <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
-                                    </div>
+        <dialog
+                className="dialog p-0 border-0 rounded-2 w-50"
+                id="ModalAddResult"
+                ref={modalRef}
+                onClose={clearForm}
+            >
+            <div className="modal-header">
+                <h1 className="modal-title text-white" id="exampleModalLabel">Add resault</h1>
+            </div>
+            <div className="modal-body">
+                <div>
+                    <form action="" className="form-group">
+                        <div className="d-flex flex-column">
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="Home">Home team</label>
+                                    <p className="text-Error"> {errorTextHome} </p>
+                                </div> 
+                                <select 
+                                    name="Home" 
+                                    className="form-select" 
+                                    id="antalDeltagare" 
+                                    ref={homeTeamRef}
+                                    defaultValue="">
+                                    {createOption()}
+                                </select>
+                            </div>
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="HomeGoal">Home goals</label>
+                                    <p className="text-Error"> {errorTextHomeGoal} </p>
                                 </div>
-                            </form>
+                                <input type="number" name="HomeGoal" className="mb-2 form-control" id="antalMatcher" min="0" ref={homeGoalRef} />
+                            </div>
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="antalDeltagare">Away team</label>
+                                    <p className="text-Error"> {errorTextAway} </p>
+                                </div>
+                                <select 
+                                    name="Away" 
+                                    className="form-select" 
+                                    id="antalDeltagare" 
+                                    ref={awayTeamRef}
+                                    defaultValue="">
+                                    {createOption()}
+                                </select>
+                            </div>
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="AwayGoal">Away goals</label>
+                                    <p className="text-Error"> {errorTextAwayGoal} </p>
+                                </div>
+                                <input type="number" name="AwayGoal" className="form-control" id="antalMatcher" min="0" ref={awayGoalRef} />
+                            </div>
+                            
+                            {(tournament != null && (tournament.sport == "Ishockey" || tournament.sport == "Innebandy")) && 
+                            <div className="btn-toolbar mt-3" role="toolbar" aria-label="Basic checkbox toggle button group">
+                                <input type="checkbox" name="point" id="Sudden" className="btn-check" autoComplete="off" ref={charedPoint} value={false}/>
+                                <label htmlFor="Sudden" className="btn btn-outline-primary">Sudden death/ penalties</label>
+                            </div>}
+                            <div className="form-floating">
+                            <div className="d-flex">
+                                <p className="text-Error">{errorTextMatchDate}</p>
+                                <label htmlFor="MatchDate">Match date</label>
+                            </div>
+                                <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
+                            </div>
                         </div>
-                    </div>
-                    <div className="modal-footer modal-border-top">
-                        {/*Knappen som returnerar den skapade funktionen till navbar modulen*/}
-                        <button 
-                            type="button" 
-                            className="btn button-color-secondary" 
-                            onClick={() => closeModal()}
-                            >
-                                Cancel
-                        </button>
-                        
-                        <button 
-                            type="button"
-                            className="btn button-color-main"
-                            onClick={() => registerMatch()}
-                            >
-                                Save result
-                        </button>                        
-                    </div>
+                    </form>
                 </div>
             </div>
-        </div>
+            <div className="modal-footer modal-border-top">
+                <button 
+                    type="button" 
+                    className="btn button-color-secondary" 
+                    onClick={() => closeModal()}
+                    >
+                        Cancel
+                </button>
+                
+                <button 
+                    type="button"
+                    className="btn button-color-main"
+                    onClick={() => registerMatch()}
+                    >
+                        Save result
+                </button>                        
+            </div>
+        </dialog>
+            
     )
+    //#endregion
 }
 
-//Validerar mina props
+//#region propTypes validation
 CreateAddResultModal.propTypes = {
     setTeams : PropTypes.func.isRequired,
     teams : PropTypes.array.isRequired,
     matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
-    tournament : PropTypes.object.isRequired
+    tournament : PropTypes.object.isRequired,
+    modalRef : PropTypes.object.isRequired
 }
+//#endregion
 
 export default CreateAddResultModal;

@@ -4,16 +4,22 @@ import axios from "axios"
 const API_URL = import.meta.env.VITE_API_URL;
 
 function EditTournament({selectedTournament, dialogRef, setTournament}){
+
+    // #region useRefs
     const NameRef = useRef(null)
     const matchesRef = useRef(null)
     const startDateRef = useRef(null)
     const endDateRef = useRef(null)
+    // #endregion
 
+    // #region useState
     const [nameAsterix, setNameAsterix] = useState("")
     const [matchesAsterix, setmatchesAsterix] = useState("")
     const [startDateAsterix, setstartDateAsterix] = useState("")
     const [endDateAsterix, setendDateAsterix] = useState("")
+    // #endregion
 
+    // #region useEffect setting data in form based on selected tournament 
     useEffect(() => {
         if (selectedTournament) {
             NameRef.current.value = selectedTournament.Name;
@@ -32,7 +38,10 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
             setendDateAsterix("");
         }
     }, [selectedTournament])
+    // #endregion
 
+    // #region functions for indicating changes
+    // Name
     function nameChange(){
         if(NameRef.current.value === ""){
             setNameAsterix("")
@@ -45,6 +54,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
         }
     }
 
+    // matches
     function matchesChange(){
         if(matchesRef.current.value === ""){
             setmatchesAsterix("")
@@ -57,6 +67,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
         }
     }
 
+    // startDate
     function startDateChange(){
         const originalDate = new Date(selectedTournament.Start_date)
         .toISOString().split("T")[0]
@@ -72,6 +83,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
         }
     }
 
+    // endDate
     function endDateChange(){
         const originalDate = new Date(selectedTournament.End_date)
         .toISOString().split("T")[0]
@@ -86,10 +98,13 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
             setendDateAsterix("")
         }
     }
+    // #endregion
 
+    // #region updating tournament
     async function updateTournament(){
-        console.log("setTournament:", typeof setTournament);
+
         try {
+            // Calling api to update tournament
             const response = await axios.patch(`${API_URL}/api/tournament/${selectedTournament.Tournament_id}`, 
                 {
                     Name : NameRef.current.value,
@@ -100,19 +115,22 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
                 }
             );
 
+            // Updating the UI with the updated information
             setTournament(prevTournament => prevTournament.map(tournament =>
                 tournament.Tournament_id === selectedTournament.Tournament_id
                     ? {...tournament, ...response.data.tournament}
                     : tournament
             ));
-
-            console.log(response.data);
+            
+            // Closing the modal 
             dialogRef.current.close();
         } catch (error){
             console.log(error)
         }
     }
+    // #endregion
 
+    // #region Returning HTML from component
     return(
         <>
             <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editTournamentDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
@@ -163,12 +181,15 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
             </dialog>
         </>
     )
+    // #endregion
 }
 
+// #region propTypes validation
 EditTournament.propTypes = {
     dialogRef : PropTypes.object.isRequired,
     selectedTournament : PropTypes.array.isRequired,
     setTournament : PropTypes.func.isRequired
 }
+// #endregion
 
 export default EditTournament
