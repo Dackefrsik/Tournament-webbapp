@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Navbar from './Navbar'
 import Main from './Main';
-import LogginModal from '../ModalBodys/LogginModal';
+import LoginModal from '../ModalBodys/LoginModal';
 
 function Boddy() {
 
@@ -17,7 +17,7 @@ function Boddy() {
   // Table visibilitie
   const[showTable, setShowTable] = useState(false)
 
-  const [isLoggedin, setLoggedin] = useState(false);
+  const [isLogedin, setLogedin] = useState(false);
   //#endregion
 
   //#region Function that removes current tournament from UI and resetting application 
@@ -40,8 +40,8 @@ function Boddy() {
         setTournament={setTournament}  
         clear={clearTournament} 
         role={"user"} 
-        setLoggedIn={setLoggedin} 
-        isLoggedIn={isLoggedin} 
+        setLogedIn={setLogedin} 
+        isLogedIn={isLogedin} 
         setMatches={setMatches} 
         setTeams={setTeams} 
         setShowTable={setShowTable}
@@ -62,8 +62,8 @@ function Boddy() {
         />}
       
       {/*Login form*/
-      !isLoggedin && 
-          <LogginModal setLoggedin={setLoggedin} title={"Log in"}/>
+      !isLogedin && 
+          <LoginModal setLogedin={setLogedin} title={"Log in"}/>
       }
     </>
   )

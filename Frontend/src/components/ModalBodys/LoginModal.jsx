@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 const API_URL = import.meta.env.VITE_API_URL;
 import axios from "axios";
 
-function LoginModal({setLoggedin, title}){
+function LoginModal({setLogedin, title}){
 
     // Route navigation
     const navigation = useNavigate();
@@ -39,7 +39,7 @@ function LoginModal({setLoggedin, title}){
                     console.log("Response: ", response)
 
                     if(response.data.success){
-                        setLoggedin(true)
+                        setLogedin(true)
                         if(response.data.role === "admin"){
                             navigation("/admin")
                         }
@@ -48,7 +48,7 @@ function LoginModal({setLoggedin, title}){
                         }
                     }
                 }catch(error){
-                    setLoggedin(false)
+                    setLogedin(false)
 
                     setPasswordErrorText(
                         error.response?.data?.error ||
@@ -124,7 +124,7 @@ function LoginModal({setLoggedin, title}){
 
 //#region propTupes validation
 LoginModal.propTypes = {
-    setLoggedin : PropTypes.func.isRequired,
+    setLogedin : PropTypes.func.isRequired,
     title : PropTypes.string.isRequired,
 }
 //#endregion
