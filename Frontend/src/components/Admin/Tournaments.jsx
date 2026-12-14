@@ -27,7 +27,7 @@ function Tournaments({tournaments, setTournament}){
                             <th className="px-2 px-md-4 table-border-left">ID</th>
                             <th className="px-2 px-md-4">Sport</th>
                             <th className="px-2 px-md-4">Name</th>
-                            <th className="px-2 px-md-4 ">Matches per team</th>
+                            <th className="px-2 px-md-4">Matches <span className="d-none d-md-inline">per team</span></th>
                             <th className="px-2 px-md-4 d-none d-md-table-cell">Start date</th>
                             <th className="px-2 px-md-4 table-border-right d-none d-md-table-cell">End date</th>
                             <th className="user-action p-0"></th>
