@@ -8,9 +8,6 @@ import Team from '../../js/team.js'
 
 function Navbar({setTournament, clear, role, setLogedIn, isLogedIn, setMatches, setTeams, setShowTable}){
     
-
-    console.log("Role:", role);
-console.log("Logged in:", isLogedIn);
     // useNavigation for redirecting user based on user role
     const navigation = useNavigate();
     
@@ -25,7 +22,7 @@ console.log("Logged in:", isLogedIn);
     //#region useEffect that runs function for creating options for selecting existing tournaments 
     useEffect(() => {
         createTournamentOptions()
-    },[])
+    },[tournament])
     //#endregion
 
     //#region function for saving and returning a new tournaments

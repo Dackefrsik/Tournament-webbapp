@@ -22,13 +22,9 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
 
     //#region Function that checks if the tournament is finnished 
     function isTournamentCompleted() {
-
-        let totalTeams = teams.length; 
-        let teamsMinusOne = totalTeams - 1; // A team cant play itself
-
-        const totalMatches = (totalTeams * teamsMinusOne / 2);
-
-        return matches.length >= totalMatches
+        return teams.every(
+            team => team.games >= tournament.antalMatcher
+        );
     }
     //#endregion
 
@@ -39,7 +35,7 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
                     <div className="d-flex justify-content-end">
                         <button
                                 type="button"
-                                className={!isTournamentCompleted() ? "btn button-color-main mb-2" : "d-none"}
+                                className={teams.length >= 2 &&  isTournamentCompleted() ? "d-none" : "btn button-color-main mb-2" }
                                 onClick={() => modalRef.current.showModal()}
                             >
                                 Add result

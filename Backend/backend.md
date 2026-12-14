@@ -102,10 +102,10 @@ The application uses a MYSQL relation database to store and manage tournaments, 
 The following variables need to be configured in a `.env` file located in `/Backend` 
 
 ```env
-host = ""
-username = ""
-password = ""
-db = ""
+DB_HOST=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
 ```
 
 `host` is the hosname of your database, for exampel `localhost` if you run a localhost database
