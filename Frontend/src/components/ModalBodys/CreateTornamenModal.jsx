@@ -137,81 +137,83 @@ function CreateTornamentModalBody({ returnTournament, modalRef }) {
     
     //#region Returning HTML form component
     return (
-        <div className="modal fade" id="ModalCreateTournament" tabIndex="-1" aria-hidden="true" ref={modalRef}>
-            <div className="modal-dialog">
-                <div className="modal-content">
-                    <div className="modal-header">
-                        <h1 className="modal-title text-white" id="exampleModalLabel">Create tornament</h1>
-                    </div>
-                    <div className="modal-body">
-                        <div>
-                            <form action="" className="form-group">
-                                
-                                <div className="d-flex flex-column">
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="selectTeam">Chose sport</label>
-                                            <p className="text-Error">{errorTextSport}</p>
-                                        </div>
-                                        <select name="selectTeam" id="selectTeam" className="form-select" ref={changeSportRef}>
-                                            <option disabled selected value="default">Chose sport</option>
-                                            <AddSportsToModal/>
-                                        </select>
-                                    </div>
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="tournamentName">Name</label>
-                                            <p className="text-Error"> {errorTextName} </p>
-                                        </div>
-                                        <input type="text" name="tournamentName" className="mb-2 form-control" id="tournamentName" placeholder="Name of tournament" ref={tournamentNameRef} />
-                                    </div>
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="antalMatcher">Total games per team</label>
-                                            <p className="text-Error"> {errorTextMatcher} </p>
-                                        </div>
-                                        <input type="number" name="antalMatcher" className="mb-2 form-control" id="antalMatcher" placeholder="Antal matcher" min="1" ref={antalMatcherRef}/>
-                                        
-                                    </div>
-                                    
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="startDate">Start date</label>
-                                            <p className="text-Error">{errorTextStartDate}</p>
-                                        </div>
-                                        <input type="date" name="starDate" className="mb-2 form-control" id="startDate" placeholder="Select start date" ref={start_date}/>
-                                    </div>
-                                    
-                                    <div className="form-floating">
-                                        <div className="d-flex">
-                                            <label htmlFor="endDate">End date</label>
-                                            <p className="text-Error">{errorTextEndDate}</p>
-                                        </div>
-                                        <input type="date" name="endDate" className="form-control" id="endDate" placeholder="Select end date" ref={end_date}/>
-
-                                    </div>
+        <dialog
+            className="dialog p-0 rounded-2 border-0 responsive-with-login"
+            id="ModalCreateTournament"
+            aria-labelledby="exampleModalLabel"
+            ref={modalRef}
+            >
+            <div className="modal-header">
+                <h1 className="modal-title text-white" id="exampleModalLabel">Create tornament</h1>
+            </div>
+            <div className="modal-body ps-3 pe-3">
+                <div>
+                    <form action="" className="form-group">
+                        
+                        <div className="d-flex flex-column">
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="selectTeam">Chose sport</label>
+                                    <p className="text-Error">{errorTextSport}</p>
                                 </div>
-                            </form>
+                                <select name="selectTeam" id="selectTeam" className="form-select" ref={changeSportRef}>
+                                    <option disabled selected value="default">Chose sport</option>
+                                    <AddSportsToModal/>
+                                </select>
+                            </div>
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="tournamentName">Name</label>
+                                    <p className="text-Error"> {errorTextName} </p>
+                                </div>
+                                <input type="text" name="tournamentName" className="mb-2 form-control" id="tournamentName" placeholder="Name of tournament" ref={tournamentNameRef} />
+                            </div>
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="antalMatcher">Total games per team</label>
+                                    <p className="text-Error"> {errorTextMatcher} </p>
+                                </div>
+                                <input type="number" name="antalMatcher" className="mb-2 form-control" id="antalMatcher" placeholder="Antal matcher" min="1" ref={antalMatcherRef}/>
+                                
+                            </div>
+                            
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="startDate">Start date</label>
+                                    <p className="text-Error">{errorTextStartDate}</p>
+                                </div>
+                                <input type="date" name="starDate" className="mb-2 form-control" id="startDate" placeholder="Select start date" ref={start_date}/>
+                            </div>
+                            
+                            <div className="form-floating">
+                                <div className="d-flex">
+                                    <label htmlFor="endDate">End date</label>
+                                    <p className="text-Error">{errorTextEndDate}</p>
+                                </div>
+                                <input type="date" name="endDate" className="form-control" id="endDate" placeholder="Select end date" ref={end_date}/>
+
+                            </div>
                         </div>
-                    </div>
-                    <div className="modal-footer modal-border-top">
-                        <button 
-                            type="button" 
-                            className="btn button-color-secondary" 
-                            onClick={() => resetForm()}>
-                                Cancel
-                        </button>
-                        <button 
-                            type="button" 
-                            className="btn button-color-main"  
-                            onClick={() => createTornement()} 
-                            ref={buttonSubmit}>
-                                Create tournament
-                        </button>
-                    </div>
+                    </form>
                 </div>
             </div>
-        </div>
+            <div className="modal-footer modal-border-top pe-3 pb-2 mt-2 gap-2">
+                <button 
+                    type="button" 
+                    className="btn button-color-secondary" 
+                    onClick={() => resetForm()}>
+                        Cancel
+                </button>
+                <button 
+                    type="button" 
+                    className="btn button-color-main"  
+                    onClick={() => createTornement()} 
+                    ref={buttonSubmit}>
+                        Create tournament
+                </button>
+            </div>
+        </dialog>
+
     )
     //#endregion
 }

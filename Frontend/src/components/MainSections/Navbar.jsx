@@ -6,8 +6,11 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 import Team from '../../js/team.js'
 
-function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches, setTeams, setShowTable}){
+function Navbar({setTournament, clear, role, setLogedIn, isLogedIn, setMatches, setTeams, setShowTable}){
     
+
+    console.log("Role:", role);
+console.log("Logged in:", isLogedIn);
     // useNavigation for redirecting user based on user role
     const navigation = useNavigate();
     
@@ -35,7 +38,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
     //#region log out and redirect user
     function logout(){
         navigation("/")
-        setLoggedIn(false)
+        setLogedIn(false)
     }
     //#endregion
 
@@ -107,7 +110,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
         // Calling the backend API
         const response = await axios.get(`${API_URL}/api/tournament_teams/${newTournament.tournament_id}`)
 
-        setShowTable(response.data.teams.length > 2)
+        setShowTable(response.data.teams.length >= 2)
 
         const teams = response.data.teams
         const matches = response.data.matches
@@ -204,21 +207,20 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                         </button>
                         <div className="collapse navbar-collapse ms-3" id="navbarNav">
                             <ul className="navbar-nav w-100 d-flex justify-content-between">
-                                
                                 {role == "user" && (
                                     <>
                                         {/*Showing button if the tournament don't exist*/
                                         (tournament == null) &&
-                                        <li className="nav-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                        <li className="nav-item mt-2 me-1 ms-auto ms-lg-1 d-flex justify-content-end d-md-block">
                                             <div id="createTournament" type="button" className="btn button-color-nav navbar-control py-1" onClick={() => dialogRef.current.showModal()}>Create new tournament</div>
                                         </li>}
                                         {/*Showing button when tournament exists*/
                                         (tournament != null) &&
-                                        <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                        <li className="navbar-item mt-2 me-1 ms-auto ms-lg-1 d-flex justify-content-end d-md-block">
                                             <div className="btn button-color-nav navbar-control py-1"  type="button" onClick={() =>{ clear(); setCurrentTournament(null); onClear()}}>Clear tournament</div>
                                         </li>}
 
-                                        <li className="navbar-item mt-2 me-1 ms-1 d-flex justify-content-end d-md-block">
+                                        <li className="navbar-item mt-2 me-1 ms-auto ms-lg-1 d-flex justify-content-end d-md-block">
                                             <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1 tournament-select" value={tournament?.tournament_id ?? ""} onChange={(e) => selectTournament(e.target.value)}>
                                                 {torunamentOptions}
                                             </select>
@@ -227,7 +229,7 @@ function Navbar({setTournament, clear, role, setLoggedIn, isLoggedIn, setMatches
                                     </>
                                 )}
                                 {/*Button for log out */
-                                isLoggedIn &&                           
+                                isLogedIn &&                           
                                     <li className="navbar-item mt-2 me-1 ms-auto d-flex justify-content-end d-md-block">
                                         <div className="btn button-color-nav navbar-control py-1" type="button" onClick={logout}>Log out</div>
                                     </li>
@@ -250,8 +252,8 @@ Navbar.propTypes = {
     setTournament : PropTypes.func,
     clear : PropTypes.func,
     role : PropTypes.string.isRequired,
-    setLoggedIn : PropTypes.string.isRequired,
-    isLoggedIn : PropTypes.bool.isRequired,
+    setLogedIn : PropTypes.func.isRequired,
+    isLogedIn : PropTypes.bool.isRequired,
     setMatches : PropTypes.func,
     setTeams : PropTypes.func,
     setShowTable : PropTypes.func

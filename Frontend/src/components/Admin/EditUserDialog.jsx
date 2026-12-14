@@ -230,7 +230,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                     
                     </form>
                 </div>
-                <div className="dialog-footer d-flex justify-content-end modal-border-top">
+                <div className="dialog-footer d-flex justify-content-end modal-border-top pe-3 pb-2 mt-2 gap-2">
                     <button type="button" className="btn button-color-secondary" data-bs-dismiss="dialog" onClick={() => dialogRef.current.close()}>Cancel</button>
                     <button type="button" className="btn button-color-main" onClick={() => submit()}>{buttonText}</button>
                 </div>

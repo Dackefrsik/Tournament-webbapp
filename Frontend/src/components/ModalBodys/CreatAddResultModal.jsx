@@ -301,7 +301,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
             <div className="modal-header">
                 <h1 className="modal-title text-white" id="exampleModalLabel">Add resault</h1>
             </div>
-            <div className="modal-body">
+            <div className="modal-body ps-3 pe-3">
                 <div>
                     <form action="" className="form-group">
                         <div className="d-flex flex-column">
@@ -355,8 +355,8 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                             </div>}
                             <div className="form-floating">
                             <div className="d-flex">
-                                <p className="text-Error">{errorTextMatchDate}</p>
                                 <label htmlFor="MatchDate">Match date</label>
+                                <p className="text-Error">{errorTextMatchDate}</p>
                             </div>
                                 <input type="date" name="MatchDate" className="form-control" id="matchDate" placeholder="Select match date" ref={matchDateRef}/>
                             </div>
@@ -364,7 +364,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                     </form>
                 </div>
             </div>
-            <div className="modal-footer modal-border-top">
+            <div className="modal-footer modal-border-top pe-3 pb-2 mt-2 gap-2">
                 <button 
                     type="button" 
                     className="btn button-color-secondary" 

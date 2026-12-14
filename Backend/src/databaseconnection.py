@@ -2,10 +2,12 @@ import mysql.connector
 from dotenv import load_dotenv
 import os
 
+load_dotenv()
+
 def databasse_connection():
     return mysql.connector.connect(
-        host = os.getenv("host"),
-        user = os.getenv("username"),
-        password = os.getenv(""),
-        db = os.getenv("tournament_webbapp"),
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME")
     )

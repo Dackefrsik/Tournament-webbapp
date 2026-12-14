@@ -21,7 +21,7 @@ function Tournaments({tournaments, setTournament}){
         <>
             <div className="w-100">
                 <h2>Tournament management</h2>
-                <table className="table">
+                <table className="table tournament-table align-middle">
                     <thead>
                         <tr>
                             <th className="px-2 px-md-4 table-border-left d-none d-md-table-cell ">ID</th>
@@ -30,6 +30,7 @@ function Tournaments({tournaments, setTournament}){
                             <th className="px-2 px-md-4 d-none d-md-table-cell">Matches per team</th>
                             <th className="px-2 px-md-4 d-none d-md-table-cell">Start date</th>
                             <th className="px-2 px-md-4 table-border-right d-none d-md-table-cell">End date</th>
+                            <th className="user-action p-0"></th>
                         </tr>
                     </thead>
                     <tbody>

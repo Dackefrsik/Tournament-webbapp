@@ -23,7 +23,7 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
     //#region Function that checks if the tournament is finnished 
     function isTournamentCompleted() {
 
-        let totalTeams = teams.lenght; 
+        let totalTeams = teams.length; 
         let teamsMinusOne = totalTeams - 1; // A team cant play itself
         let matchesPerTeam = tournament.antalMatcher; 
 
@@ -42,8 +42,7 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
                         <button
                                 type="button"
                                 className={!isTournamentCompleted() ? "btn button-color-main mb-2" : "d-none"}
-                                data-bs-toggle="modal"
-                                data-bs-target="#ModalAddResult"
+                                onClick={() => modalRef.current.showModal()}
                             >
                                 Add result
                         </button>

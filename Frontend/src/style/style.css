@@ -314,3 +314,92 @@ table {
 .add-result-button{
     margin: 0 auto;
 }
+
+/*#region user table*/
+
+.user-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.user-table th:nth-child(1) {
+    width: 10%;
+}
+
+.user-table th:nth-child(2) {
+    width: 40%;
+}
+
+.user-table th:nth-child(3) {
+    width: 20%;
+}
+
+.user-table th:nth-child(4) {
+    width: 30%;
+}
+
+.user-table th.user-action {
+    width: 28px;
+}
+
+/*#endregion*/
+
+/*#region tournament-table*/
+.tournament-table th:nth-child(1) {
+    width: 7%;
+}
+
+.tournament-table th:nth-child(2) {
+    width: 15%;
+}
+
+.tournament-table th:nth-child(3) {
+    width: 27%;
+}
+
+.tournament-table th:nth-child(4),
+.tournament-table th:nth-child(5),
+.tournament-table th:nth-child(6) {
+    width: 17%;
+}
+
+@media (max-width: 767.98px) {
+    .tournament-table {
+        font-size: 0.875rem;
+    }
+
+    .tournament-table th:nth-child(2) {
+        width: 35%;
+    }
+
+    .tournament-table th:nth-child(3) {
+        width: auto;
+    }
+
+    .tournament-table th.user-action {
+        width: 28px;
+    }
+
+    .tournament-table th,
+    .tournament-table td {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+}
+
+.tournament-table td:nth-child(3) {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .tournament-table th:nth-child(2),
+    .tournament-table td:nth-child(2) {
+        border-left: 2px solid var(--color-border);
+    }
+
+    .tournament-table th:nth-child(3),
+    .tournament-table td:nth-child(3) {
+        border-right: 2px solid var(--color-border);
+    }
+}
+/*#endregion*/

@@ -173,7 +173,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
                     
                     </form>
                 </div>
-                <div className="dialog-footer d-flex justify-content-end p-2 modal-border-top">
+                <div className="dialog-footer d-flex justify-content-end p-2 modal-border-top pe-3 pb-2 mt-2 gap-2">
                     <button type="button" className="btn button-color-secondary" data-bs-dismiss="dialog" onClick={() => {dialogRef.current.close()
                     }}>Cancel</button>
                     <button type="button" className="btn button-color-main" onClick={() => updateTournament()}>Save changes</button>
@@ -187,7 +187,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
 // #region propTypes validation
 EditTournament.propTypes = {
     dialogRef : PropTypes.object.isRequired,
-    selectedTournament : PropTypes.array.isRequired,
+    selectedTournament : PropTypes.object.isRequired,
     setTournament : PropTypes.func.isRequired
 }
 // #endregion

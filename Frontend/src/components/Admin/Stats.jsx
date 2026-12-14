@@ -12,7 +12,7 @@ function Stats({users, matches, tournaments}){
 
     // #region returning HTML in function 
     return(
-        <div className="p-2 mt-2 mb-5 d-flex justify-content-evenly ">
+        <div className="p-2 mt-1 mt-md-2 mb-5 d-flex justify-content-evenly flex-wrap gap-2">
             <section className="card stat-width">
                 <div className="card-body">
                     <h4 className="card-title fs-6 text-secondary text-center">Total users</h4>

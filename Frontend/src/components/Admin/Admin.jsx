@@ -10,7 +10,7 @@ import Tournaments from "./Tournaments";
 function Admin(){
 
     // #region userStatesa
-    const[isLoggedin, setLoggedin] = useState(true)
+    const[isLogedin, setLogedin] = useState(true)
     const[users, setUsers] = useState([])
     const[matches, setMatches] = useState([])
     const[tournaments, setTournaments] = useState([])
@@ -18,6 +18,7 @@ function Admin(){
 
     // #region useEffect for reteriving data to show in the UI
     useEffect(() => {
+        setLogedin(true)
         getUsers()
         getData()
     }, [])
@@ -44,7 +45,7 @@ function Admin(){
     // #region returning HTML from component
     return(
         <>
-            <Navbar role={"admin"} setLoggedIn={setLoggedin} isLoggedIn={isLoggedin}/>
+            <Navbar role={"admin"} setLogedIn={setLogedin} isLogedIn={isLogedin}/>
             <div className="container mt-5">
                 <Stats users={users} matches={matches} tournaments={tournaments}/>
                 <Users users={users} setUsers={setUsers}/>

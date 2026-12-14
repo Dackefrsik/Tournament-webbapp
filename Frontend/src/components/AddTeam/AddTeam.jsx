@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import AddTeamForm from "./AddTeamForm";
 import PropTypes from "prop-types";
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL;
 
 function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
+
+    const teamCounter = useRef(0);
 
     // #region
     // Managing the teams that needs to be shown in the form
@@ -23,21 +25,21 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
     // #Region functions showing and hiding form for adding new players
     // Adding a form for adding a new player
     function addNewTeam() {
+        teamCounter.current += 1;
 
-        setTeamForms(prev => [
-            ...prev,
-            {
-                id: crypto.randomUUID(),
-                number: prev.length + 1,
-                visible: true
-            }
-        ]);
+        const newTeam = {
+            id: crypto.randomUUID(),
+            number: teamCounter.current,
+            visible: true
+        };
+
+        setTeamForms(prev => [...prev, newTeam]);
     }
 
     // Removing the form when player is added 
     function removeForm(id) {
         setTeamForms(prev =>
-            prev.filter(team => team.id === id)
+            prev.filter(team => team.id !== id)
         );
     }
     // #endregion
@@ -54,15 +56,8 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
                         }
 
                     })
-                    console.log(response.data)
-
-                    const teamName = response.data.map(team => team.Name);
-
-                    console.log("Names in create: ", teamName)
 
                     setShowTable(true)
-                    
-
                 } 
             catch (error){
                 console.log("Error creating table:", error)
@@ -107,7 +102,7 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
             </div>
 
             {/* Adding a new form to the UI each time the user presses the "New Team" butto*/}
-            {teamForms.map(team => (
+            {teamForms.map((team) => (
                 team.visible && (
                     <div
                         className="p-2 rounded-3 add-team-card mt-md-3 mb-3 mt-mb-0"
@@ -115,7 +110,7 @@ function AddTeam({returnTeams, teams, tournamentid, setShowTable}) {
                     >
                         <div className="d-flex align-item-center mt-2 ms-2">
                             <h3 className="add-team-header">
-                                Team {teamForms.length + 1}
+                                Team {team.number}
                             </h3>
                                 <p className="mt-2 ps-3 text-Error mb-0"> {errorTextSpelare} </p>
                             

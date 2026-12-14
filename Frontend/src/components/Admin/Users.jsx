@@ -34,9 +34,9 @@ function Users({users, setUsers}){
     return (
         <>
             <div className="w-100">
-                <div className="d-flex justify-content-between mb-1 pe-2">
-                    <h2>User management</h2>
-                    <button className="btn button-color-main me-4 text-white d-inline-flex align-items-center"
+                <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h2 className="fs-4 mb-0">User management</h2>
+                    <button className="btn button-color-main text-white d-inline-flex align-items-center text-nowrap me-5"
                             onClick={() => addUser()}>
                         Add user 
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#FFFFFF" className="bi bi-plus-lg ms-1" viewBox="0 0 16 16" stroke="white" strokeWidth="0.8">
@@ -45,13 +45,14 @@ function Users({users, setUsers}){
                     </button>
                 </div>
 
-                <table className="table">
+                <table className="table user-table align-middle">
                     <thead>
                         <tr>
                             <th className="px-2 px-md-4 table-border-top table-border-left">ID</th>
                             <th className="px-2 px-md-4 table-border-top">Username</th>
                             <th className="px-2 px-md-4 table-border-top">Role</th>
                             <th className="px-2 px-md-4 table-border-top table-border-right">Status</th>
+                            <th className="user-action p-0"></th>
                         </tr>
                     </thead>
                     <tbody className="">
@@ -77,7 +78,7 @@ function Users({users, setUsers}){
                                         </span>
                                     </td>
                                     <td
-                                        className="user-action border-0"
+                                        className="user-action border-0 p-0"
                                         onClick={() => openDialog(user)}
                                     >
                                         <i className="bi bi-three-dots" >

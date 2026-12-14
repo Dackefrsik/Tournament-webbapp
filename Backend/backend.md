@@ -29,7 +29,7 @@ The following packages are required:
 You can install them by running 
 
 ```bash
-pip install mysql-connector-python flask werkzug flask-cors python-dotenv
+pip install mysql-connector-python flask werkzeug flask-cors python-dotenv
 ```
 
 `mysql-connector-python`:
