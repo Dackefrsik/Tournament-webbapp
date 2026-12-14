@@ -237,6 +237,12 @@ nav{
     width: 12rem;
 }
 
+@media (max-width: 425px) {
+    .stat-width{
+        width: 85%;
+    }
+}
+
 .navbar-control {
     height: 38px;
 }
@@ -380,11 +386,15 @@ table {
         width: 28px;
     }
 
-    .tournament-table th,
+    .tournament-table th:nth-child(4){
+        width: 20%;
+    }
+
+    /* .tournament-table th,
     .tournament-table td {
         padding-left: 4px !important;
         padding-right: 4px !important;
-    }
+    } */
 }
 
 .tournament-table td:nth-child(3) {
@@ -392,13 +402,8 @@ table {
 }
 
 @media (max-width: 767.98px) {
-    .tournament-table th:nth-child(2),
-    .tournament-table td:nth-child(2) {
-        border-left: 2px solid var(--color-border);
-    }
-
-    .tournament-table th:nth-child(3),
-    .tournament-table td:nth-child(3) {
+    .tournament-table th:nth-child(4),
+    .tournament-table td:nth-child(4) {
         border-right: 2px solid var(--color-border);
     }
 }

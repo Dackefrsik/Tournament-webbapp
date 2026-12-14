@@ -133,7 +133,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
     // #region Returning HTML from component
     return(
         <>
-            <dialog className="dialog p-0 border-0 rounded-2 w-50" id="editTournamentDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
+            <dialog className="dialog p-0 border-0 rounded-2 w-75 w-md-50" id="editTournamentDialog" aria-labelledby="exampleDialogLabel" ref={dialogRef}>
                 <div className="dialog-header modal-header">
                     <h1 className="dialog-title text-white" id="exampleDialogLabel">Edit {selectedTournament?.Name}</h1>
                 </div>
