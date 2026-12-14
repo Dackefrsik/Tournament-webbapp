@@ -14,7 +14,8 @@ Run `python - venv .venv` or `py -m venv .venv` to create the environment
 
 ### Activate Python environment 
 
-To activate the python enviroment you run `.\.venv\Scripts\Activate.ps1`
+To activate the Python enviroment you run `.\.venv\Scripts\Activate.ps1`
+To colse the Python environment you run `deactivate`
 
 ## Install Python packages
 

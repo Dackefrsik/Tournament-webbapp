@@ -15,7 +15,7 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
     teams.forEach((team, i) => {
 
             // Creating a row for team through AddTeamToTable
-            let TeamRow = <AddTeamToTable i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
+            let TeamRow = <AddTeamToTable key={team.tournament_id} i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
             TeamRows.push(TeamRow);
         });
     //#endregion
@@ -25,10 +25,8 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
 
         let totalTeams = teams.length; 
         let teamsMinusOne = totalTeams - 1; // A team cant play itself
-        let matchesPerTeam = tournament.antalMatcher; 
 
-
-        const totalMatches = (totalTeams * teamsMinusOne / 2) * matchesPerTeam;
+        const totalMatches = (totalTeams * teamsMinusOne / 2);
 
         return matches.length >= totalMatches
     }
@@ -48,6 +46,13 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
                         </button>
                     </div>
                     <table className="table table-border align-middle" >
+                        <colgroup>
+                            <col style={{ width: "15%" }} />
+                            <col style={{ width: "40%" }} />
+                            <col style={{ width: "15%" }} />
+                            <col style={{ width: "15%" }} />
+                            <col style={{ width: "15%" }} />
+                        </colgroup>
                         <thead>
                             <tr key={0}>
                                 <th scope="col" className="text-center w-20">Rank</th>

@@ -4,7 +4,7 @@ import axios from "axios"
 const API_URL = import.meta.env.VITE_API_URL;
 import match from "../../js/matchs";
 
-function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament, modalRef}) {
+function CreateAddResultModal({ setTeams, teams, setMatches, tournament, modalRef}) {
 
     //#region useRefs
     const homeTeamRef = useRef(null)
@@ -27,10 +27,14 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
     //#region Function that creats options for chosing a team
     function createOption(){
         let options = []
-        options.push(<option value="" disabled>Chose a team</option>)
-        teams.map((Team) => {
+        options.push(<option key="default" value="" disabled>Chose a team</option>)
+        teams.forEach(Team => {
             options.push(
-                <option value={Team.name} key={Team.tournament_team_id} data-Team_id={Team.Team_id}>{Team.name}</option>
+                <option 
+                    value={Team.name} 
+                    key={Team.tournament_team_id} 
+                    disabled={Team.matches.length >= tournament.antalMatcher}
+                    >{Team.name}</option>
             )
         })
         
@@ -91,15 +95,24 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                         }
                                     })
 
-                                    // Check if match allready been played
-                                    const matchExists = matches.some(singleMatch =>
-                                            singleMatch.Home_tournament_team_id === home_id &&
-                                            singleMatch.Away_tournament_team_id === away_id
-                                        );
+                                    // Check if team played all its matches
+                                    const homeTeam = teams.find(
+                                        team => team.tournament_team_id === home_id
+                                    );
 
-                                    if (matchExists) {
+                                    const awayTeam = teams.find(
+                                        team => team.tournament_team_id === away_id
+                                    );
+
+                                    if (homeTeam.matches.length >= tournament.antalMatcher) {
                                         clearError();
-                                        setErrorTextHome("The match has already been played");
+                                        setErrorTextHome("The team has played all its games");
+                                        return;
+                                    }
+
+                                    if (awayTeam.matches.length >= tournament.antalMatcher) {
+                                        clearError();
+                                        setErrorTextAway("The team has played all its games");
                                         return;
                                     }
                                     
@@ -149,6 +162,7 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                             }
                                             // Draw
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
+                                                    console.log("Home draw:", Team.name);
                                                 return Team.incrementPointDraw().addMatch(newMatch);
                                             }
                                             //Förlust
@@ -176,6 +190,8 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
                                             }
                                             // Draw
                                             else if (newMatch.homeGoal == newMatch.awayGoal) {
+                                                    console.log("Away draw:", Team.name);
+
                                                 return Team.incrementPointDraw().addMatch(newMatch);
                                             }
                                             // Victory
@@ -391,7 +407,6 @@ function CreateAddResultModal({ setTeams, teams, matches, setMatches, tournament
 CreateAddResultModal.propTypes = {
     setTeams : PropTypes.func.isRequired,
     teams : PropTypes.array.isRequired,
-    matches : PropTypes.array.isRequired,
     setMatches : PropTypes.func.isRequired,
     tournament : PropTypes.object.isRequired,
     modalRef : PropTypes.object.isRequired

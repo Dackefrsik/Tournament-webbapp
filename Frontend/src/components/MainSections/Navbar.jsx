@@ -47,9 +47,10 @@ console.log("Logged in:", isLogedIn);
 
         //Colecting data from database
         const response = await axios.get(`${API_URL}/api/data`)
+        console.log("API response:", response.data);
         setExistingTournaments(response.data.tournaments)
 
-        const options = [<option value="" disabled selected key="default">Chose an existing tournament</option>]
+        const options = [<option value="" disabled key="default">Chose an existing tournament</option>]
 
         // Creating each option
         response.data.tournaments.map(tournament => {
@@ -180,8 +181,16 @@ console.log("Logged in:", isLogedIn);
                 awayTeam = awayTeam.incrementPoint()
             }
             else {
+
+                console.log("Draw:", homeTeam.name, awayTeam.name);
+
+                console.log("Before:", homeTeam.points, awayTeam.points);
+
                 homeTeam = homeTeam.incrementPointDraw()
                 awayTeam = awayTeam.incrementPointDraw()
+
+                console.log("After:", homeTeam.points, awayTeam.points);
+
             }
 
             // Updating playd matches for team

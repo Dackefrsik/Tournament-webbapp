@@ -25,7 +25,7 @@ function AddteamToTable({ i, team, isTournamentCompleted }) {
                 let color = "";
 
                 //Win
-                if((match.getHome() == team.getName() && match.getHomeGoal() > match.getAwayGoal()) || match.getAway() == team.getName() && match.getAwayGoal() > match.getHomeGoal()){
+                if((match.getHome() === team.getName() && match.getHomeGoal() > match.getAwayGoal()) || match.getAway() == team.getName() && match.getAwayGoal() > match.getHomeGoal()){
                     color = "#00FF00";
                 }
                 //Loss
@@ -36,11 +36,11 @@ function AddteamToTable({ i, team, isTournamentCompleted }) {
                 //Creating a table row for curretnt match in loop
                 const addMatch = 
                     <tr className="matchRowColor" key={i}>
-                        <td className="text-center matchRowColor">{team.getMatches()[i].getHome()}</td>
-                        <td className="text-center matchRowColor">{team.getMatches()[i].getHomeGoal()}</td>
+                        <td className="text-center matchRowColor">{match.getHome()}</td>
+                        <td className="text-center matchRowColor">{match.getHomeGoal()}</td>
                         <td className="text-center" style={{backgroundColor: color}}>VS</td>
-                        <td className="text-center matchRowColor">{team.getMatches()[i].getAwayGoal()}</td>
-                        <td className="text-center matchRowColor">{team.getMatches()[i].getAway()}</td>
+                        <td className="text-center matchRowColor">{match.getAwayGoal()}</td>
+                        <td className="text-center matchRowColor">{match.getAway()}</td>
                     </tr>;
                 
                 newMatches.push(addMatch);
@@ -65,7 +65,7 @@ function AddteamToTable({ i, team, isTournamentCompleted }) {
     //#region Returning html from component
     return (
         <>
-            <tr key={i} className="" onClick={() => clickTable(i)}>
+            <tr onClick={clickTable}>
                 { i + 1 === 1 && isTournamentCompleted() ? 
                 <td className="text-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="#D4AF37" className="bi bi-star-fill" viewBox="0 0 16 16">
@@ -85,7 +85,7 @@ function AddteamToTable({ i, team, isTournamentCompleted }) {
                     </svg> 
                 </td> : <td className="text-center ">{i + 1} </td>}
                 
-                <td className="text-center ">{team.name}</td>
+                <td className="text-md-center">{team.name}</td>
                 <td className="text-center points">{team.points}</td>
                 <td className="text-center ">{team.matches.length}</td>
                 <td className="text-center ">{team.goalDif}</td>    

@@ -116,6 +116,8 @@ function CreateTornamentModalBody({ returnTournament, modalRef }) {
         antalMatcherRef.current.value = "";
         start_date.current.value = "";
         end_date.current.value = "";
+        changeSportRef.current.value = "default";
+
 
         closeModal();
     }
@@ -157,7 +159,7 @@ function CreateTornamentModalBody({ returnTournament, modalRef }) {
                                     <p className="text-Error">{errorTextSport}</p>
                                 </div>
                                 <select name="selectTeam" id="selectTeam" className="form-select" ref={changeSportRef}>
-                                    <option disabled selected value="default">Chose sport</option>
+                                    <option disabled value="default">Chose sport</option>
                                     <AddSportsToModal/>
                                 </select>
                             </div>
