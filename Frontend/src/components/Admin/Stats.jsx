@@ -12,21 +12,12 @@ function Stats({users, matches, tournaments}){
 
     // #region returning HTML in function 
     return(
-        <div className="p-2 mt-1 mt-md-2 mb-5 d-flex justify-content-evenly flex-wrap gap-2">
+        <div className="p-2 mt-1 mt-md-2 mb-2 d-flex justify-content-evenly flex-wrap gap-2">
             <section className="card stat-width">
                 <div className="card-body">
                     <h4 className="card-title fs-6 text-secondary text-center">Total users</h4>
                     <p className="card-text text-center fs-2 fw-bold">{users.length}</p>
                 </div>
-
-            </section>
-
-            <section className="card stat-width">
-                <div className="card-body">
-                    <h4 className="card-title fs-6 text-secondary text-center">Active tournamets</h4>
-                    <p className="card-text text-center fs-2 fw-bold">{activeTournaments.length}</p>
-                </div>
-
             </section>
 
             <section className="card stat-width">
@@ -34,12 +25,18 @@ function Stats({users, matches, tournaments}){
                     <h4 className="card-title fs-6 text-secondary text-center">Total tournaments</h4>
                     <p className="card-text text-center fs-2 fw-bold">{tournaments.length}</p>
                 </div>
-
             </section>
 
             <section className="card stat-width">
                 <div className="card-body">
-                    <h4 className="card-title fs-6 text-secondary text-center">Played matches</h4>
+                    <h4 className="card-title fs-6 text-secondary text-center">Active tournamets</h4>
+                    <p className="card-text text-center fs-2 fw-bold">{activeTournaments.length}</p>
+                </div>
+            </section>
+
+            <section className="card stat-width">
+                <div className="card-body">
+                    <h4 className="card-title fs-6 text-secondary text-center">Matches ålayed</h4>
                     <p className="card-text text-center fs-2 fw-bold">{matches.length}</p>
                 </div>
             </section>

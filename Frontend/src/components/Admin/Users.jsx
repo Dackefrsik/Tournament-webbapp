@@ -9,8 +9,8 @@ function Users({users, setUsers}){
     const dialogRef = useRef(null)
 
     const[selectedUser, setSelectedUser] = useState(null)
-    const[modalTitle, setModalTitle] = useState(null)
-    const[buttonText, setButtonText] = useState(null)
+    const[modalTitle, setModalTitle] = useState("")
+    const[buttonText, setButtonText] = useState("")
     //#endregion
 
     //#region Functions for open dialog
@@ -18,7 +18,7 @@ function Users({users, setUsers}){
     function openDialog(user){
         dialogRef.current.showModal()
         setSelectedUser(user)
-        setModalTitle("Edit")
+        setModalTitle("Edit user")
         setButtonText("Update user")
     }
 
@@ -34,9 +34,9 @@ function Users({users, setUsers}){
     return (
         <>
             <div className="w-100">
-                <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <div className="d-flex justify-content-between align-items-center gap-md-2 mb-2 pe-1">
                     <h2 className="fs-4 mb-0">User management</h2>
-                    <button className="btn button-color-main text-white d-inline-flex align-items-center text-nowrap me-5"
+                    <button className="btn button-color-main text-white d-inline-flex align-items-center text-nowrap me-4"
                             onClick={() => addUser()}>
                         Add user 
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#FFFFFF" className="bi bi-plus-lg ms-1" viewBox="0 0 16 16" stroke="white" strokeWidth="0.8">
@@ -103,7 +103,7 @@ function Users({users, setUsers}){
 //#region propTypes validation
 Users.propTypes = {
     users : PropTypes.array.isRequired,
-    setUsers : PropTypes.array.isRequired
+    setUsers : PropTypes.func.isRequired
 }
 //#endregion
 

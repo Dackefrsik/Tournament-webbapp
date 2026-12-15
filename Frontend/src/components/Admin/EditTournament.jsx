@@ -187,7 +187,7 @@ function EditTournament({selectedTournament, dialogRef, setTournament}){
 // #region propTypes validation
 EditTournament.propTypes = {
     dialogRef : PropTypes.object.isRequired,
-    selectedTournament : PropTypes.object.isRequired,
+    selectedTournament : PropTypes.object,
     setTournament : PropTypes.func.isRequired
 }
 // #endregion

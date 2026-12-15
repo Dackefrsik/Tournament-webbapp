@@ -44,7 +44,6 @@ function Navbar({setTournament, clear, role, setLogedIn, isLogedIn, setMatches, 
 
         //Colecting data from database
         const response = await axios.get(`${API_URL}/api/data`)
-        console.log("API response:", response.data);
         setExistingTournaments(response.data.tournaments)
 
         const options = [<option value="" disabled key="default">Chose an existing tournament</option>]
@@ -178,15 +177,8 @@ function Navbar({setTournament, clear, role, setLogedIn, isLogedIn, setMatches, 
                 awayTeam = awayTeam.incrementPoint()
             }
             else {
-
-                console.log("Draw:", homeTeam.name, awayTeam.name);
-
-                console.log("Before:", homeTeam.points, awayTeam.points);
-
                 homeTeam = homeTeam.incrementPointDraw()
                 awayTeam = awayTeam.incrementPointDraw()
-
-                console.log("After:", homeTeam.points, awayTeam.points);
 
             }
 
@@ -227,7 +219,7 @@ function Navbar({setTournament, clear, role, setLogedIn, isLogedIn, setMatches, 
                                         </li>}
 
                                         <li className="navbar-item mt-2 me-1 ms-auto ms-lg-1 d-flex justify-content-end d-md-block">
-                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1 tournament-select" value={tournament?.tournament_id ?? ""} onChange={(e) => selectTournament(e.target.value)}>
+                                            <select name="selectTournament" id="selectTournament" className="rounded-2 navbar-control py-1 tournament-select" value={tournament?.tournament_id ?? ""} onChange={(e) =>{clear(); onClear(); selectTournament(e.target.value)}}>
                                                 {torunamentOptions}
                                             </select>
                                         </li>

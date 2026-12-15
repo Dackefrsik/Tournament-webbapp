@@ -85,14 +85,10 @@ function CreateAddResultModal({ setTeams, teams, setMatches, tournament, modalRe
                                     teams.map((Team) => {
                                         if(Team.name === selectedHomeTeam)  {
                                             home_id = Team.tournament_team_id;
-
-                                            console.log(home_id)
                                         }
                                         else if(Team.name === selectedAwayTeam){
                                             away_id = Team.tournament_team_id;
-                                        
-                                            console.log(away_id)
-                                        }
+                                                                                }
                                     })
 
                                     // Check if team played all its matches

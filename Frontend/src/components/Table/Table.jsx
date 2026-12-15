@@ -15,7 +15,7 @@ function Table({ matches, teams, setMatches, setTeams, tournament }) {
     teams.forEach((team, i) => {
 
             // Creating a row for team through AddTeamToTable
-            let TeamRow = <AddTeamToTable key={team.tournament_id} i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
+            let TeamRow = <AddTeamToTable key={team.tournament_team_id} i={i} team={team} isTournamentCompleted={isTournamentCompleted}/>
             TeamRows.push(TeamRow);
         });
     //#endregion

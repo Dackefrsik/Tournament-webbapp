@@ -413,7 +413,7 @@ def updateUser(user_id):
                 password_hash,
                 data["Role"],
                 data["Is_active"],
-                data["Id"],
+                user_id,
             )
 
             cursor.execute(sql, values)
@@ -421,10 +421,10 @@ def updateUser(user_id):
             return jsonify({
                 "message": "User successfully updated",
                 "user": {
-                    "User_id": data["Id"],
+                    "User_id": user_id,
                     "Username": data["Username"],
                     "Role": data["Role"],
-                    "Is_active": data["Is_active"]
+                    "Is_active": int(data["Is_active"])
                     }
                 }), 200
 
@@ -497,6 +497,9 @@ def tournament_team(tournament_id):
 
     cursor = None
     mydb = None
+
+    matches=[]
+    teams=[]
 
     try:
         mydb = databasse_connection()

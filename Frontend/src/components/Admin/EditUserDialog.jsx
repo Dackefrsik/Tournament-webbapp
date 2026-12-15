@@ -151,6 +151,7 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                         Id : selectedUser.User_id
                     }
                 )
+
                 setUsers(prevUsers => prevUsers.map(user =>
                     user.User_id === selectedUser.User_id
                         ? response.data.user
@@ -210,8 +211,8 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                                 {roleAsterix}
                             </span>
                         </label>
-                        <select name="role" id="role" className="form-control" ref={RoleRef} onChange={() => roleChange()}>
-                            <option value="" selected disabled>Change role</option>
+                        <select name="role" id="role" className="form-control" ref={RoleRef} onChange={() => roleChange()} defaultValue="default">
+                            <option value="default" disabled>Change role</option>
                             <option value="admin">Admin</option>
                             <option value="user">User</option>
                         </select>
@@ -222,8 +223,8 @@ function EditUserDialog({dialogRef, selectedUser, title, buttonText, setUsers}){
                                 {statusAsterix}
                             </span>
                         </label>
-                        <select name="status" id="status" className="form-control mb-2" ref={StatusRef} onChange={() => statusChange()}>
-                            <option value="" selected disabled>Change status</option>
+                        <select name="status" id="status" className="form-control mb-2" ref={StatusRef} onChange={() => statusChange()} defaultValue="default">
+                            <option value="default" disabled>Change status</option>
                             <option value="1">Active</option>
                             <option value="0">Inactive</option>
                         </select>

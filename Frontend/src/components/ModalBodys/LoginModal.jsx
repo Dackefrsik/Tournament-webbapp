@@ -36,8 +36,6 @@ function LoginModal({setLogedin, title}){
                 try{
                     const response = await LoginControl()
 
-                    console.log("Response: ", response)
-
                     if(response.data.success){
                         setLogedin(true)
                         if(response.data.role === "admin"){

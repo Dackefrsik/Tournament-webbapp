@@ -44,7 +44,8 @@ body{
 /*#endregion*/
 
 .card {
-    background-color: var(--color-surface);
+    color: var(--color-primary);
+    background-color: var(--color-table-header);
     border: 1px solid var(--color-border);
 }
 
@@ -110,16 +111,6 @@ nav{
     border: 2px solid var(--color-border);
 }
 
-/*Sätter färger på knapparna som stänger ner modals*/
-.buttonCloseColor, .buttonCloseColor:hover{
-    background-color: var(--Dark);
-    border-radius: 0.25;
-    color: var(--Light);
-    font-size: 1.15rem;
-    padding: none;
-}
-/*#endregion*/
-
 /*#region modal*/
 /*Stylar headern i modal*/
 .modal-header{
@@ -129,11 +120,6 @@ nav{
     padding-top: 1rem;
     padding-left: 1rem ;
     padding-bottom: 0.5rem;
-}
-
-/*Sätter backgrundsfärg på resterande modal*/
-.modal-body, .modal-footer{
-    background-color: var(--Light);
 }
 
 .modal-border-top {
@@ -215,7 +201,7 @@ nav{
 }
 
 .user-action {
-    width: 1%;
+    width: 28px;
     white-space: nowrap;
     visibility: visible;
     cursor: pointer;
@@ -333,19 +319,15 @@ table {
 }
 
 .user-table th:nth-child(2) {
-    width: 40%;
+    width: auto;
 }
 
 .user-table th:nth-child(3) {
-    width: 20%;
+    width: auto;
 }
 
 .user-table th:nth-child(4) {
-    width: 30%;
-}
-
-.user-table th.user-action {
-    width: 28px;
+    width: auto;
 }
 
 /*#endregion*/
@@ -382,19 +364,9 @@ table {
         width: auto;
     }
 
-    .tournament-table th.user-action {
-        width: 28px;
-    }
-
     .tournament-table th:nth-child(4){
         width: 20%;
     }
-
-    /* .tournament-table th,
-    .tournament-table td {
-        padding-left: 4px !important;
-        padding-right: 4px !important;
-    } */
 }
 
 .tournament-table td:nth-child(3) {
